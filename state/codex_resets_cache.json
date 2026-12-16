@@ -1,6 +1,6 @@
 {
   "status": {
-    "etag": "W/\"f35d3d46d19e1bc80c80852f5db585d30b986a5a5965cdf7df309f91a025af9e\"",
+    "etag": "W/\"e17306d6366656745f8e7d7e4b7880342ba532ce4b91c7ddf4b9a309a27c5b07\"",
     "body": {
       "data": {
         "latest_reset": {
@@ -25,7 +25,7 @@
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-16T14:52:26.681Z"
+        "generated_at": "2026-12-16T14:56:34.808Z"
       }
     }
   },
