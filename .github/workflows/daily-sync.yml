@@ -1,0 +1,126 @@
+name: Sync & Deploy OpenAI Changelog
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "data.json"
+      - "assets/**"
+      - "guides/**"
+      - ".github/workflows/daily-sync.yml"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "選填：回補起始日期（YYYY-MM-DD），需於 Secrets 設定 ANTHROPIC_API_KEY"
+        required: false
+        default: ""
+  # 如改用雲端 Anthropic API 計費同步，可取消以下註解並於 Secrets 設定 ANTHROPIC_API_KEY
+  # schedule:
+  #   - cron: "45 0 * * *"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "openai-changelog-pages"
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # 僅在手動觸發／排程時執行；本機 Claude Pro 訂閱排程模式會直接 push data.json 並觸發下方 build + deploy
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Sync OpenAI Changelog
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "ANTHROPIC_API_KEY not set; skipping cloud sync (handled by local Claude Pro CLI)."
+            exit 0
+          fi
+          if [ -n "${{ github.event.inputs.since }}" ]; then
+            python scripts/sync_changelog.py --backend anthropic-api --since "${{ github.event.inputs.since }}"
+          else
+            python scripts/sync_changelog.py --backend anthropic-api
+          fi
+
+      - name: Commit and push updated data.json, state, and guides
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          for p in state guides assets/diagrams assets/media; do
+            if [ -e "$p" ]; then
+              git add "$p"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "No changes to data.json, state, or guides."
+          else
+            git commit -m "chore(data): sync OpenAI changelog ($(TZ=Asia/Taipei date +%Y-%m-%d))"
+            git push
+          fi
+
+  build:
+    needs: [sync]
+    if: always() && (needs.sync.result == 'success' || needs.sync.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Prepare static site bundle
+        run: |
+          mkdir -p _site
+          cp index.html data.json _site/
+          if [ -d assets ]; then
+            cp -R assets _site/assets
+          fi
+          if [ -d guides ]; then
+            cp -R guides _site/guides
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    needs: [build]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

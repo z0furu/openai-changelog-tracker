@@ -1,0 +1,166 @@
+{
+  "last_synced_at": "2026-12-16T22:22:25+08:00",
+  "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
+  "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "resets_url": "https://codex-resets.com/zh-TW",
+  "tracked_since": "2026-12-14",
+  "reset_stats": {
+    "total": 77,
+    "last_reset_at": "2026-12-12T04:09:55.000Z",
+    "last_reset_type": "regular",
+    "last_reset_text": "Happy GPT-6.3 Astra day. Reset landed. https://t.co/OX5wriCWkq https://t.co/ShlqcmZSAj",
+    "last_reset_url": "https://x.com/thsottiaux/status/2131602423676641488",
+    "days_since_last": 4.4,
+    "avg_interval_days": 5.9,
+    "scheduled_reset": null,
+    "checked_at": "2026-12-16T22:22:25+08:00"
+  },
+  "items": [
+    {
+      "id": "chatgpt-2026-12-15-email-your-dot-on-chatgpt-plus",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-15",
+      "title": "Email your dot on ChatGPT Plus",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "dot",
+        "Email",
+        "Plus",
+        "Pro",
+        "Enterprise"
+      ],
+      "summary": "OpenAI 正為 ChatGPT Plus 逐步推出 dot 的電子郵件功能：取得權限後，可為自己的 dot 申請專屬信箱位址，直接從收件匣交辦任務、轉寄郵件串或附件，或將 dot 加入 CC 協作，且不需要把自己的信箱連接到 ChatGPT。在 Plus、Pro 與 Business 方案上，dot 還能代替使用者寄信給其他人、讀取回覆並整理比較結果。",
+      "mechanism": "- **交辦方式**：寄信給 dot、轉寄郵件串或附件，或在對話中 CC dot 並說明需要的協助；dot 可回信並主動寄送進度更新。例如轉寄承包商發票請 dot 與報價單比對，或在約時間的郵件串 CC dot，找出大家都方便的時段。\n- **代為寄信（Plus / Pro / Business）**：dot 以自己的信箱位址寄信給第三方，讀取回覆並比較價格與可用時段，例如向多個場地詢問團隊聚餐事宜。\n- **指令權限**：收到 dot 來信的人都可以回覆，但只有使用者本人能對 dot 下指令。\n- **寄送確認**：若使用者已核准寄送內容與收件對象，dot 寄出時可不再詢問；預設會將使用者保留在 CC，除非使用者要求移除。\n- **Enterprise 限制**：dot 仍只接收來自使用者本人的郵件，但可回覆使用者列在 To 或 Cc 中的對象。\n- **範圍提醒**：原文未提及信箱位址格式、附件大小或類型限制、用量配額、地區限制與完整推送時程。",
+      "plans": "- **Plus**：本次公告重點，正逐步推送電子郵件功能，可申請 dot 信箱，也可請 dot 代為寄信給他人。\n- **Pro / Business**：原文明確指出可請 dot 代為寄信給他人。\n- **Enterprise**：預覽期間功能預設關閉，需由管理員啟用；收信僅限使用者本人寄出的郵件。\n- **Free / Edu**：原文未提及。",
+      "setup": "- **個人使用者**：功能為逐步推送，取得存取權後即可為 dot 申請（claim）信箱位址；不需連接自己的收件匣。\n- **Enterprise 管理員**：預覽期間預設關閉，可在 **Workspace settings** 中為工作區開啟。\n- **使用注意**：核准內容與收件人後，dot 可能不再二次確認就寄出，核准前請先確認清楚；若不希望收到 CC 副本，需另外告知 dot。\n- **查閱方向**：原文附有「Learn more about setting up and using your dot’s email」說明連結（未提供網址），可由 ChatGPT Release Notes 頁面進入查看詳細設定步驟。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Email your dot on ChatGPT Plus"
+    },
+    {
+      "id": "chatgpt-2026-12-15-updated-voices-in-read-aloud",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-15",
+      "title": "Updated voices in Read Aloud",
+      "status": "模型更新",
+      "tags": [
+        "ChatGPT",
+        "Read Aloud",
+        "Voice",
+        "Legacy",
+        "退役"
+      ],
+      "summary": "OpenAI 正在為 ChatGPT 的 Read Aloud 功能推出改良版語音。偏好舊版語音的使用者可暫時切回 Legacy 模型，但該模型將於 2027 年 1 月 5 日退役。",
+      "mechanism": "- **更新內容**：ChatGPT 的 Read Aloud 改用改良版語音，目前為陸續推出（rolling out）。\n- **暫時切換**：公告指出接下來 21 天內可切回舊版模型（Legacy），期間也可隨時改回 Latest。\n- **設定範圍**：切換選項僅在網頁版提供，行動版 App 沒有此設定；但選擇結果會套用到帳號的所有裝置。\n- **退役時程**：2027 年 1 月 5 日停用 Legacy 模型並移除模型選擇設定，屆時仍使用 Legacy 者會自動切換到新模型。\n- **原文未涵蓋**：未說明語音具體改善了哪些方面，也未列出受影響的語音名稱或支援語言。",
+      "plans": "適用於 ChatGPT 的 Read Aloud 使用者。原文未指明方案限制（Free / Plus / Pro / Business / Enterprise / Edu 等）；依中繼資料僅能確認產品為 ChatGPT，各方案的實際開放情況請以官方公告為準。",
+      "setup": "新版語音會自動推出，不需手動啟用。\n\n**如需暫時改回舊版語音**：\n1. 使用網頁版開啟 ChatGPT（行動版 App 無此選項）。\n2. 前往 Settings → Voice → Read Aloud → Model。\n3. 選擇 **Legacy**；之後可在過渡期內隨時改回 **Latest**。\n\n**注意事項**：Legacy 僅能使用到 2027 年 1 月 5 日，之後會自動改用新模型。若工作流程或使用習慣依賴舊版語音，建議在此之前先試用新版。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Updated voices in Read Aloud"
+    },
+    {
+      "id": "github-release-483942721",
+      "source": "codex-cli-changelog",
+      "date": "2026-12-15",
+      "title": "Codex CLI Release: 0.178.0",
+      "status": "改版",
+      "tags": [
+        "Codex CLI",
+        "v0.178.0",
+        "GPT-6.3 Astra",
+        "codex exec",
+        "MCP",
+        "Skills"
+      ],
+      "summary": "Codex CLI v0.178.0 讓符合資格且未設定模型的帳號，其新對話預設使用 GPT-6.3 Astra，並加入 /goal、/persistent 操作流程、Windows 上的實驗性 Cloud chats，以及支出監控。本版同時修正切換、恢復、分叉與重新連線時的權限、設定及訊息一致性問題，讓互動使用與 codex exec 自動化更可靠。",
+      "mechanism": "**模型與互動功能**\n- 符合資格的個人（consumer）與商業（business）帳號若未設定模型，新對話預設使用 GPT-6.3 Astra；選擇 Try in this thread 可切換模型而不變更已儲存的預設值。\n- 在支援的對話中，可單獨執行 `/goal` 再送出任務；`/persistent` 切換 Persistent mode，Tab 可引導目前回合（即使處於休眠狀態）。\n- Windows 可透過實驗性的 `/agents` 整合開啟 Cloud chats；在 Cloud chats 輸入 `$`，可選用已上傳的 Skills、ChatGPT 內建 Skills 或已安裝外掛提供的 Skills。\n- 本機對話可從 `/statusline` 選擇自訂 MCP 頁尾，不必啟用實驗性設定或重新啟動。\n- 對支援的供應商與閘道，`/status` 顯示每月支出，並在達支出上限 70% 與 85% 時警告。\n\n**自動化（codex exec）**\n- `--json` 補上先前遺漏的工具呼叫、Hook 提示與子代理活動，並為警告加上標記，方便腳本與錯誤區分。\n- `resume`、`fork` 除非另行覆寫，會保留已儲存的模型、供應商與推理強度；兩者也會將管線輸入附加到明確指定的提示詞後。\n- 若有進行中的 goal，會等後續回合完成才回傳最終答案。\n\n**穩定性與沙箱修正**\n- 切換、恢復或分叉對話時，保留各對話的權限與工作區資料夾；重新連線後若無法確認權限變更，排入佇列的提示詞會暫緩送出。\n- Cloud 重新連線可補回遺漏回覆並保持草稿可編輯；無法判斷訊息是否送達時，會保留供使用者檢查。\n- Linux 與 macOS 沙箱在可寫入資料夾重疊時，仍讓受保護的工作區中繼資料維持唯讀。\n- Unix 上關閉 Codex 或本機 MCP 伺服器啟動失敗後，會停止其遺留的子程序。\n\n**平台、效能與文件**\n- Linux x86-64 musl 版本可在缺少 AVX 或 BMI2 的舊款 CPU 上執行。\n- exec server 預設每個連線最多同時處理 32 個請求；檔案變更與各程序的標準輸入寫入仍依序執行。\n- 文件新增自訂狀態列的用戶端支援檢查與舊版相容處理，以及 app-server 讀取對話紀錄時按需載入圖片與工具輸出的方式。",
+      "plans": "- **Codex CLI**：支援平台為 Windows、macOS、Linux。\n- **GPT-6.3 Astra 預設**：限符合資格且未設定模型的 consumer 與 business 帳號。原文未列出具體方案；推測可能涉及 Free / Plus / Pro / Business 等，實際資格請以帳號內可用模型為準。\n- **Cloud chats**：本版重點為 Windows 使用者的實驗性 `/agents` 整合。\n- **支出顯示與警告**：僅限支援的供應商與閘道，原文未列出清單。",
+      "setup": "**升級**（原文未附指令，以下為常見作法，請依原安裝方式選擇）\n- npm：`npm install -g @openai/codex@latest`\n- Homebrew：`brew upgrade --cask codex`\n- 升級後以 `codex --version` 確認為 0.178.0。\n\n**啟用與使用**\n- 模型預設：符合資格且未設定模型者自動生效。若團隊需固定模型，建議在 config.toml 明確設定。\n- 目標任務：在支援的對話中執行 `/goal`，再送出任務；需要時用 `/persistent` 切換。\n- 狀態與頁尾：用 `/status` 查看支出，用 `/statusline` 選擇 MCP 頁尾。\n\n**升級注意事項**\n- 解析 `codex exec --json` 的腳本，請確認能處理新增事件與警告標記。\n- 依賴 `codex exec` 提早回傳的 CI 流程，需留意有進行中的 goal 時會等待後續回合，執行時間可能增加。\n- 使用 `resume` / `fork` 並期望套用不同模型、供應商或推理強度時，請明確覆寫。",
+      "url": "https://developers.openai.com/codex/changelog/#github-release-483942721",
+      "version": "0.178.0",
+      "category": "CLI"
+    },
+    {
+      "id": "codex-2026-12-14-chat-and-work",
+      "source": "codex-changelog",
+      "date": "2026-12-14",
+      "title": "Chat and Work are now in one place",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "Work",
+        "Plus",
+        "Pro",
+        "Business"
+      ],
+      "summary": "ChatGPT 將原本分開的 Chat 與 Work 分頁合而為一，提問、建立檔案與在網路上執行操作，現在都能在同一個對話中完成，不必再來回切換。在 Plus、Pro、Business 方案上，ChatGPT 與 Codex 也改為共用同一份用量額度，但 Instant 的文字回覆不計入。",
+      "mechanism": "- **單一對話介面**：移除獨立的 Chat 與 Work 分頁，從簡單提問到大型專案都在同一個對話中進行。\n- **推理層級切換**：可從 Instant 開始，遇到複雜任務時 ChatGPT 能自動切換至更高推理層級；也可點選訊息框中的模型名稱，用滑桿自行選擇，並隨時切回 Instant。\n- **原 Work 分頁能力**：任何模型在 medium 以上的推理層級，都能在雲端建立或編輯檔案，並透過 ChatGPT 內建瀏覽器在網路上執行操作。一開始就選較高推理層級，即可使用這些功能。\n- **可用模型不變**：仍可使用方案原本提供的模型。\n- **共用額度**：Plus、Pro、Business 的 ChatGPT 與 Codex 共用一份用量額度，因此兩邊的使用會互相影響剩餘額度。\n- **不計額度的部分**：Instant 文字對話不計入額度，即使達到上限仍可無限使用。\n- **Codex 定位**：在 ChatGPT 桌面版 App 中，Codex 仍是獨立的使用體驗，並未併入這次的統一對話。",
+      "plans": "- **Plus / Pro / Business**：自公告日起於 Web、桌面版與行動版陸續推出，並適用 ChatGPT 與 Codex 共用額度。\n- **Enterprise**：將先以 Beta 形式推出，由管理員決定哪些角色可使用新體驗；原文未提供確切時程。\n- **Free / Edu 等其他方案**：原文未提及。",
+      "setup": "- **啟用方式**：Plus、Pro、Business 使用者無需手動設定，功能推送到帳號後即生效；因屬分批推出，未必立即看到。\n- **選擇推理層級**：點選訊息框中的模型名稱開啟滑桿。\n- **查看額度**：前往 Settings → Usage，查看剩餘用量與重置時間。\n- **Enterprise 管理員**：推出 Beta 後，需規劃哪些角色可使用新體驗。\n- **團隊注意事項**：同時大量使用 Codex 與較高推理層級的使用者，建議留意共用額度的消耗。\n- **延伸閱讀**：完整變更可參考官方日誌中的「See what’s changing in ChatGPT」頁面（/codex/whats-new/chat-and-work）。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-14-chat-and-work",
+      "help_title": "Chat and Work are now in one place"
+    },
+    {
+      "id": "codex-2026-12-14-skydive",
+      "source": "codex-changelog",
+      "date": "2026-12-14",
+      "title": "Skydive in the ChatGPT desktop app for Mac",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "Skydive",
+        "macOS",
+        "Voice",
+        "Pro"
+      ],
+      "summary": "OpenAI 在 Mac 版 ChatGPT desktop app 推出 Skydive，使用者可用語音或文字控制 Mac，並在 ChatGPT 執行過程中隨時引導方向。它既能指出該操作哪個控制項、教使用者怎麼做，也能直接代為完成，例如在製作簡報時修改圖表類型與圖例位置。",
+      "mechanism": "- **兩種協助方式**：可請 ChatGPT「示範怎麼做」或「直接幫忙做」。例如詢問「How do I change this chart?」，Skydive 會指向正確的控制項；接著說「Make it a bar chart and move the legend to the right」，Skydive 便實際進行修改。\n- **互動方式**：支援語音或文字輸入，可在操作途中改變方向，也能隨時選取 Stop 停止。\n- **所需權限**：須授權 Skydive 查看螢幕畫面，並與 Mac 上的應用程式互動。\n- **變更範圍**：原文僅提及 ChatGPT desktop app for Mac，未提及 Windows 或行動版。\n- **原文未涵蓋**：底層模型、螢幕資料的處理與保留方式、支援的 macOS 版本及用量限制均未說明；導入前建議查閱官方 Skydive 文件（/codex/features/skydive）。",
+      "plans": "- **Pro**：歐洲經濟區（EEA）、英國與瑞士**以外**地區的使用者。\n- **ChatGPT Business**：持有 Premium seat 的使用者，在所有提供 ChatGPT 的地區皆適用。\n- 目前為陸續推送（rolling out），符合資格的帳號不一定會立即看到。\n- 原文未提及 Free、Plus、Enterprise、Edu 或 API 適用。",
+      "setup": "1. 開啟 ChatGPT app for Mac，在側邊欄底部選取 **Skydive**。\n2. 依照畫面提示，授權其查看螢幕並與應用程式互動。\n3. 以語音或文字下達指示；需要中止時選取 **Stop**。\n\n**注意事項**：此功能可看到螢幕內容並操作應用程式，使用前建議先關閉或避開含敏感資訊的視窗。Business 團隊管理者可先確認成員是否具備 Premium seat，並依內部資安政策評估授權範圍。原文未提及 config.toml 等設定檔或指令設定。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-14-skydive",
+      "help_title": "Skydive in ChatGPT for Mac"
+    },
+    {
+      "id": "reset-2131602423676641488",
+      "source": "codex-resets",
+      "date": "2026-12-12",
+      "title": "Codex 一般重置｜2026-12-12",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "GPT-6.3 Astra"
+      ],
+      "summary": "@thsottiaux 於 X 宣布 Codex 一般重置（regular reset）已生效，並以「Happy GPT-6.3 Astra day」將這次重置與 GPT-6.3 Astra 相連結。此次重置讓符合資格帳號的 Codex 用量額度重新起算，原文未說明重置幅度或其他細節。",
+      "mechanism": "- **重置類型**：一般重置（regular），會自動套用至符合資格的帳號；不同於通常需在期限內手動兌換或領取的預存重置（banked）。\n- **公告時間**：2026-12-12 12:09（UTC+8），原文以「Reset landed」表示重置已上線。\n- **相關背景**：貼文提及 GPT-6.3 Astra，但所提供的文字未說明該模型的發布內容、能力、預設模型切換或用量計算方式。\n- **原文限制**：未揭露重置的額度類別（例如 5 小時或每週限制）、重置比例、下次重置時間或資格條件。貼文所附 t.co 連結的內容未包含在本次資料中。",
+      "plans": "原文未指明適用方案。依中繼資料與 Codex 額度性質推斷，對象應為使用 Codex 且符合資格的帳號（可能包含 ChatGPT 的 Plus、Pro、Business 等付費方案），實際範圍請以 OpenAI 官方說明為準。",
+      "setup": "- 一般重置為自動生效，不需手動兌換，也不需修改 config.toml 等設定檔。\n- 原文未要求升級 Codex CLI 或其他用戶端。\n- 建議至 Codex 的用量頁面，或在 Codex CLI 執行 `/status`，確認目前的剩餘額度與下次重置時間。\n- 若額度看起來未更新，可查閱原始貼文（https://x.com/thsottiaux/status/2131602423676641488）及其附帶連結，或 OpenAI 官方公告。",
+      "url": "https://x.com/thsottiaux/status/2131602423676641488",
+      "author": "@thsottiaux",
+      "category": "regular"
+    },
+    {
+      "id": "reset-2128395632465576043",
+      "source": "codex-resets",
+      "date": "2026-12-03",
+      "title": "Codex 一般重置｜2026-12-03",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "regular reset",
+        "用量額度"
+      ],
+      "summary": "@thsottiaux 於 X 發文表示 Codex 的額度重置已完成；本次在中繼資料中歸類為「一般重置 (regular)」，公告時間為 2026-12-03 15:47（UTC+8）。此類重置會自動套用至符合資格的帳號，讓受用量額度限制的使用者可繼續使用 Codex。",
+      "mechanism": "- **重置類型**：一般重置 (regular)，自動套用至符合資格的帳號。\n- **與預存重置的差異**：預存重置 (banked) 通常需在期限內手動兌換或領取；本次並非此類型。\n- **原文內容**：「My dot just confirmed that the reset is done」，僅確認重置已完成。原文未解釋「dot」所指為何。\n- **未揭露事項**：原文未說明重置原因、涵蓋的額度週期（例如短週期或每週額度）、重置幅度及資格條件。",
+      "plans": "原文未指明適用方案，僅能依背景說明得知套用於「符合資格的帳號」。合理推斷對象為可使用 Codex 且受用量額度限制的方案（例如 Plus、Pro、Business 等），此為推斷，並非官方確認的範圍；以 API 金鑰按量計費的使用方式是否受影響，原文亦未提及。",
+      "setup": "- **自動生效**：一般重置無須手動啟用、兌換或升級 Codex CLI。\n- **確認方式**：可在 Codex 的用量頁面，或於 Codex CLI 使用 `/status` 查看目前額度與下次重置時間。\n- **若額度未更新**：可重新啟動工作階段或重新登入後再查看，並留意 @thsottiaux 的後續貼文或 OpenAI 官方支援資訊。\n- **原始貼文**：https://x.com/thsottiaux/status/2128395632465576043",
+      "url": "https://x.com/thsottiaux/status/2128395632465576043",
+      "author": "@thsottiaux",
+      "category": "regular"
+    }
+  ]
+}
