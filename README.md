@@ -80,7 +80,23 @@ TELEGRAM_CHAT_ID=-1001234567890
 .venv/bin/python scripts/sync_changelog.py --backend claude-cli --cli-limit 5 --resets-limit 5
 ```
 
-### 3. 本機預覽網站
+### 3. macOS `launchd` 排程管理
+
+排程檔位於 `~/Library/LaunchAgents/com.z0furu.openai-changelog-sync.plist`（每日 **08:50** 執行，與 Claude 追蹤站的 08:45 錯開 5 分鐘；若電腦休眠錯過，喚醒後會自動補跑，日誌寫入 `logs/sync.log`）：
+
+```bash
+# 立即手動觸發一次排程任務
+launchctl kickstart -k gui/$(id -u)/com.z0furu.openai-changelog-sync
+
+# 查看排程狀態與執行日誌
+launchctl list | grep openai-changelog-sync
+tail -n 50 logs/sync.log
+
+# 暫停／移除排程
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.z0furu.openai-changelog-sync.plist
+```
+
+### 4. 本機預覽網站
 
 ```bash
 python3 -m http.server 8788
