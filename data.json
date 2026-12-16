@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-16T22:22:25+08:00",
+  "last_synced_at": "2026-12-16T22:52:41+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
@@ -13,7 +13,7 @@
     "days_since_last": 4.4,
     "avg_interval_days": 5.9,
     "scheduled_reset": null,
-    "checked_at": "2026-12-16T22:22:25+08:00"
+    "checked_at": "2026-12-16T22:52:41+08:00"
   },
   "items": [
     {
@@ -161,6 +161,68 @@
       "url": "https://x.com/thsottiaux/status/2128395632465576043",
       "author": "@thsottiaux",
       "category": "regular"
+    },
+    {
+      "id": "reset-2127987172976529572",
+      "source": "codex-resets",
+      "date": "2026-12-02",
+      "title": "Codex 一般重置｜2026-12-02",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "重置預告"
+      ],
+      "summary": "@thsottiaux 於 2026-12-02 12:44（UTC+8）在 X 表示，這次 Codex 額度重置的生效時間比預期久，但現已全部完成。貼文同時預告「明天」會再重置一次，只承諾在當天結束前（EOD）完成，不給具體時間，以保留彈性。",
+      "mechanism": "- **本次重置**：類型為一般重置（regular）。原文以「Took a while longer to propagate, but all done」說明重置是逐步生效，耗時較久，目前已完成。\n- **下一次重置**：預告「明天」再次重置，時間僅說明為 EOD 前。\n- **時區未註明**：原文沒有說明「明天」與 EOD 以哪個時區為準。發文時間換算為美國太平洋時間是 12 月 1 日晚間，若以該時區計算，EOD 約為台灣時間 12 月 3 日 16:00；此為推估，並非官方說法。\n- **與預存重置的差異**：一般重置會自動套用至符合資格的帳號；預存重置（banked）通常需在期限內手動兌換或領取。\n- **原文未提及**：延遲原因、重置涵蓋的額度類型（例如短時段或每週額度），以及下一次重置的類型。貼文另附一個連結，但所提供的資料未包含其內容。",
+      "plans": "原文未列出適用方案，僅能確認對象為符合資格的 Codex 帳號。依一般重置的性質推斷，主要與方案內含 Codex 用量額度的 ChatGPT 使用者有關；Free、Plus、Pro、Business、Enterprise、Edu 各方案是否適用，以及 API 按量計費是否受影響，原文均未說明，請以帳號內的實際用量顯示為準。",
+      "setup": "**自動生效**：一般重置不需手動兌換，原文也未要求更新版本或調整設定。\n\n建議行動：\n- 查看 Codex 的用量資訊，確認額度是否已恢復；在 Codex CLI 中可嘗試以 `/status` 查詢。\n- 若額度尚未更新，可先重新整理或重新登入；仍有異常時，再向 OpenAI 支援管道回報。\n- 下一次重置沒有確切時間，安排大量任務時請勿假設額度會在特定時點恢復。\n- 後續進度可留意 @thsottiaux 的 X 貼文或 codex-resets.com。",
+      "url": "https://x.com/thsottiaux/status/2127987172976529572",
+      "author": "@thsottiaux",
+      "category": "regular"
+    },
+    {
+      "id": "reset-2125853628250599730",
+      "source": "codex-resets",
+      "date": "2026-11-26",
+      "title": "Codex 預存重置（Banked Reset）｜2026-11-26",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "預存重置",
+        "Banked Reset"
+      ],
+      "summary": "@thsottiaux 於 2026-11-26 15:26（UTC+8）在 X 發文表示「Banked reset is online」，宣布 Codex 的預存重置（Banked Reset）已上線。與自動套用的一般重置不同，預存重置通常需由使用者在期限內手動兌換或領取，適合留意自身額度狀況後再決定使用時機。原文僅此一句，未說明期限、次數或適用方案。",
+      "mechanism": "- **重置類型**：預存重置（banked），並非一般重置（regular）。\n- **運作差異**：一般重置會自動套用至符合資格的帳號；預存重置通常需在期限內手動兌換或領取，未操作可能不會生效。\n- **公告範圍**：原文只確認預存重置已上線，並未提及兌換期限、可用次數、重置涵蓋的額度範圍，也未說明發放原因。\n- **資訊來源**：X 貼文（@thsottiaux），經 Codex Resets API（codex-resets.com）收錄；手動兌換的說明來自收錄資料的背景說明，並非貼文原文。",
+      "plans": "原文未說明適用方案。依重置類型推斷，對象為具備 Codex 使用額度且符合資格的 ChatGPT 帳號；Plus、Pro、Business 等個別方案是否適用，請以帳號內實際顯示或官方後續說明為準。",
+      "setup": "- **是否自動生效**：預存重置通常不會自動套用，需手動兌換或領取。\n- **建議動作**：登入 Codex 後查看帳號的用量或額度相關資訊，確認是否有可兌換的預存重置，並留意所顯示的期限。\n- **操作路徑**：原文未提供兌換入口、指令或設定步驟，也未提到需要升級版本或修改 config.toml。\n- **查閱方向**：可查看 @thsottiaux 的原始貼文與後續回覆，或至 codex-resets.com 查詢重置紀錄。",
+      "url": "https://x.com/thsottiaux/status/2125853628250599730",
+      "author": "@thsottiaux",
+      "category": "banked"
+    },
+    {
+      "id": "reset-2125299248782778588",
+      "source": "codex-resets",
+      "date": "2026-11-25",
+      "title": "Codex 預存重置（Banked Reset）｜2026-11-25",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "預存重置",
+        "ChatGPT",
+        "Business",
+        "Banked Reset"
+      ],
+      "summary": "@thsottiaux 於 X 宣布，為 ChatGPT Business 團隊提供一次預存重置（Banked Reset），並開放 fast mode 免額外收費使用至 12 月 31 日。預存重置可保留到需要時再使用，讓團隊在 Codex 用量吃緊時多一份彈性；fast mode 優惠則免去期間內使用該模式的額外費用。",
+      "mechanism": "- **預存重置（Banked Reset）**：與自動套用的一般重置（regular）不同，預存重置通常需由使用者在期限內手動兌換或領取。\n- **fast mode 優惠**：至 12 月 31 日（through Dec 31）不另收費。\n- **期限解讀**：原文句型未明確區分「through Dec 31」是否同時適用於預存重置，較直接的讀法是指 fast mode 優惠；預存重置的兌換期限請以帳號內顯示為準。\n- **原文未說明的細節**：貼文僅有簡短數句，未提及重置涵蓋的用量時段、發放以成員或工作區為單位、fast mode 適用的模型與用量計算方式，以及優惠結束後的計費。\n- **公告時間**：2026-11-25 02:43（UTC+8）。",
+      "plans": "- **適用對象**：ChatGPT Business 團隊（原文明確指名）。\n- **其他方案**：原文未提及 Free、Plus、Pro、Enterprise、Edu 或 API，不宜推定同樣適用。\n- **適用產品**：貼文本身未寫明 Codex，係依資料來源 Codex Resets API 歸類為 Codex 額度重置。",
+      "setup": "原文未提供兌換路徑、啟用步驟或指令，建議依下列方向確認：\n\n1. **預存重置**：通常不會自動套用，請以 Business 帳號登入，查看 Codex 用量相關頁面是否有可兌換的重置與到期日，並留待額度即將用盡時再使用。\n2. **fast mode**：原文未說明是否需手動開啟，請在所用的 Codex 介面確認該選項與費用說明。\n3. **團隊管理者**：可通知成員優惠資訊，並在 12 月 31 日前重新評估 fast mode 的使用方式，避免優惠結束後產生預期外的費用。\n4. **查閱來源**：原始 X 貼文（https://x.com/thsottiaux/status/2125299248782778588）與 codex-resets.com。",
+      "url": "https://x.com/thsottiaux/status/2125299248782778588",
+      "author": "@thsottiaux",
+      "category": "banked"
     }
   ]
 }
