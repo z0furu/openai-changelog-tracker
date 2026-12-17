@@ -1,6 +1,6 @@
 {
   "status": {
-    "etag": "W/\"ad01c0a1c63303df9b86e381e437a96c1ef7566511f6e565a59ff1076291e656\"",
+    "etag": "W/\"623b939083b28af2ab176b7c066e5284e44c87a50487b4d46e19e403dc6026fd\"",
     "body": {
       "data": {
         "latest_reset": {
@@ -25,12 +25,12 @@
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-17T00:49:18.726Z"
+        "generated_at": "2026-12-17T01:32:10.682Z"
       }
     }
   },
   "resets?limit=50": {
-    "etag": "W/\"320ebb0e44c0eae227bdbe9dfcd8ad23e5c6bcc5c45ee37512fabf72960711e5\"",
+    "etag": "W/\"247743ddab51bf0581ba0e6a6d0497040bf92db2ebaea1a1cbcfd6f4025bb322\"",
     "body": {
       "data": [
         {
@@ -584,7 +584,7 @@
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-17T00:50:06.396Z"
+        "generated_at": "2026-12-17T01:32:10.867Z"
       }
     }
   }

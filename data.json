@@ -1,9 +1,9 @@
 {
-  "last_synced_at": "2026-12-17T08:50:06+08:00",
+  "last_synced_at": "2026-12-17T09:32:10+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
-  "tracked_since": "2026-12-09",
+  "tracked_since": "2026-11-16",
   "reset_stats": {
     "total": 77,
     "last_reset_at": "2026-12-12T04:09:55.000Z",
@@ -13,7 +13,7 @@
     "days_since_last": 4.9,
     "avg_interval_days": 5.9,
     "scheduled_reset": null,
-    "checked_at": "2026-12-17T08:50:06+08:00"
+    "checked_at": "2026-12-17T09:32:10+08:00"
   },
   "items": [
     {
@@ -427,6 +427,169 @@
       "category": "CLI"
     },
     {
+      "id": "chatgpt-2026-12-08-email-your-dot",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-08",
+      "title": "Email your dot",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "dot",
+        "Email",
+        "Pro",
+        "Business",
+        "Enterprise"
+      ],
+      "summary": "ChatGPT 的 dot 現在可以擁有專屬電子郵件地址，使用者能直接從收件匣轉寄郵件串或附件，或在對話中 CC 給 dot 並交辦任務。dot 可回信並寄送進度更新，且全程不需要將個人收件匣連接至 ChatGPT，省去在信箱與 ChatGPT 之間搬移內容的步驟。",
+      "mechanism": "- **專屬地址**：dot 有自己的電子郵件地址，使用者以寄信方式交辦任務。\n- **兩種交辦方式**：轉寄郵件串或附件給 dot，或在郵件對話中 CC dot，並說明需要的協助。\n- **雙向溝通**：dot 可以回信給使用者，也能寄送更新。\n- **不需連接收件匣**：使用此功能不必將信箱連接至 ChatGPT。\n- **指令來源限制**：dot 只能回應使用者本人的郵件與指令。\n- **官方範例**：\n  - 轉寄承包商的請款單，請 dot 與報價單比對。\n  - 在排程郵件串中 CC dot，請它找出所有人都方便的時間。\n- **原文未說明**：附件格式與大小、寄信用量上限、地址命名規則及資料保留方式，可查閱官方的 dot 電子郵件說明文件。",
+      "plans": "- **Pro、Business**：正在全球逐步推出。\n- **Enterprise**：預覽期間預設關閉，須由管理員為工作區開啟。\n- **其他方案（Free、Plus、Edu 等）**：原文未提及是否支援。",
+      "setup": "- **透過對話設定**：直接請 dot 設定電子郵件地址。\n- **透過個人檔案設定**：在網頁版或桌面版的 dot 個人檔案中設定。\n- **Enterprise 管理員**：前往 Workspace settings 為工作區開啟電子郵件功能。\n- **開始使用**：設定完成後，將郵件轉寄或 CC 至 dot 的地址，並寫明要它如何協助。\n- **注意事項**：功能為逐步推出，符合方案的帳號若尚未看到，可能需要稍候。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Email your dot"
+    },
+    {
+      "id": "chatgpt-2026-12-08-real-estate-agent-in-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-08",
+      "title": "Real Estate Agent in ChatGPT",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Real Estate Agent",
+        "Plugins",
+        "Web",
+        "Desktop"
+      ],
+      "summary": "ChatGPT 推出 Real Estate Agent 外掛，協助住宅房地產經紀人準備房源與行銷素材、比較物件、整理交易期限，並草擬客戶後續追蹤訊息。它將經紀人日常分散的文書與追蹤工作集中到 ChatGPT 中處理，另有 Real Estate 集合可瀏覽相關工具。",
+      "mechanism": "- **產品形式**：以外掛（plugin）形式提供，收錄於 ChatGPT 的 Plugins，並非新模型或獨立應用程式。\n- **房源與行銷**：協助準備房源（listing）資料與行銷素材。\n- **物件比較**：協助比較不同物件。\n- **期限管理**：協助整理交易相關的截止期限。\n- **客戶追蹤**：草擬給客戶的後續追蹤內容。\n- **使用限制**：部分工作流程需另外連接應用程式，或取決於帳號中可用的工具，因此不同帳號能使用的功能可能有差異。\n- **原文未涵蓋**：未說明需連接哪些應用程式、支援的地區與房源資料來源、底層模型或用量限制；可至 Plugins 中的外掛頁面與 ChatGPT Release Notes 進一步查閱。",
+      "plans": "- **適用方案**：ChatGPT Free、Go、Plus、Pro，以及 ChatGPT Business Standard 與 Premium。\n- **適用平台**：網頁版與桌面版。\n- **目標對象**：住宅房地產經紀人。\n- **未列出項目**：原文的適用範圍未提及 Enterprise、Edu 與行動裝置 App，是否支援請以官方後續說明為準。",
+      "setup": "1. 在網頁版或桌面版開啟 ChatGPT，進入 **Plugins**。\n2. 尋找 **Real Estate Agent**，或瀏覽 **Real Estate** 集合查看相關工具。\n3. 若工作流程需要外部資料或服務，請另行連接對應的應用程式，並確認帳號中可用的工具。\n\n原文未提供詳細的安裝步驟、管理員設定或設定檔需求。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Real Estate Agent in ChatGPT"
+    },
+    {
+      "id": "codex-2026-12-08-app",
+      "source": "codex-changelog",
+      "date": "2026-12-08",
+      "title": "Codex app",
+      "status": "改版",
+      "tags": [
+        "Codex",
+        "Codex App",
+        "macOS",
+        "Linux",
+        "Windows",
+        "Enterprise"
+      ],
+      "summary": "Codex App 於 12 月 8 日推出 macOS 與 Linux 版更新，Windows 版隨後透過 Microsoft Store 另行推送。本次強化 pull request 留言中的建議修改檢視、SSH 專案檔案下載，以及自動審查（automatic review）因連續拒絕而結束回合時的原因說明。管理員也能在受管裝置上封鎖本機 Codex 工作階段，並停用桌面寵物（desktop pets）功能；另修正多項瀏覽器、PDF 預覽與視窗操作問題。",
+      "mechanism": "**新功能**\n- **PR 建議修改**：在 pull request 留言中，可看出審查者建議取代或刪除哪些程式碼行，並可複製建議的取代內容。\n- **SSH 專案檔案下載**：可將 SSH 專案中的檔案另存到本機電腦的 Downloads 資料夾。\n- **自動審查中止說明**：automatic review 因多次拒絕而結束回合時，Codex 會顯示最後一個遭封鎖的動作、原因（若可取得），以及可繼續進行的方式。\n- **管理員控管**：可在受管裝置上封鎖本機 Codex 工作階段，也可停用整個桌面寵物功能，或僅停用寵物建立。\n\n**效能改善與錯誤修正**\n- 在 PDF 預覽中使用 **Find**，不會再影響原本的對話搜尋。\n- 關閉瀏覽器分頁後，快速連按兩次關閉快捷鍵不會再連帶關閉 App 視窗。\n- 確認 **Revert** 或 **Delete** 期間若切換 checkout，App 會要求取消，並在新的 checkout 中重試。\n- 同一網站同時觸發多個下載時，瀏覽器會套用已儲存的決定，不再逐檔詢問。\n- 在 Windows 下載文件或圖片時，**Save As** 預設採用原始檔案類型。\n\n**原文範圍**：未提供 App 版本號，也未列出具體的效能數據。",
+      "plans": "- **適用對象**：macOS、Linux 與 Windows 的 Codex App 使用者。\n- **方案限制**：原文未說明適用的 ChatGPT 方案，也未提及一般功能有方案差異。\n- **管理員控管功能**：適用於受管裝置的管理員。由於說明文件位於 Codex 的 enterprise 路徑下，推斷主要對象為 Enterprise 等由組織集中管理的環境，實際資格請以官方文件為準。",
+      "setup": "**更新方式**\n- macOS／Linux：更新已於 12 月 8 日推出，請將 Codex App 更新至最新版；原文未說明具體更新步驟。\n- Windows：透過 Microsoft Store 另行推送，原文未註明確切日期，可至 Microsoft Store 檢查更新。\n\n**功能操作**\n- 下載 SSH 專案檔案：在該檔案的 **Open** 選單中選擇 **Download a copy**。\n- 原文未提及其他一般功能與修正需要額外設定，推斷更新後即可使用。\n\n**管理員設定**（原文未列出設定鍵名稱，請參閱官方 managed configuration 文件）\n- 封鎖本機 Codex 工作階段：https://developers.openai.com/codex/enterprise/managed-configuration#disable-local-codex-sessions\n- 停用桌面寵物或僅停用寵物建立：https://developers.openai.com/codex/enterprise/managed-configuration#disable-codex-feature-surfaces\n- 建議先在少量受管裝置上測試，再擴大套用封鎖本機工作階段的設定，以免中斷開發者的工作。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-08-app"
+    },
+    {
+      "id": "chatgpt-2026-12-04-composer-predictions-for-chatgpt-pro",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-04",
+      "title": "Composer predictions for ChatGPT Pro",
+      "status": "GA",
+      "tags": [
+        "ChatGPT",
+        "Composer predictions",
+        "Pro",
+        "Codex",
+        "ChatGPT Work"
+      ],
+      "summary": "Composer predictions 正式結束 Beta。ChatGPT 回覆後，可能會依目前對話內容建議下一則訊息，使用者按一個鍵即可帶入訊息框，編輯後再送出，減少重複輸入後續提問的負擔。此功能以個人 ChatGPT Pro 使用者為對象，並正從 Codex 桌面應用程式的本機與 SSH 執行緒，逐步擴展至 Codex cloud 執行緒與 ChatGPT Work。",
+      "mechanism": "- **運作方式**：在對話中收到回覆後，可能會出現一則根據目前對話產生的建議訊息；原文用語為「可能」（may），並非每次回覆後都保證出現。\n- **使用者保有控制權**：建議帶入訊息框後可先編輯再送出，也可以忽略建議、自行輸入。\n- **已可使用的範圍**：Codex 桌面應用程式中的本機（local）與 SSH 執行緒持續提供。\n- **逐步擴展中**：Codex cloud 執行緒，以及桌面版、網頁版與行動版的 ChatGPT Work；原文未提供完成時程。\n- **用量與計費**：產生建議不另外收費、不消耗 credits，也不計入用量限制；實際送出訊息時，仍適用一般的用量限制與計費規則。\n- **原文未說明之處**：未提及建議所使用的模型、支援地區清單，以及關閉此功能的方式。",
+      "plans": "- **適用方案**：個人 ChatGPT Pro 使用者。\n- **資格條件**：須年滿 18 歲，且位於支援地區。\n- **其他方案**：原文未提及 Free、Plus、Business、Enterprise 或 Edu 是否適用。",
+      "setup": "- **啟用方式**：原文未列出設定路徑或手動啟用步驟；符合資格且功能已開放時，建議可能會在回覆後出現。\n- **桌面版／網頁版**：按 `Tab` 將建議加入訊息框。\n- **行動版**：按空白鍵（Space）將建議加入訊息框。\n- **送出前**：建議先檢查並視需要編輯內容，因為送出後即適用一般用量限制與計費。\n- **尚未看到功能時**：Codex cloud 執行緒與 ChatGPT Work 仍在逐步開放，可先確認方案、年齡與地區資格，並留意 ChatGPT Release Notes 的後續更新。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Composer predictions for ChatGPT Pro"
+    },
+    {
+      "id": "codex-2026-12-04-app",
+      "source": "codex-changelog",
+      "date": "2026-12-04",
+      "title": "Codex app",
+      "status": "改版",
+      "tags": [
+        "Codex",
+        "Codex App",
+        "Windows",
+        "WSL",
+        "Worktree",
+        "Git"
+      ],
+      "summary": "Codex app 本次更新新增 Spell check 開關，並在核准瀏覽器下載時提供 **Allow for this site** 選項，可一次放行該網站日後在所有聊天中的下載，減少重複核准。其餘重點為 worktree、fork、Review 與整合式終端機的行為改善，並修正使用 WSL 中建立的設定檔（profile）時，Windows 版可能無法啟動的問題。",
+      "mechanism": "**新功能**\n- **Spell check 開關**：控制 app 是否在草稿中以底線標示拼字錯誤的字詞。\n- **網站層級的下載授權**：核准瀏覽器下載時選擇 **Allow for this site**，即允許該網站日後在所有聊天中的下載。若選擇允許所有網站下載，app 會要求再次確認；已封鎖的網站仍維持封鎖。\n\n**worktree 與 Git**\n- 還原 worktree 時，會顯示 Git 簽出（checkout）檔案的進度。\n- 將聊天 fork 到新的 worktree 時，不再把巢狀 worktree 連同變更一併複製。\n- 將 linked worktree 與預設分支比較時，**Review** 會使用遠端分支，即使本機有同名分支也一樣。\n\n**聊天與終端機**\n- 若某個 fork 仍在使用已封存聊天的歷史紀錄，app 會說明為何暫時無法刪除原始聊天。\n- 整合式終端機在有新輸出時，會保留使用者往回捲動後的閱讀位置。\n\n**錯誤修正**\n- 修正使用 Windows Subsystem for Linux（WSL）中建立的設定檔（profile）時，可能導致 Windows 版 app 無法啟動的問題。\n\n**影響提醒**：Review 的比較基準為遠端分支，因此本機同名分支上尚未推送的提交不會納入基準，判讀差異時宜留意（此為依原文行為的推論）。",
+      "plans": "原文未標示適用方案或版本號。依中繼資料（Products: Codex）推斷，對象為 Codex app 使用者，實際可用範圍請以官方說明為準。\n\n- **Windows 搭配 WSL 的使用者**：與啟動問題修正直接相關。\n- **常用 worktree、fork 與 Review 的開發者**：受行為調整影響最多。\n- **會透過 Codex 進行瀏覽器下載的使用者**：可評估採用網站層級授權。",
+      "setup": "- **更新方式**：原文未提供版本號或升級步驟，請將 Codex app 更新至最新版本，並至官方 changelog 查閱詳情。\n- **Spell check**：前往 **Settings > Appearance > Advanced** 開啟或關閉。\n- **下載授權**：在瀏覽器下載的核准提示中選擇 **Allow for this site**。建議只對信任的網站使用，並審慎評估是否允許所有網站。\n- **其他改善與修正**：原文未列出需手動設定的項目，推斷更新後即生效。\n- **WSL 啟動問題**：先前受影響的 Windows 使用者，可於更新後重新啟動 app 確認是否已排除。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-04-app"
+    },
+    {
+      "id": "github-release-468588976",
+      "source": "codex-cli-changelog",
+      "date": "2026-12-04",
+      "title": "Codex CLI Release: 0.174.0",
+      "status": "改版",
+      "tags": [
+        "Codex CLI",
+        "v0.174.0",
+        "Codex",
+        "Cloud",
+        "Agent Command Center",
+        "Windows"
+      ],
+      "summary": "Codex CLI 0.174.0 把 Cloud 對話帶進終端機：可用 codex --cloud 開新對話、以 codex resume --cloud 重新開啟，並在 Agent Command Center 一併瀏覽本機與已連線的 Cloud 任務。此版也強化 /diff 並排檢視、/status 分頁報告與登入引導，同時修正 Cloud 斷線後的訊息復原、唯讀對話的限制延續，以及 Linux 與 Windows 沙箱可經由 symlink 或 junction 觸及同一目錄時的檔案系統限制問題。",
+      "mechanism": "**新功能**\n- **Cloud 對話**：新對話可用 --env <ENV_ID> 指定環境，終端機會記住每個專案所選的環境。\n- **Agent Command Center**：本機與已連線的 Cloud 任務集中瀏覽；啟用 features.tui_workspace 後，寬螢幕終端機可將任務清單停靠在全螢幕對話旁並調整大小。\n- **檢視體驗**：/diff 可與對話並排；開啟檔案引用時會標示完整的引用行範圍；支援的終端機可直接在回覆中預覽本機 Markdown 圖片。\n- **推理摘要**：新對話可選 Auto、Concise、Detailed 或 None，OpenAI 模型在終端機中預設為 Auto。\n- **登入引導**：預設提供 Google Cloud Vertex AI 與自訂閘道的設定引導；相容的 HTTPS 閘道可透過 /models 端點填入模型選單。\n- **/status**：改為分頁報告，顯示即時用量、速率限制與目前對話已確認的權限，可複製單一欄位或整份報告。\n\n**錯誤修正**\n- **Cloud 斷線復原**：長對話也能補回遺漏的回覆並保留草稿，佇列訊息會等歷史紀錄同步後才送出。\n- **權限與沙箱**：唯讀對話多次恢復後仍維持限制；同一目錄可經由 symlink 或 junction 存取時，Linux 與 Windows 沙箱也會落實檔案系統限制。\n- **codex exec**：新對話會遵循已設定的核准方式，恢復或分叉時沿用已儲存的政策與審查者；需要人工審查者時會發出警告，並拒絕需互動式核准的請求。\n- **中斷處理**：在啟動階段中斷回合，會將已接受的提示保留在歷史紀錄中，並停止仍在啟動的可恢復 shell 指令。\n- **文字處理**：在以按鍵形式傳送貼上內容的終端機中，多行貼上會保留換行與縮排，避免提前送出；阿拉伯文、希伯來文與程式碼、網址或數字混排時，會以正確的閱讀順序顯示，複製時保留原文。\n\n**文件與維護**\n- 內建的 MCP 狀態列指南新增欄位與徽章排版，以及供舊版用戶端使用的純文字備援說明；CLI README 新增行內 diff 與基準測試結果並排預覽的示例。\n- 遠端外掛安裝與更新時，會先驗證已簽署封存檔的摘要與簽章，再解壓縮檔案。\n- 還原長對話時，會批次處理歷史分頁與終端機寫入，減少重複重繪。\n- 隨附 ripgrep 16.0.0 供檔案搜尋使用。",
+      "plans": "適用於 **Codex CLI** 使用者。原文未說明 Free、Plus、Pro、Business、Enterprise、Edu 或 API 等方案的差異，也未說明 Cloud 對話是否有方案限制，請以官方文件與帳號實際權限為準。\n\n中繼資料標示的平台為 Windows 與 Linux；原文並未說明 macOS 不適用，不宜據此解讀為不支援。\n\n特別相關的對象（依更新內容推斷）：\n- 使用 Cloud 任務的開發者\n- 以 codex exec 執行自動化流程的團隊\n- 透過 Google Cloud Vertex AI 或自訂閘道連線的組織",
+      "setup": "原文未提供升級指令，請依原本的安裝方式更新至 0.174.0，並參閱官方 changelog。\n\n**開始使用**\n- 開啟新的 Cloud 對話：codex --cloud，可加上 --env <ENV_ID> 指定環境\n- 重新開啟 Cloud 對話：codex resume --cloud\n- 停靠任務清單：啟用 features.tui_workspace（中繼資料標註涉及實驗性旗標；原文未列出設定檔寫法）\n- 調整推理摘要：在 /config 的 Sessions 中選擇，適用於新對話\n- 查看用量、速率限制與權限：執行 /status\n- 並排檢視變更：執行 /diff\n\n**注意事項**\n- Cloud 自動重新連線失敗時，可按 Ctrl+R。\n- 使用 codex exec 的自動化流程，建議升級後檢查核准設定，因為需要互動式核准的請求會被拒絕。\n- 自訂閘道若要自動填入模型選單，須為相容的 HTTPS 閘道並提供 /models 端點。\n- 錯誤修正與外掛簽章驗證未見需另行啟用的說明，推斷更新後即生效。",
+      "url": "https://developers.openai.com/codex/changelog/#github-release-468588976",
+      "version": "0.174.0",
+      "category": "CLI"
+    },
+    {
+      "id": "chatgpt-2026-12-03-tax-checkup-in-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-03",
+      "title": "Tax Checkup in ChatGPT",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Tax Checkup",
+        "Finances in ChatGPT",
+        "Free",
+        "Plus",
+        "Pro"
+      ],
+      "summary": "ChatGPT 推出 Tax Checkup，協助使用者在報稅季前蒐集並整理所需資訊，估算可能應補繳或可退回的稅額，並探索可能適用的稅務優惠。使用者可先以手邊現有資訊起步，再隨新資料逐步修正估算，不必先備妥稅務文件或連結銀行帳戶。此功能定位為報稅前的準備工具，不會代為申報或繳款。",
+      "mechanism": "主要功能：\n- 資訊整理：協助蒐集並彙整報稅季所需資訊。\n- 稅額估算：預估可能應繳或可退回的金額，並可在取得新資料後持續修正。\n- 稅務優惠探索：找出可能適用於個人情況的 tax breaks。\n- 低門檻起步：沒有稅務文件或未連結銀行帳戶也能開始。\n\n限制與注意範圍：\n- 不會代為提交報稅資料，也不會代為付款。\n- 結果屬於估算，重要細節應與自己的紀錄核對；如需針對個人情況的建議，應諮詢合格稅務專業人士。\n- 原文未說明估算方法、支援的稅種或稅務年度，以及資料處理方式；延伸資訊可查閱官方說明文章「Finances in ChatGPT」。",
+      "plans": "適用於美國境內符合資格的 ChatGPT Free、Go、Plus 與 Pro 使用者，目前於 Chat 中逐步推出。原文未列出具體資格條件，也未提及 Business、Enterprise、Edu 方案或美國以外地區。",
+      "setup": "- 啟用方式：在 ChatGPT 的 Chat 中直接要求執行 tax checkup 即可開始，例如輸入「Run a tax checkup」。\n- 事前準備：可先提供手邊已有的資訊，之後再補充細節以修正估算；稅務文件與銀行帳戶連結皆非必要條件。\n- 推出進度：功能採逐步推出，符合資格的帳號也可能尚未看到；原文未提供完整開放時程，也未提及需要手動調整的設定。\n- 使用提醒：正式申報與繳款仍須自行透過其他管道完成，並於申報前核對重要數字。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Tax Checkup in ChatGPT"
+    },
+    {
+      "id": "chatgpt-2026-12-03-edit-plugins-directly-in-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-03",
+      "title": "Edit plugins directly in ChatGPT",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Plugins",
+        "Skills",
+        "視覺化編輯器"
+      ],
+      "summary": "具備外掛編輯權限的使用者，現在可直接在 ChatGPT 內編輯外掛（plugin），不必先開啟對話。過去若只想改一句指令或修正參考檔案的小錯誤，透過對話描述較為迂迴；新的視覺化編輯器可直接開啟 skill 進行精準修改，也能管理外掛名稱、描述與所含 Skills。",
+      "mechanism": "- **直接編輯內容**：可開啟外掛中的 skill，更新單一指令，或修正參考檔案（reference file）中的細節。\n- **編輯外掛資訊**：視覺化編輯器支援重新命名外掛及變更描述。\n- **管理 Skills**：可在外掛中新增或移除 skill。\n- **對話式編輯仍保留**：仍可在聊天中描述想要的變更，兩種方式並存。\n- **權限限制**：僅能編輯自己具有編輯權限的外掛。\n- **原文未說明的範圍**：未提及版本紀錄、復原機制、變更對其他使用者的生效時機，以及支援的平台（網頁、桌面或行動裝置）；建議查閱官方的外掛編輯說明文件。",
+      "plans": "適用於 ChatGPT 中具備外掛編輯權限（plugin edit permissions）的使用者。原文未列出適用的方案名稱（如 Free、Plus、Pro、Business、Enterprise、Edu），也未說明各方案是否有差異；實際可用性請以帳號或工作區內的權限為準。",
+      "setup": "1. 在 ChatGPT 開啟 **Plugins**。\n2. 選擇你有權限編輯的外掛。\n3. 在更多選項選單（**•••**）中選取 **Edit**，即可開始編輯。\n\n若偏好對話方式，也可直接在聊天中描述變更。原文未提及需要額外啟用的設定；若看不到 **Edit**，建議先確認自己是否具備該外掛的編輯權限。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Edit plugins directly in ChatGPT"
+    },
+    {
       "id": "reset-2128395632465576043",
       "source": "codex-resets",
       "date": "2026-12-03",
@@ -446,6 +609,130 @@
       "url": "https://x.com/thsottiaux/status/2128395632465576043",
       "author": "@thsottiaux",
       "category": "regular"
+    },
+    {
+      "id": "chatgpt-2026-12-02-dots-are-now-available-on-plus-in-supported-regions-and-on-pro-in-the-eea-uk-and-switzerland",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-02",
+      "title": "Dots are now available on Plus in supported regions and on Pro in the EEA, UK, and Switzerland",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Dots",
+        "Plus",
+        "Pro",
+        "ChatGPT Wallet",
+        "Activity view"
+      ],
+      "summary": "ChatGPT 的主動式助理 Dots 擴大開放：支援地區的 Plus 使用者，以及 EEA、英國與瑞士的 Pro 使用者，年滿 18 歲即可使用。dot 能在對話之間持續工作，例如提醒漲價並協助議價、找出未察覺的行程衝突，或長期維護銷售追蹤表。本次也逐步推出 Activity view，讓使用者掌握 dot 在背景的工作狀況，並支援經核准後以已儲存的登入資訊登入網站。",
+      "mechanism": "- **主動式持續運作**：dot 不限於單次對話，可在對話之間繼續處理工作，並承接持續性職責。\n- **Activity view（逐步推出中）**：可檢視 dot 正在處理、已經完成，以及在背景持續留意的事項。\n- **cloud computer 過程可見**：dot 使用其 cloud computer 時，使用者可直接在對話中跟看操作過程。\n- **網站登入**：經使用者核准後，dot 可登入「支援的網站」，登入資訊來源包括：\n  - ChatGPT Password Manager 中儲存的登入資訊\n  - 已連接的 1Password vault\n  - iOS 與 Android 上的本機密碼管理工具\n- **ChatGPT Wallet**：美國符合資格的 Plus 與 Pro 使用者，擁有 dot 後即可使用。\n- **原文未說明的範圍**：未列出 Plus 的支援地區清單、支援登入的網站、用量限制，以及 Activity view 的完整推出時程。",
+      "plans": "- **Plus**：支援地區內年滿 18 歲的使用者。\n- **Pro**：年滿 18 歲的使用者，本次新增 EEA、英國與瑞士。\n- **ChatGPT Wallet**：僅限美國符合資格的 Plus 與 Pro 使用者，且須已有 dot。\n- **其他方案**：原文未提及 Free、Business、Enterprise 與 Edu，不宜據此推定是否適用。",
+      "setup": "1. 以桌面瀏覽器開啟 chatgpt.com/dots，或在 ChatGPT 桌面版或行動版 App 中找到自己的 dot。\n2. 依官方說明完成 dot 設定並連接所需的應用程式；原文未列出詳細步驟，可從 ChatGPT Release Notes 查閱相關說明。\n3. 若要讓 dot 登入網站，需準備上述任一登入資訊來源，並由使用者核准。\n\n**注意事項**：Activity view 為逐步推出，若尚未看到，可能是還未開放至該帳號。建議先確認所在地區與年齡是否符合資格，並在核准登入前檢視 dot 要存取的網站。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Dots are now available on Plus in supported regions and on Pro in the EEA, UK, and Switzerland"
+    },
+    {
+      "id": "chatgpt-2026-12-02-an-updated-chatgpt-mobile-experience",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-02",
+      "title": "An updated ChatGPT mobile experience",
+      "status": "改版",
+      "tags": [
+        "ChatGPT",
+        "iPhone Duo",
+        "Plus",
+        "Pro",
+        "Business"
+      ],
+      "summary": "OpenAI 正逐步向 ChatGPT Plus、Pro 與 Business 使用者推出更新版行動體驗，iPhone Duo 使用者也包含在內。使用者可將常用功能釘選到分頁列（tab bar），並透過 More 分頁探索 ChatGPT 的其他功能，讓常用入口更符合個人習慣。",
+      "mechanism": "- **自訂分頁列**：可將喜愛的功能釘選到 tab bar，方便直接取用。\n- **More 分頁**：開啟後可探索 ChatGPT 提供的更多功能。\n- **裝置範圍**：原文特別點名涵蓋 iPhone Duo，但未說明是否有專屬版面，也未逐一列出支援的平台（如 Android）。\n- **推出方式**：採逐步推出（gradually rolling out），同方案的使用者取得更新的時間可能不同。\n- **原文未涵蓋**：可釘選的功能清單、數量上限、最低 App 版本，以及全面推出的時程。",
+      "plans": "- **適用方案**：ChatGPT Plus、Pro、Business。\n- **適用對象**：使用 ChatGPT 行動版的上述方案使用者，包含 iPhone Duo 使用者。\n- **未提及方案**：原文未提到 Free、Enterprise 與 Edu，也未說明後續是否開放。",
+      "setup": "- **啟用方式**：由 OpenAI 逐步推送，原文未提及需手動開啟的設定。\n- **開始使用**：取得新版體驗後，可將常用功能釘選到 tab bar，並開啟 More 分頁查看其他功能；原文未提供詳細操作步驟。\n- **尚未看到新版時**：可能是尚未輪到該帳號，建議先將 ChatGPT App 更新至最新版本（此為一般性建議，非原文說明）。\n- **後續查閱**：可留意 OpenAI Help Center 的 ChatGPT Release Notes，確認推出進度與適用範圍。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "An updated ChatGPT mobile experience"
+    },
+    {
+      "id": "chatgpt-2026-12-02-sign-in-to-websites-with-1password-in-chatgpt-work-and-dots",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-02",
+      "title": "Sign in to websites with 1Password in ChatGPT Work and dots",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "ChatGPT Work",
+        "1Password",
+        "dots",
+        "cloud browser",
+        "Passwords"
+      ],
+      "summary": "ChatGPT Work 現已支援以 1Password 登入網站；若你擁有 dot，當 dot 要求你登入時也能使用 1Password。使用者可從已連結的 1Password 保管庫中選擇並核准已儲存的登入資訊，且密碼不會顯示給 AI 模型，讓需要登入的網站任務不必在對話中提供密碼。",
+      "mechanism": "- **登入流程**：登入過程中出現 1Password 選項時，由使用者從已連結的保管庫選擇一筆已儲存的登入資訊，並親自核准使用。\n- **密碼隔離**：官方說明密碼不會顯示給 AI 模型；原文未進一步說明填入方式、加密或紀錄保存等技術細節。\n- **適用情境**：涵蓋 ChatGPT Work，以及 dot 要求使用者登入的情境。\n- **帳號限制**：原文說明可連結託管於 1password.com 的個人 1Password 帳號，未提及 1Password 公司或團隊帳號、其他網域的支援情形。\n- **出現時機**：原文用語為「當 1Password 被提供時」，因此不宜假設每個網站或每次登入都會出現此選項。\n- **可隨時撤銷**：使用者可隨時中斷 1Password 連結。",
+      "plans": "- **ChatGPT Work**：適用 ChatGPT Plus、Pro 與 Business。\n- **dots**：擁有 dot 的使用者，可在 dot 要求登入時使用；原文未另列 dot 的方案條件。\n- **其他方案**：原文未提及 Free、Enterprise 與 Edu 是否支援。\n- **必要條件**：需有託管於 1password.com 的個人 1Password 帳號。",
+      "setup": "1. 在 ChatGPT Work 或 dot 提示登入時，選取「1Password」。\n2. 連結託管於 1password.com 的個人 1Password 帳號；可在登入過程中連結，或前往 **Settings > Passwords** 設定。\n3. 從保管庫選擇要使用的登入資訊並核准。\n4. 如不再使用，可隨時中斷 1Password 連結。\n\n完整步驟請參閱 OpenAI Help Center 的「Using cloud browser in ChatGPT」。原文未提及需要更新應用程式版本或由管理員另行啟用；Business 團隊導入前，建議先確認內部的憑證使用政策。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Sign in to websites with 1Password in ChatGPT Work and dots"
+    },
+    {
+      "id": "chatgpt-2026-12-02-updated-salesforce-workflows-in-chatgpt-beta",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-02",
+      "title": "Updated Salesforce workflows in ChatGPT (beta)",
+      "status": "Beta",
+      "tags": [
+        "ChatGPT",
+        "Salesforce",
+        "Sales Cloud",
+        "Marketing Cloud",
+        "Revenue Cloud",
+        "Voice"
+      ],
+      "summary": "ChatGPT 的 Salesforce 外掛推出更新版工作流程（beta），將更多銷售、行銷與營收營運工作帶入 ChatGPT，讓團隊直接運用既有的 Salesforce 資料與流程。外掛涵蓋 Sales Cloud、Marketing Cloud 與 Revenue Cloud，並可搭配 Voice 或 dot 使用；紀錄變更仍受工作區管理員控管，以及 Salesforce 本身的權限與核准機制約束。",
+      "mechanism": "**主要工作流程**\n- **Sales Cloud**：檢視有風險的交易、準備客戶會議、草擬後續追蹤內容，以及準備商機（opportunities）更新。\n- **Marketing Cloud**：草擬目標式行銷活動供審閱、評估成效，並找出可改善之處。\n- **Revenue Cloud**：運用 Salesforce 的產品與定價資料建立或修改報價，並透過 Salesforce 送交核准。\n\n**跨介面使用**\n- 外掛可在 ChatGPT 各處使用，包括語音與 dot。\n- 官方範例：先用語音討論某個客戶帳戶的變動，再請 dot 持續更新會議簡報，並在 Slack 標示異動。\n\n**權限與控管**\n- 工作區管理員可控制外掛的存取權，以及哪些工具能夠變更紀錄。\n- Salesforce 仍會套用所連結帳號的權限、驗證規則與必要核准。\n- 使用者應審閱擬議的紀錄變更，並依確認提示操作。\n\n**限制**\n- 此更新標示為 beta；個別工作流程、語音與 dot 能否使用，取決於方案與工作區設定。\n- 原文未列出與舊版外掛的逐項差異，也未說明正式開放時程。",
+      "plans": "- **適用對象**：已取得存取權的 ChatGPT 工作區，主要面向使用 Salesforce 的銷售、行銷與營收營運團隊。\n- **方案限制**：原文未列出具體方案名稱，僅說明個別工作流程、語音與 dot 的存取權依方案與工作區設定而定。\n- **推斷**：從「工作區」與「管理員控管」的描述來看，應以 Business、Enterprise 等具工作區管理功能的方案為主；實際範圍請以官方說明或管理員設定為準。",
+      "setup": "**一般使用者**\n1. 在 ChatGPT 工作區中開啟 Salesforce 外掛。\n2. 若出現提示，請連結自己的 Salesforce 帳號。\n3. 執行會變更紀錄的操作時，先審閱擬議內容，再依提示確認。\n\n**工作區管理員**\n- 設定外掛的存取權，以及可變更紀錄的工具。\n- 若團隊已在使用此外掛，建議檢查目前允許的工具，以及新工具的啟用方式。\n\n**注意事項**\n- 若看不到外掛或特定工作流程，請向管理員確認方案與工作區設定。\n- 原文未提供詳細的設定選單路徑，可查閱 ChatGPT Release Notes 中連結的 Salesforce 外掛說明。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Updated Salesforce workflows in ChatGPT (beta)"
+    },
+    {
+      "id": "codex-2026-12-02-gpt-56-retirement",
+      "source": "codex-changelog",
+      "date": "2026-12-02",
+      "title": "Retiring GPT-5.6 Sol and Terra in Codex",
+      "status": "退役",
+      "tags": [
+        "Codex",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "GPT-6.2 Sol",
+        "GPT-6.1 Terra"
+      ],
+      "summary": "Codex 於 2026 年 12 月 2 日起，對多數使用者從模型選單移除 GPT-5.6 Sol 與 GPT-5.6 Terra。既有對話串仍可繼續使用；自 12 月 23 日起，在受影響的對話串再次傳送訊息時，Codex 會自動切換至對應的後繼模型，讓進行中的工作得以延續。",
+      "mechanism": "- **12 月 2 日（第一階段）**：GPT-5.6 Sol 與 GPT-5.6 Terra 從多數使用者的模型選單（model picker）中移除，既有對話串仍可繼續工作。\n- **12 月 23 日起（第二階段）**：在受影響的對話串下一次傳送訊息時，Codex 會自動切換模型。\n- **模型對應關係**：\n  - GPT-5.6 Sol → **GPT-6.2 Sol**\n  - GPT-5.6 Terra → **GPT-6.1 Terra**\n- **留意版本差異**：兩者的後繼版本不同，Sol 對應 GPT-6.2，Terra 則對應 GPT-6.1。\n- **原文未說明的範圍**：公告未說明哪些使用者不在「多數使用者」之列，也未提及退役原因、新舊模型的行為或用量差異，以及 API 是否受影響。",
+      "plans": "- **適用產品**：Codex（依中繼資料標示）。\n- **影響對象**：原文僅表示「多數使用者」，未列出 Free / Plus / Pro / Business / Enterprise / Edu 等個別方案，也未說明例外對象。\n- **最直接受影響者**：仍有對話串使用 GPT-5.6 Sol 或 GPT-5.6 Terra 的 Codex 使用者。\n- **API 與 Codex CLI**：原文未個別說明，請以官方模型頁面為準。",
+      "setup": "- **自動生效**：選單移除已於 12 月 2 日生效；受影響的對話串自 12 月 23 日起，會在下次傳送訊息時自動切換，原文未要求手動遷移。\n- **建議提前驗證（編輯建議）**：可在 12 月 23 日前，先以 GPT-6.2 Sol 或 GPT-6.1 Terra 測試重要工作流程，確認輸出符合預期。\n- **建議檢查設定（編輯建議）**：若曾在 config.toml、腳本或團隊文件中指定 GPT-5.6 Sol 或 GPT-5.6 Terra，建議一併盤點；原文未說明這類固定設定會如何處理。\n- **查閱方向**：詳見 Codex 官方模型頁面的「GPT-5.6 Sol and Terra retirement」段落（/codex/models#gpt-56-sol-and-terra-retirement）。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-02-gpt-56-retirement"
+    },
+    {
+      "id": "github-release-465721177",
+      "source": "codex-cli-changelog",
+      "date": "2026-12-02",
+      "title": "Codex CLI Release: 0.173.0",
+      "status": "改版",
+      "tags": [
+        "Codex CLI",
+        "v0.173.0",
+        "MCP",
+        "Hooks",
+        "requirements.toml",
+        "OAuth"
+      ],
+      "summary": "Codex CLI v0.173.0 強化了擴充整合與企業管控：MCP 連線改為預設共用，支援的同步 hooks 可將 onFailure 設為 block，讓未通過的 PreToolUse 檢查直接阻止工具執行，管理者也能全面封鎖 daemon 更新。終端機體驗同步改善，包括可自訂對齊的狀態列與更完整的 Mermaid、數學式呈現，並修正圖片附件遺失、側邊欄預覽未更新，以及執行中執行緒未套用新核准政策等問題。",
+      "mechanism": "**新功能**\n- **狀態列對齊**：自訂狀態列的項目可靠左、置中、靠右，或分散排列於整個終端機寬度（#62569、#62637）。\n- **終端機 Markdown**：可呈現 Mermaid 流程圖箭頭上的多行標籤、展示數學式中帶標籤的 underbrace，以及單一字元上方的 `\\widetilde`（#62550、#62554、#62577）。\n- **MCP 連線共用**：Codex 預設共用 MCP 連線，並相容要求以 `initialize` 作為第一個請求的舊版本機伺服器（#62552）。\n- **Hooks 失敗即阻擋**：支援的同步 command 與 MCP tool hooks 可將 `onFailure` 設為 `block`；PreToolUse 檢查失敗時，該工具不會執行（#62831）。\n- **封鎖 daemon 更新**：管理者可透過 `features.daemon_updates = false` 同時封鎖排程與手動更新（#62690）。\n- **OAuth 自動探索**：省略 `config_server.oauth` 時，Codex 會自動探索 config server 公布的 OAuth 端點（#62824）。\n\n**錯誤修正**\n- 已開啟的側邊欄預覽會隨磁碟檔案變更重新整理，即使編輯器在存檔時是以取代檔案的方式寫入（#62583）。\n- 貼上圖片路徑時會建立私有副本，送出前移動或刪除原始檔都不影響附件（#62687）。\n- 其他用戶端做出變更時，Agents 總覽會更新 Cloud 執行緒的名稱、狀態與未讀標示（#62858）。\n- 任務提及選擇器改為對畫面上所見的標題進行模糊比對，並在結果中保留近期執行緒（#62691）。\n- 重新載入設定、登入或登出時，執行中的執行緒會套用更新後的核准要求與 Guardian 政策（#62585、#62614）。\n- 即使上傳停滯或失敗，Codex 仍可回報伺服器拒絕 WebSocket 請求的原因，包含請求過大（#62749、#62771）。\n\n**文件與維護**\n- TUI 樣式指南新增快捷鍵與動作的搭配方式，以及 `esc close` 這類提示的樣式說明（#62560）。\n- npm 套件體積縮小，減少安裝或更新時的下載量；原文未提供具體縮減幅度（#62643）。",
+      "plans": "- **適用對象**：Codex CLI 使用者。原文未列出 ChatGPT 方案限制，也未說明各功能是否因方案而異。\n- **企業與 IT 管理者**：`features.daemon_updates` 屬於受管理設定，適用於以 managed `requirements.toml` 或本機 MDM 政策統一管理 Codex 的組織。\n- **Hooks 與 MCP 開發者**：應特別留意 `onFailure` 與 MCP 連線預設共用的行為變更。\n- **Cloud 執行緒使用者**：Agents 總覽的同步修正與使用 Cloud 執行緒的人相關。",
+      "setup": "**更新方式**\n- 將 Codex CLI 更新至 v0.173.0。原文未附升級指令；以 npm 安裝者通常可執行 `npm install -g @openai/codex@0.173.0`，再以 `codex --version` 確認版本。\n\n**更新後即適用**\n- MCP 連線共用為預設行為；Markdown 呈現改善與各項錯誤修正，原文也未提及需要額外設定。\n\n**需自行設定**\n- **Hooks**：在支援的同步 command 或 MCP tool hook 中將 `onFailure` 設為 `block`。建議先確認檢查腳本穩定，以免腳本本身故障而擋下工具。\n- **封鎖 daemon 更新**：在 managed `requirements.toml` 或本機 MDM 政策中設定 `features.daemon_updates = false`。此設定連手動 daemon 更新也會封鎖，建議先規劃好版本更新流程。\n- **OAuth 自動探索**：省略 `config_server.oauth` 即可，前提是 config server 有公布 OAuth 端點。\n- **狀態列**：可調整自訂狀態列的對齊方式，但原文未列出設定鍵名。\n\n**注意事項**\n- 中繼資料標示「experimental flags」，但原文未指明哪些功能屬於實驗性質。完整設定語法請查閱官方 changelog 與上述 PR 編號。",
+      "url": "https://developers.openai.com/codex/changelog/#github-release-465721177",
+      "version": "0.173.0",
+      "category": "CLI"
     },
     {
       "id": "reset-2127987172976529572",
@@ -468,6 +755,106 @@
       "category": "regular"
     },
     {
+      "id": "chatgpt-2026-12-01-find-movies-and-showtimes-in-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-01",
+      "title": "Find movies and showtimes in ChatGPT",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "電影搜尋",
+        "Fandango",
+        "Free",
+        "Go",
+        "Plus"
+      ],
+      "summary": "ChatGPT 新增電影與場次搜尋，可協助尋找附近正在上映的電影、比較戲院與放映時間，並開啟售票業者網站的購票連結。使用者只要以電影、戲院或地點提問，就能在對話中規劃觀影行程；實際購票仍在 Fandango 完成。",
+      "mechanism": "- **查詢方式**：可用電影名稱、戲院或地點提問，查找附近上映的電影。\n- **比較資訊**：可在 ChatGPT 中比較不同戲院與放映場次。\n- **購票流程**：ChatGPT 提供購票連結並導向售票業者網站，交易在 Fandango 進行。\n- **功能限制**：ChatGPT 不會代為購票，也不會保留座位。\n- **推出範圍**：目前僅於美國逐步推出，尚未對所有人開放。\n- **原文未說明**：場次資料的更新頻率、支援的平台，以及其他地區的推出時程；原文建議參閱 OpenAI Help Center 的「Searching the web with ChatGPT」。",
+      "plans": "- **適用方案**：ChatGPT Free、Go、Plus，以及未登入的使用者。\n- **地區**：美國，採逐步推出，部分使用者可能尚無法使用。\n- **未列入的方案**：原文未提及 Pro、Business、Enterprise 與 Edu，無法據此確認是否支援。",
+      "setup": "- **啟用方式**：原文未列出需手動開啟的設定；功能逐步推出，取得後直接在 ChatGPT 詢問電影、戲院或地點即可。\n- **帳號需求**：搜尋時不需連結售票業者帳號，未登入 ChatGPT 也在推出範圍內。\n- **提問範例**（編輯自擬）：「這週末舊金山有哪些電影上映？請比較附近戲院的場次。」\n- **注意事項**：請透過連結前往 Fandango 完成購票，並在付款前確認場次與座位。若尚未看到此功能，可能是還沒推送到你的帳號或地區。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Find movies and showtimes in ChatGPT"
+    },
+    {
+      "id": "chatgpt-2026-12-01-buy-gift-cards-directly-in-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-01",
+      "title": "Buy gift cards directly in ChatGPT",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Gift Cards",
+        "Web",
+        "Desktop",
+        "Settings"
+      ],
+      "summary": "OpenAI 開始在 ChatGPT 內提供數位禮物卡的直接購買功能，使用者可從 Settings 選擇金額與設計後送出，不必再透過零售通路；既有的零售商購買選項仍會保留。收禮者兌換後，餘額可在 ChatGPT 網頁版用於符合資格的訂閱與 credit 購買。目前僅於美國的 ChatGPT 網頁版與桌面版逐步推出。",
+      "mechanism": "- **新增購買管道**：可直接在 ChatGPT 內購買數位禮物卡，與既有零售商通路並存，並非取代。\n- **購買流程**：在 Settings 中選擇「Buy a gift card」，挑選金額與設計後送出。\n- **兌換方式**：收禮者前往 chatgpt.com/redeem 兌換，禮物卡金額會成為可用餘額。\n- **餘額用途**：限於 ChatGPT 網頁版上符合資格（eligible）的訂閱與 credit 購買。\n- **推出範圍**：於美國的 ChatGPT 網頁版與桌面版逐步推出，原文未提及行動版 App 或其他地區的時程。\n- **原文未說明的細節**：可選面額、付款方式、使用期限、退款規則，以及哪些訂閱或 credit 項目符合資格，需查閱 OpenAI 官方的禮物卡說明文件。",
+      "plans": "- **購買者**：美國地區的 ChatGPT 網頁版與桌面版使用者；原文未限定特定方案，實際以 Settings 中是否出現「Buy a gift card」為準。\n- **收禮者**：可將餘額用於 ChatGPT 網頁版上符合資格的訂閱與 credit 購買；原文未列出適用的方案名稱。\n- **其他方案**：原文未說明 Business、Enterprise、Edu 等工作區帳號或 API 帳務是否適用，建議先向官方確認。",
+      "setup": "**購買禮物卡**\n1. 在美國地區使用 ChatGPT 網頁版或桌面版，開啟 Settings。\n2. 出現「Buy a gift card」選項後，選擇金額與設計。\n3. 送出禮物卡給收禮者。\n\n**兌換禮物卡**\n1. 前往 chatgpt.com/redeem 完成兌換。\n2. 在 ChatGPT 網頁版使用餘額，支付符合資格的訂閱或 credit 購買。\n\n**注意事項**\n- 此功能為逐步推出，若 Settings 尚未顯示該選項，代表帳號可能還未開放；原文未提供手動啟用方式。\n- 尚未開放時，仍可使用既有的零售商購買選項。\n- 完整購買與兌換規則請參閱 OpenAI Help Center 的禮物卡說明。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Buy gift cards directly in ChatGPT"
+    },
+    {
+      "id": "codex-2026-12-01-app",
+      "source": "codex-changelog",
+      "date": "2026-12-01",
+      "title": "Codex app",
+      "status": "改版",
+      "tags": [
+        "Codex",
+        "Codex App",
+        "Code Review",
+        "GitHub",
+        "macOS",
+        "Windows"
+      ],
+      "summary": "本次 Codex app 更新讓使用者可直接在 Code Review 檢視 GitHub pull request 的 labels，具備編輯權限者還能搜尋、新增或移除，不必離開 app。同時新增數字快捷鍵群組選擇與閒置時自動更新，並改善回覆產生期間的搜尋、Review 重新整理失敗時的 diff 保留，以及滑鼠滾輪捲動體驗。dot 的 Activity 面板則隨 12 月 2 日的更新，改為依任務最近更新日期分組。",
+      "mechanism": "**新功能**\n- **Code Review 的 PR labels**：可檢視 GitHub pull request 的 labels；具備編輯權限者可搜尋該程式碼庫的 labels，並直接新增或移除。\n- **數字快捷鍵**：可選擇一組數字快捷鍵，用於切換 tabs 或 chats，也可個別自訂。\n- **Update app when idle**：在 macOS 與 Windows 上，允許 app 於電腦閒置時重新啟動並安裝更新；此選項須支援 app 內更新（in-app updates）才能使用。\n- **dot 的 Activity 面板**：隨 12 月 2 日的更新，任務依最近更新的日期分組，並可依狀態篩選、隱藏排程任務。\n\n**效能改善與錯誤修正**\n- Codex 仍在撰寫回覆時，也能在較早的訊息中尋找相符內容。\n- **Review** 重新整理失敗時，先前的 diff 會持續顯示，直到再次重新整理。\n- 可用滑鼠滾輪捲動訊息框中的附件，以及側邊面板的 tabs。\n\n**原文未涵蓋的範圍**：未提供 app 版本號、效能數據，也未說明快捷鍵的預設組合。",
+      "plans": "- **適用對象**：Codex app 使用者。原文未標示適用方案（如 Free / Plus / Pro / Business / Enterprise），也未說明是否有方案差異；中繼資料僅列出產品為 Codex。\n- **平台限制**：**Update app when idle** 明確限於 macOS 與 Windows，其他項目未註明平台限制。\n- **權限限制**：編輯 PR labels 須具備相應的編輯權限。\n- **dot 的 Activity 面板**：適用於有使用 dot 的使用者，開放資格請查閱官方 dots 文件。",
+      "setup": "- **更新 app**：原文未列出版本號或升級步驟，建議先將 Codex app 更新至最新版本，再確認功能是否出現。\n- **PR labels**：在 **Code Review** 中檢視 pull request 的 labels，有權限者可直接編輯。\n- **數字快捷鍵**：前往 **Settings > Keyboard shortcuts > Navigation**，選擇用於 tabs 或 chats 的快捷鍵群組；選取 **Customize** 可個別調整。\n- **閒置時更新**：在 macOS 或 Windows 開啟 **Settings > General**，啟用 **Update app when idle**。啟用後 app 會在電腦閒置時重新啟動，請留意是否影響進行中的工作。\n- **Activity 面板**：隨 12 月 2 日的更新提供，操作方式可查閱官方文件 `/codex/dots/controls`。\n- **其他改善與修正**：原文未提及需要額外設定。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-01-app"
+    },
+    {
+      "id": "codex-2026-12-01-mobile",
+      "source": "codex-changelog",
+      "date": "2026-12-01",
+      "title": "ChatGPT for iOS",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "iOS",
+        "Codex Cloud",
+        "Ask Codex"
+      ],
+      "summary": "ChatGPT for iOS 此次更新強化行動端的 Codex 工作流程：可在 iOS 上建立與編輯 Codex Cloud 環境（限已提供此功能的範圍），Cloud side chats 會保留並可從原任務重新開啟，**Ask Codex** 捷徑也能指定模型與專案。同時改善任務連結開啟方式、手動配對畫面與附件過大提示，並修正 **Pinned** 清單與輸入游標的問題。",
+      "mechanism": "**新功能**\n- **Codex Cloud 環境管理**：可在 iOS 上建立與編輯環境，並選擇已儲存的環境，或在已註冊的 Cloud computer 上指定起始資料夾。\n- **Cloud side chats 保留**：側邊對話會持續儲存，可從原始任務重新開啟。\n- **Ask Codex 捷徑**：可選擇要使用的模型與專案。\n\n**改善項目**\n- 回覆中的 Codex 任務連結改為直接在 App 內開啟，不再跳轉至 Safari。\n- 開啟手動配對畫面時，鍵盤即已就緒，且八個配對碼欄位全部可見。\n- 附件過大時，檔案選擇器會說明原因，並帶使用者回到原本的草稿。\n\n**錯誤修正**\n- 修正已取消釘選的對話在重新啟動 App 後又出現在 **Pinned** 的問題。\n- 修正輸入後續訊息時游標會移動的問題。\n\n**限制與未說明事項**\n- Codex Cloud 環境功能標註為「where available」，原文未列出具體的適用地區、方案或條件。\n- 原文未提供 App 版本號、附件大小上限，以及捷徑可選的模型清單。",
+      "plans": "- **適用對象**：在 iOS 上使用 ChatGPT 與 Codex 的使用者。\n- **方案**：原文未列明適用方案（如 Free / Plus / Pro / Business / Enterprise / Edu）。依內容合理推斷，Codex 相關功能需帳號本身具備 Codex 使用權限，Codex Cloud 環境管理則另受「where available」限制。\n- **平台範圍**：本則公告僅涵蓋 iOS，未提及 Android 或桌面版。",
+      "setup": "- **更新方式**：原文未說明更新步驟或最低版本需求；建議先透過 App Store 將 ChatGPT for iOS 更新至最新版本。\n- **Codex Cloud 環境**：在可用範圍內，建立或編輯環境時選擇已儲存的環境，或指定已註冊 Cloud computer 上的起始資料夾。原文未提供詳細的選單路徑。\n- **Ask Codex 捷徑**：使用或設定捷徑時，可選擇模型與專案。\n- **Cloud side chats**：回到原始任務即可重新開啟已儲存的側邊對話。\n- **其他改善與修正**：原文未提及需要額外設定，推斷更新 App 後即生效。\n- **查閱方向**：若看不到 Cloud 環境功能，可查閱官方 Codex changelog，並確認帳號或工作區是否已開放。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-01-mobile"
+    },
+    {
+      "id": "chatgpt-2026-11-30-find-live-events-in-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-11-30",
+      "title": "Find live events in ChatGPT",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Live Events",
+        "Web Search",
+        "Free",
+        "美國地區"
+      ],
+      "summary": "ChatGPT 新增現場活動搜尋，可協助使用者探索演唱會、體育賽事、喜劇與劇場演出。使用者能依城市或場館查詢活動、檢視詳細資訊，再透過售票業者連結前往對方網站購票。此功能正於美國逐步推出，ChatGPT 本身不會保留票券，也不處理購票交易。",
+      "mechanism": "- **搜尋範圍**：涵蓋演唱會、體育賽事、喜劇與劇場演出等現場活動，可指定城市或場館查詢。\n- **使用流程**：搜尋活動 → 檢視活動詳細資訊 → 點選售票業者連結 → 在業者網站完成購票。\n- **票券限制**：活動搜尋結果或購票連結都不代表已保留票券，必須完成購買才能確保取得。\n- **推出範圍**：目前僅提及在美國逐步推出，因此符合資格的使用者不一定會同時看到此功能。\n- **原文未說明之處**：未列出合作的售票業者、活動資料的更新頻率、支援的平台，也未提及其他地區的推出時程。",
+      "plans": "- **適用**：美國地區的 ChatGPT 免費與付費使用者。\n- **明確排除**：Teams、Business 與 Enterprise。\n- **補充**：原文僅以「paid and free」概括，未逐一列出 Plus、Pro 等個別方案；依此敘述推斷，Free 與個人付費方案應在適用範圍內。Edu 是否適用則未提及。",
+      "setup": "- **啟用方式**：原文未提及任何手動開關或設定路徑；功能採逐步推出，推斷開放後即可直接使用。\n- **使用方式**：在 ChatGPT 中詢問特定城市或場館的活動，例如「這週末 Chicago 有哪些演唱會？」（此為示例，非原文內容）。\n- **注意事項**：購票前請在售票業者網站確認場次、票價與座位，並完成結帳才算購票成功。\n- **尚未看到功能時**：先確認所在地區與方案是否符合資格，再等候逐步開放。\n- **延伸查閱**：可參考 OpenAI Help Center 的「Searching the web with ChatGPT」說明文件。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Find live events in ChatGPT"
+    },
+    {
       "id": "reset-2125853628250599730",
       "source": "codex-resets",
       "date": "2026-11-26",
@@ -486,6 +873,25 @@
       "url": "https://x.com/thsottiaux/status/2125853628250599730",
       "author": "@thsottiaux",
       "category": "banked"
+    },
+    {
+      "id": "codex-2026-11-25-mobile",
+      "source": "codex-changelog",
+      "date": "2026-11-25",
+      "title": "ChatGPT for iOS",
+      "status": "改版",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "iOS",
+        "Recents",
+        "Cloud tasks"
+      ],
+      "summary": "這次 ChatGPT for iOS 更新聚焦於 Codex 的行動端體驗：使用者可自訂 Recents 要顯示哪些 Codex 對話，也能直接從任務訊息中複製連結。同時加快下拉重新整理時載入已連線電腦任務的時機，並修正 Cloud tasks 重複提示詞、圖片遮住文字，以及早期 iOS 27.2 beta 開啟 Codex 側邊欄時當機等問題。",
+      "mechanism": "**新功能**\n- Recents 顯示範圍可選三種：所有 Codex 對話、僅從這部裝置送出的對話，或完全不顯示。\n- 可直接從任務內的訊息複製連結。\n\n**改進項目**\n- 下拉重新整理時，會更早開始載入已連線電腦上的任務。\n- 清單重新載入期間，已釘選的對話與自訂區段會維持原有順序。\n- 旋轉裝置時，目前開啟的任務會停留在原位。\n\n**錯誤修正**\n- 修正 Cloud tasks 中出現重複提示詞的問題。\n- 修正內嵌圖片與對話記錄文字重疊的問題。\n- 修正在早期 iOS 27.2 beta 上開啟 Codex 側邊欄時的當機問題。\n\n**範圍說明**\n- 原文只涵蓋 ChatGPT for iOS，未提及 Android 或桌面版，也未提供 App 版本號、載入速度的量化數據或 Recents 的預設選項。",
+      "plans": "原文未說明適用方案。依內容推斷，對象為在 ChatGPT for iOS 中使用 Codex 的使用者，實際可用性取決於帳號方案是否包含 Codex。其中任務載入改進與已連線電腦的使用者較相關，重複提示詞修正則與 Cloud tasks 使用者相關。",
+      "setup": "- **更新方式**：原文未列出版本號或升級步驟；一般可透過 App Store 將 ChatGPT 更新至最新版本。\n- **Recents 顯示範圍**：需由使用者自行選擇，但原文未提供設定路徑，可更新後在 App 的 Codex 相關介面或設定中查找。\n- **其他改進與修正**：原文未提及需另外設定，推斷更新後即生效。\n- **iOS 27.2 beta 使用者**：若曾在開啟 Codex 側邊欄時當機，建議優先更新 App。\n- **查閱方向**：完整紀錄請見 Codex changelog 的 2026-11-25 行動版條目（https://developers.openai.com/codex/changelog/#codex-2026-11-25-mobile）。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-11-25-mobile"
     },
     {
       "id": "reset-2125299248782778588",
@@ -508,6 +914,317 @@
       "url": "https://x.com/thsottiaux/status/2125299248782778588",
       "author": "@thsottiaux",
       "category": "banked"
+    },
+    {
+      "id": "github-release-456141969",
+      "source": "codex-cli-changelog",
+      "date": "2026-11-24",
+      "title": "Codex CLI Release: 0.172.0",
+      "status": "改版",
+      "tags": [
+        "Codex CLI",
+        "v0.172.0",
+        "MCP",
+        "config.toml",
+        "Amazon Bedrock",
+        "Code Mode"
+      ],
+      "summary": "Codex CLI 0.172.0 強化終端機內的導覽與操作效率：可從搜尋結果與對話紀錄的 thread 連結開啟已儲存的對話與巢狀 agent，並支援以 Tab 補全 slash command 參數。此版也將具快取工具清單的選用 stdio MCP 伺服器改為預設在首次呼叫工具時才啟動，並可在 config.toml 為個別已連接的 app 工具指定核准審查者。錯誤修正則聚焦於 codex exec resume 的權限與工作目錄還原，以及跨作業系統遠端工作階段的路徑一致性。",
+      "mechanism": "**新功能**\n- **Thread 連結**：可從搜尋結果與對話紀錄循連結開啟已儲存的對話與巢狀 agent（#62332）。\n- **Slash command 參數補全**：支援的指令可按 Tab 補全參數，例如 `/mcp lo` 會補全為 `/mcp login`（#62343）。\n- **Agent command center**：以 Shift+Up／Shift+Down 在任務群組間跳轉（#62200）。\n- **MCP 延後啟動**：選用（optional）且已有快取工具清單的 stdio MCP 伺服器，預設於首次工具呼叫時才啟動（#62366）。\n- **個別工具的核准審查者**：可在 config.toml 為個別已連接的 app 工具設定 approval reviewer（#62360）。\n- **Amazon Bedrock Runtime**：app-server 用戶端可在設定或登入階段選用（#62222）。\n\n**錯誤修正**\n- `codex exec resume` 會還原已儲存的沙箱權限、工作目錄與 workspace roots，除非明確覆寫（#62194）。\n- 用戶端與伺服器的作業系統不同時，遠端工作階段仍可保留工作目錄、workspace roots 與可寫入路徑（#62375、#62376、#62377）。\n- 供應商錯誤一出現在回應串流中就會立即回報，並指出觸及的是哪一項 API 支出上限（#62329、#62356）。\n- 中斷父層回合時，子 agent 已排入佇列的回覆會保留到下一回合（#62348）。\n- 答案選項高度超出終端機作答區時，可用 PageUp／PageDown 閱讀並送出（#62209）。\n- 歷史紀錄載入後才完成的雲端回覆會原地更新，維持對話紀錄順序（#62403）。\n\n**文件與維護**\n- 內建的 openai-docs skill 新增遷移至 GPT-6.2 Astra 與 Sol 的說明，涵蓋端點選擇與工具呼叫要求（#62447）。\n- Code Mode 的所有主機連線改用 gRPC，`code_mode_host_grpc` 設定已棄用（#62476）。\n- Python 格式化與 SDK 型別產生流程會依程式碼庫的 lockfile 驗證相依套件雜湊值（#62346）。",
+      "plans": "適用對象為 Codex CLI 使用者；原文未說明 ChatGPT 方案限制，也未列出 Free、Plus、Pro、Business、Enterprise 等方案差異。\n\n依更新內容推斷，以下對象較受影響：\n- 使用 stdio MCP 伺服器或已連接 app 工具的開發者\n- 以 `codex exec resume` 執行自動化流程的團隊\n- 跨作業系統使用遠端工作階段的使用者\n- 整合 app-server 並採用 Amazon Bedrock 的開發者\n- 使用 API 並設有支出上限的組織",
+      "setup": "**升級**：原文未提供升級指令，請依原本的安裝方式更新至 0.172.0，並可用 `codex --version` 確認版本。多數導覽改進與錯誤修正在更新後即生效，無須額外設定。\n\n**建議檢查事項**\n- **config.toml（核准審查者）**：如需為個別 app 工具指定 approval reviewer，請在此設定；原文未列出鍵名與範例，請查閱官方設定文件或 #62360。\n- **config.toml（Code Mode）**：若曾設定 `code_mode_host_grpc`，建議移除；該設定已棄用，原文未說明正式移除的時程。\n- **MCP**：符合條件的伺服器不再預先啟動，若工作流程依賴其啟動時的副作用，請先行驗證；原文未說明如何改回原行為。\n- **自動化腳本**：`codex exec resume` 現在會沿用已儲存的沙箱權限與目錄，若需不同設定，請明確覆寫。\n- **Amazon Bedrock Runtime**：於 app-server 用戶端的設定或登入流程中選用。",
+      "url": "https://developers.openai.com/codex/changelog/#github-release-456141969",
+      "version": "0.172.0",
+      "category": "CLI"
+    },
+    {
+      "id": "chatgpt-2026-11-23-gpt-6-2-now-in-the-chat-tab",
+      "source": "chatgpt-release-notes",
+      "date": "2026-11-23",
+      "title": "GPT-6.2, now in the chat tab",
+      "status": "模型更新",
+      "tags": [
+        "ChatGPT",
+        "GPT-6.2",
+        "Plus",
+        "Pro",
+        "Business",
+        "Enterprise"
+      ],
+      "summary": "OpenAI 開始在 ChatGPT 的 Chat 分頁推出針對日常對話調校的 GPT-6.2，強化多條件指令遵循、線上資訊搜尋與圖片理解，例如比較飯店時可權衡價格與地點並給出建議。模型也更懂得何時該主動後續跟進，例如詢問商品是否特價時，可提議在降價時通知。本次更新僅影響 Chat 體驗，Work 與 Codex 使用的模型不變。",
+      "mechanism": "**底層模型**\n- 由 GPT-6.2 Sol 的一個版本驅動，並針對日常對話調校。\n\n**能力變化（OpenAI 公布的測試數據，GPT-6 → GPT-6.2）**\n- 圖片理解（於 Chat 分頁測試）：47.4% → 71.7%。\n- 高難度提示的指令遵循率：62.5% → 78.1%。\n- 專家級任務內部評測（受測的最低推理設定）：52% → 65%。\n- 內部版 BrowseComp 網路搜尋評測：四種推理設定全數優於 GPT-6；在 Extra high 設定下為 54.4% → 64.5%，提升約 10 個百分點。\n\n**安全性**\n- 青少年安全評測表現顯著提升，進步最多的領域為情感依賴、飲食失調，以及有年齡限制的商品、服務與危險活動。\n- 在具挑戰性的對話中，回應符合安全政策的比例由 77–80% 提升至 91–94%；詳細內容可參閱官方 system card。\n\n**影響範圍與限制**\n- 僅適用於 ChatGPT 的 Chat 體驗，Work 與 Codex 的模型不在此次變更範圍。\n- 原文未說明用量上限、舊模型 GPT-6 的後續安排，也未提及 API。",
+      "plans": "- **適用方案**：ChatGPT Plus、Pro、Business、Enterprise，自公告當日起於全球逐步推出。\n- **Enterprise**：是否可用取決於工作區的管理員設定。\n- **未列入的方案**：原文未提及 Free 與 Edu，無法據此判斷其開放時程。\n- **不受影響**：Work 與 Codex 的使用者，其模型維持不變。",
+      "setup": "- **一般使用者**：屬伺服器端逐步推出，原文未列出需手動執行的啟用或升級步驟；若在 Chat 分頁尚未看到 GPT-6.2，可能是尚未輪到該帳號。\n- **Enterprise 管理員**：請檢查工作區的模型存取設定，確認是否對成員開放；原文未提供具體設定路徑。\n- **Codex 與 Work 使用者**：無須因本次更新調整設定。\n- **延伸查閱**：安全評測細節請見 GPT-6.2 system card，後續推出狀態可查閱 ChatGPT Release Notes。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "GPT-6.2, now in the chat tab"
+    },
+    {
+      "id": "codex-2026-11-23-app",
+      "source": "codex-changelog",
+      "date": "2026-11-23",
+      "title": "Codex app",
+      "status": "改版",
+      "tags": [
+        "Codex",
+        "Codex App",
+        "CSV",
+        "Markdown",
+        "Windows",
+        "HTML"
+      ],
+      "summary": "Codex App 本次更新強化檔案檢視體驗:CSV 檔案可直接以表格預覽,並能在同一分頁切換到原始內容編輯;Markdown 編輯器則會記住上次使用的是原始碼或預覽模式。同時修正 Windows 長路徑下的分支審查統計、含大型內嵌媒體的 HTML 預覽問題,11 月 24 日的後續更新也改善了本機對話中 steering 訊息的顯示與順序。",
+      "mechanism": "**新功能**\n- **CSV 表格預覽**:開啟 CSV 檔案即以表格呈現;選擇 **View source** 可在同一分頁編輯原始內容。\n- **Markdown 檢視模式記憶**:開啟另一個 Markdown 檔案時,編輯器會記住上次使用的是原始碼(source)或預覽(preview)。\n\n**效能改善與錯誤修正**\n- **Windows 分支審查**:當大量檔案具有長路徑時,現在能正確計算變更的檔案數與行數。\n- **HTML 預覽**:修正部分含大型內嵌圖片或影片的 HTML 檔案無法在預覽中開啟的問題。\n- **steering 訊息(11 月 24 日更新)**:在本機對話中,即使安全檢查中止了回覆,使用者送出的 steering 訊息仍會保持可見並維持正確順序。\n\n**原文範圍限制**\n- 原文未說明 CSV 預覽的檔案大小上限、是否支援排序或篩選,也未提供版本號與各項問題的成因。",
+      "plans": "原文未標明適用方案。依中繼資料(Products: Codex)與標題推斷,對象為 Codex App 的使用者;實際可用方案請以官方說明為準。\n\n- **Windows 使用者**:分支審查統計修正僅針對 Windows。\n- **使用本機對話的使用者**:steering 訊息修正適用於 local chats。\n- 其餘項目原文未限定作業系統。",
+      "setup": "原文未提供升級指令或設定步驟,也未提及需要調整 config.toml 等設定檔。\n\n- **更新方式**:建議將 Codex App 更新至最新版本;若需要 steering 訊息修正,請確認已包含 11 月 24 日的更新。\n- **CSV**:更新後直接開啟 CSV 檔案即可看到表格預覽,需要編輯時選擇 **View source**。\n- **Markdown**:檢視模式會自動記住,原文未提及需另行設定。\n- **建議驗證**:曾在 Windows 遇到分支審查數字異常,或 HTML 檔案無法預覽的使用者,可於更新後重新開啟確認。\n- **查閱方向**:詳細內容可參考 Codex 官方 changelog:https://developers.openai.com/codex/changelog/#codex-2026-11-23-app",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-11-23-app"
+    },
+    {
+      "id": "chatgpt-2026-11-20-chatgpt-space-is-rolling-out-to-plus",
+      "source": "chatgpt-release-notes",
+      "date": "2026-11-20",
+      "title": "ChatGPT Space is rolling out to Plus",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "ChatGPT Space",
+        "Plus",
+        "Slack",
+        "iOS",
+        "Android"
+      ],
+      "summary": "ChatGPT Space 自 2026-11-20 起向全球年滿 18 歲的 Plus 使用者逐步開放，可與 ChatGPT 一起製作互動式頁面與簡報，並邀請其他具備 Space 存取權的人共同編輯。頁面與投影片可依已連接的應用程式與工具自動更新，減少專案計畫、待辦清單等內容需要手動維護的負擔。Space 同時取代側邊欄原有的 Library，成為頁面、投影片、圖片與上傳檔案的集中管理處。",
+      "mechanism": "- **互動式內容**：可建立頁面與簡報，官方舉例包括會自行更新的待辦清單、內含可探索 3D 模型的學習指南，以及能隨 Slack 中的決策保持最新的專案計畫。\n- **自動更新**：可設定頁面與投影片依已連接的應用程式與工具自動更新；原文未說明更新頻率，也未列出完整的支援清單。\n- **協作方式**：可邀請其他具備 Space 存取權的人共同編輯，也能在留言中標記 ChatGPT 要求修改；若擁有 dot，亦可邀請它加入協作。\n- **分享限制**：開啟共享頁面或簡報時，必須具備檢視權限，並登入具有 Space 存取權的 Plus、Pro、Business 或 Enterprise 帳號。Free 使用者無法開啟共享內容，目前也不提供公開連結。\n- **介面異動**：Space 取代 Library，統一存放頁面、投影片、圖片與上傳檔案。\n- **支援平台**：可在網頁版、桌面版應用程式、iOS 與 Android 上建立及編輯頁面。",
+      "plans": "- **本次開放對象**：全球年滿 18 歲的 Plus 使用者，採逐步推出。\n- **可開啟共享內容的方案**：具備 Space 存取權的 Plus、Pro、Business、Enterprise 帳號，且須取得該內容的檢視權限。\n- **不適用**：Free 使用者無法開啟共享頁面或簡報。\n- **未提及**：原文未說明 Edu 等其他方案的適用情形。",
+      "setup": "1. 在 ChatGPT 側邊欄開啟 **Space**（取代原本的 Library）即可開始使用；原文未提及需要另外啟用的設定。\n2. 建立頁面或簡報後，可邀請具備 Space 存取權的人協作，或在留言中標記 ChatGPT 提出修改需求。\n3. 若要讓內容自動更新，需搭配已連接的應用程式與工具（例如 Slack）進行設定；原文未提供詳細步驟。\n\n**注意事項**：\n- 功能為逐步推出，若側邊欄尚未出現 Space，可能是尚未輪到該帳號。\n- 分享前請先確認對方的方案、Space 存取權與檢視權限；由於不支援公開連結，不適合用來對外公開發布。\n- 原本存放於 Library 的圖片與檔案，請改至 Space 查找；原文未說明既有內容的移轉細節，可查閱 OpenAI Help Center 的 ChatGPT Release Notes。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "ChatGPT Space is rolling out to Plus"
+    },
+    {
+      "id": "github-release-452122665",
+      "source": "codex-cli-changelog",
+      "date": "2026-11-20",
+      "title": "Codex CLI Release: 0.171.0",
+      "status": "改版",
+      "tags": [
+        "Codex CLI",
+        "v0.171.0",
+        "GPT-6.2 Sol",
+        "GPT-6.2 Astra",
+        "TUI",
+        "MCP"
+      ],
+      "summary": "Codex CLI 0.171.0 將 GPT-6.2 Sol 與 Astra 加入模型目錄，並以 Sol 為目錄的預設選項；TUI workspace 也改為預設啟用，可在主對話旁搜尋與預覽文件、預覽圖片及檢視 subagent 逐字記錄。此版另新增 codex exec --remote 與 /rc、/remote 遠端控制指令，並修正切換 session 時草稿歸屬、權限設定檔保留、核准被誤取消，以及企業 MCP 登入等問題。",
+      "mechanism": "**新功能**\n- **模型目錄**：新增 GPT-6.2 Sol 與 Astra，目錄預設選項為 Sol（#62106）。\n- **TUI workspace 預設啟用**：主對話旁可顯示支援搜尋的文件預覽、圖片預覽與 subagent 逐字記錄（#61352、#61888、#61889、#61919、#62157）。\n- **輸入區復原／重做**：非 Vim 模式的提示輸入區新增可自訂的 undo、redo 快速鍵，附件與大量貼上的內容也能一併還原（#61954）。\n- **遠端非互動執行**：`codex exec --remote <ADDR>` 可在既有的 app server 上啟動或接續非互動 session（#61707）。\n- **遠端控制管理**：`/rc` 與 `/remote` 可在 TUI 內管理本機遠端控制，並顯示裝置配對碼（#62121）。\n- **自訂 MCP 狀態列**：啟用 `tui_extensions_statusline` 後，可透過 `/statusline` 選用或編寫自訂 MCP 狀態列（#61979、#61988、#62037）。\n\n**錯誤修正**\n- 切換或接續 session 時，草稿、排隊中的後續訊息與被中斷的輸入會保留在原本的 thread（#61216）。\n- 變更工作目錄時，權限設定檔（permission profiles）維持不變（#61195）。\n- 延遲抵達的完成事件不再取消較新回合的核准請求（#61801）。\n- 在進行中的回合追加引導（steering）時，彙總 diff 會保留先前的編輯（#61820）。\n- 修正捲動時插入多餘字元、輸入游標跳動，以及以過時的終端機尺寸重繪畫面（#62139、#62174、#62175）。\n- 修正身分識別提供者只核發 ID token、未提供 refresh token 時的企業 MCP 登入問題（#62129）。\n\n**維護項目**\n- 原始碼建置與發佈工具更新至 Rust 1.99.1（#61205）。\n- 更新 XML 相依套件，並移除已過時的安全性公告例外項目（#62068）。\n\n**原文未涵蓋**：GPT-6.2 Sol 與 Astra 的能力差異、用量計算方式，以及 workspace 的關閉方法。",
+      "plans": "- **適用對象**：Codex CLI 使用者（依來源類型判斷）。\n- **方案限制**：原文未說明 Free、Plus、Pro、Business、Enterprise、Edu 或 API 的適用差異，也未交代 GPT-6.2 Sol 與 Astra 在各方案的開放範圍，請以官方模型與方案說明為準。\n- **特別相關的族群**：\n  - 使用企業身分識別提供者登入 MCP 的組織：留意 ID token 登入修正。\n  - 以 `codex exec` 執行自動化流程的團隊：可評估 `--remote`。\n  - 從原始碼建置 Codex CLI 的開發者：留意 Rust 1.99.1 更新。",
+      "setup": "**升級**\n- 將 Codex CLI 更新至 0.171.0。原文未提供升級指令，請依原本的安裝方式更新，再以 `codex --version` 確認版本。\n\n**升級後的預設變更**\n- TUI workspace 預設啟用。\n- 模型目錄的預設選項為 GPT-6.2 Sol。若工作流程依賴特定模型，建議升級後確認實際使用的模型，必要時明確指定。\n\n**需手動使用或啟用**\n- 遠端非互動執行：使用 `codex exec --remote <ADDR>`，須已有可連線的 app server。\n- 遠端控制與裝置配對碼：在 TUI 輸入 `/rc` 或 `/remote`。\n- 自訂 MCP 狀態列：先啟用 `tui_extensions_statusline`，再執行 `/statusline`。原文未說明此選項的設定位置。\n- undo／redo 快速鍵：可自訂，但原文未列出預設按鍵與設定鍵名，請查閱官方設定文件。\n\n**注意事項**\n- 從原始碼建置者，請確認工具鏈與 Rust 1.99.1 相容。\n- 錯誤修正隨新版生效，原文未提及額外的遷移步驟；細節可依 PR 編號至 Codex 的 GitHub 程式碼庫查閱。",
+      "url": "https://developers.openai.com/codex/changelog/#github-release-452122665",
+      "version": "0.171.0",
+      "category": "CLI"
+    },
+    {
+      "id": "chatgpt-2026-11-19-new-mobile-experience-for-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-11-19",
+      "title": "New mobile experience for ChatGPT",
+      "status": "改版",
+      "tags": [
+        "ChatGPT",
+        "行動版 App",
+        "dot",
+        "Codex",
+        "Pro",
+        "Plus"
+      ],
+      "summary": "OpenAI 開始為 ChatGPT 行動版 App 逐步推出全新介面體驗，讓使用者更容易進入常用功能，並探索更多可用能力。新版為使用者的 dot 設置專屬分頁，也可將 Codex、Projects、Images 等常用項目釘選到分頁列。首波以符合年齡與地區條件的 ChatGPT Pro 使用者為主，另有一小部分符合資格的 Plus 使用者會看到新版。",
+      "mechanism": "- **dot 專屬分頁**：使用者的 dot 在行動版 App 中擁有獨立分頁。\n- **可釘選的分頁列**：可將 Codex、Projects、Images 等常用功能釘選到分頁列（tab bar）。\n- **分階段推出**：屬於逐步推出（rolling out），並非所有使用者同時取得；部分符合資格的 Pro 使用者會預設看到新版。\n- **地區限制**：僅限 dot 已開放的地區，且本次排除歐洲經濟區（EEA，含歐盟）、英國、瑞士與韓國。\n- **原文未說明的部分**：未提及 iOS／Android 的個別支援情形、App 最低版本、釘選數量上限，以及後續擴大開放的時程。",
+      "plans": "- **Pro**：首波主要對象，須年滿 18 歲，且位於 dot 已開放的地區。\n- **Plus**：僅一小部分符合資格的使用者會看到新版。\n- **不在本次推出範圍的地區**：歐洲經濟區（含歐盟）、英國、瑞士、韓國。\n- **其他方案**：原文未提及 Free、Business、Enterprise、Edu 等方案的開放計畫。",
+      "setup": "- **預設啟用**：部分符合資格的 Pro 使用者會直接看到新版，無須手動操作。\n- **手動切換**：若 ChatGPT 的 Settings 中出現「New ChatGPT design」選項，即可在該處開啟或關閉新版。\n- **看不到選項時**：可先確認方案、年齡與地區是否符合條件；由於採分階段推出，符合條件者也可能尚未取得。\n- **延伸查閱**：原文未提供詳細操作步驟，可至 OpenAI Help Center 的 ChatGPT Release Notes，查閱該則更新所指引的行動版新體驗說明。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "New mobile experience for ChatGPT"
+    },
+    {
+      "id": "chatgpt-2026-11-19-health-on-android-desktop-dots-and-sites",
+      "source": "chatgpt-release-notes",
+      "date": "2026-11-19",
+      "title": "Health on Android, desktop, dots and sites",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Health",
+        "Android",
+        "Health Connect",
+        "dots",
+        "sites"
+      ],
+      "summary": "ChatGPT 的 Health 功能自 2026-11-19 起逐步擴展至桌面版應用程式、dots、sites 與 Android，並支援 Android Health Connect。使用者可連結健康與健身資料來探索睡眠、活動等模式，也能由 dot 主動提供建議，或用桌面版應用程式建立個人化的訓練追蹤 site，讓健康資訊延伸到更多 ChatGPT 使用情境。",
+      "mechanism": "- **Android 與 Health Connect**：可透過 Android Health Connect 連結健康與健身資訊，探索睡眠、活動等資料中的模式。\n- **dots 主動建議**：dot 可主動提出建議，例如會議與運動時間衝突時建議改期，或依據已連結的醫療紀錄提醒預防性照護選項。\n- **桌面版應用程式與 sites**：可在桌面版應用程式建立 site，例如馬拉松訓練追蹤頁，將跑步紀錄與訓練計畫進度集中在一處。\n- **推出方式**：採逐步推出，部分帳號可能暫時看不到此功能。\n- **原文未說明之處**：未列出 Health Connect 支援的完整資料類型、最低 App 或 Android 版本、資料隱私處理細節，以及全面推出的時間；可查閱官方說明文件「Health in ChatGPT」。",
+      "plans": "- **Health**：適用於美國地區的 Free、Go、Plus 與 Pro 使用者。\n- **dots**：目前僅開放 Pro 使用者，因此 dot 的主動健康建議需具備 Pro 方案。\n- **其他方案與地區**：原文未將 Business、Enterprise、Edu 列入適用方案，也未提及美國以外地區的開放時程。",
+      "setup": "1. 將 ChatGPT 應用程式更新至最新版本。\n2. 在側邊欄選擇 **Health**；若未列出，請到 **Explore** 選單中尋找。\n3. Android 使用者可連結 Android Health Connect，以使用健康與健身資料；原文未提供詳細的連結與授權步驟。\n4. 若要使用 dot，可參考官方文件「Getting started with your dot」。\n\n注意：此更新為逐步推出，若更新後仍找不到 Health，可能是帳號尚未開放，請稍後再確認。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Health on Android, desktop, dots and sites"
+    },
+    {
+      "id": "codex-2026-11-19-app",
+      "source": "codex-changelog",
+      "date": "2026-11-19",
+      "title": "Codex app",
+      "status": "改版",
+      "tags": [
+        "Codex",
+        "Codex App",
+        "ZIP 預覽",
+        "檔案檢視器",
+        "錯誤修正"
+      ],
+      "summary": "Codex App 的檔案檢視器現在可直接開啟 ZIP 檔，瀏覽其中的資料夾並預覽 PDF、圖片等檔案，省去先解壓縮的步驟。11 月 20 日的後續更新也修正了一項顯示問題：Codex 仍在執行時，較長的本機對話中近期活動可能會消失。",
+      "mechanism": "**新功能**\n- 檔案檢視器支援開啟 ZIP 檔，可瀏覽壓縮檔內的資料夾結構。\n- 無須解壓縮即可預覽其中的檔案，原文舉例為 PDF 與圖片。\n\n**錯誤修正（11 月 20 日更新）**\n- 修正在較長的本機對話（local chat）中，Codex 仍在工作時近期活動可能消失的問題。\n\n**原文未說明的範圍**\n- 未列出 ZIP 的檔案大小上限、完整的可預覽格式，也未提及是否支援加密壓縮檔或其他壓縮格式。\n- 未說明活動消失問題的成因，也未說明先前消失的內容是否會恢復顯示。",
+      "plans": "原文未標明適用方案或作業系統。依中繼資料（Products: Codex）與標題推斷，適用對象為 Codex App 使用者；各方案的實際可用性請以官方文件為準。",
+      "setup": "- **啟用方式**：原文未提及需要額外設定或修改設定檔。更新 Codex App 後，在檔案檢視器中開啟 ZIP 檔即可使用。\n- **更新建議**：常在本機執行長時間任務的使用者，建議確認已安裝 11 月 20 日或之後的版本，以取得對話活動顯示的修正。\n- **查閱方向**：原文未提供版本號碼與升級步驟，可至 Codex 官方 changelog 的 2026-11-19 條目查看：https://developers.openai.com/codex/changelog/#codex-2026-11-19-app",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-11-19-app"
+    },
+    {
+      "id": "chatgpt-2026-11-18-live-dictation-in-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-11-18",
+      "title": "Live Dictation in ChatGPT",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Live Dictation",
+        "iOS",
+        "Android",
+        "Web",
+        "桌面應用程式"
+      ],
+      "summary": "ChatGPT 推出 Live Dictation，語音會在說話的同時即時轉成文字，縮短錄音結束後等待轉錄完成的時間。官方表示聽寫因此更快、更可靠，並同步取消原本 10 分鐘的錄音長度上限，有利於長篇口述與複雜提示詞輸入。",
+      "mechanism": "- **即時轉錄**：邊說邊將語音轉成文字，減少等待訊息轉錄完成的時間。\n- **文字顯示切換**：聽寫過程中點按或點擊波形（waveform），即可隨時顯示或隱藏文字。\n- **取消時間上限**：移除原有的 10 分鐘錄音限制。\n- **支援平台**：iOS、Android、Web 與桌面應用程式。\n- **原文未說明之處**：未提及使用的語音模型、支援語言、準確率數據、用量限制或音訊資料處理方式；如需細節，可查閱 OpenAI Help Center 的語音聽寫（voice dictation）說明。",
+      "plans": "全球所有 ChatGPT 方案皆適用，採逐步推出。原文僅寫明「all ChatGPT plans」，未逐一列出方案名稱，也未提及各方案間的功能差異；原文亦未提到 API 或 Codex。",
+      "setup": "- **啟用方式**：原文未列出需手動開啟的設定；由於採逐步推出，推斷功能會在推送到帳號後自動提供。\n- **使用方式**：在 ChatGPT 中使用語音聽寫，說話時文字會即時產生；點按或點擊波形可顯示或隱藏文字。\n- **注意事項**：若尚未看到此功能，可能是仍在分批推出，建議先將 iOS、Android 或桌面應用程式更新至最新版本（此為一般性建議，原文未指定最低版本）。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Live Dictation in ChatGPT"
+    },
+    {
+      "id": "chatgpt-2026-11-18-accounting-workflows-in-chatgpt",
+      "source": "chatgpt-release-notes",
+      "date": "2026-11-18",
+      "title": "Accounting workflows in ChatGPT",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Accounting plugin",
+        "computer use",
+        "macOS",
+        "Windows",
+        "Enterprise"
+      ],
+      "summary": "ChatGPT 推出 Accounting 外掛，可依據使用者自己的紀錄與範本，協助核對交易、草擬發票分錄並準備月結報表。它鎖定會計與財務人員重複性高的對帳與結帳作業，使用前須在 ChatGPT 桌面版 App 中設定 computer use。",
+      "mechanism": "- **交易核對**：協助核對（reconcile）交易紀錄。\n- **發票分錄草擬**：協助草擬發票分錄（invoice entries）；原文用詞為「draft」，建議由人員覆核後再正式入帳。\n- **月結報表準備**：根據使用者提供的紀錄與範本，準備月底結帳報表。\n- **執行環境**：安裝流程在 macOS 或 Windows 的 ChatGPT 桌面版 App 中進行，並須先設定 computer use。\n- **原文未涵蓋的範圍**：未說明支援哪些會計軟體或檔案格式、computer use 的具體操作方式、資料處理與權限細節，也未提及網頁版或行動版是否可用。",
+      "plans": "- **適用方案**：原文未列出具體方案清單，僅說明須視「方案與工作區是否提供」而定，請以外掛頁面是否出現 Install plugin 為準。\n- **Enterprise**：須先由管理員核准 Accounting，成員才能安裝。\n- **適用平台**：ChatGPT 桌面版 App（macOS、Windows）。\n- **適合對象**（依功能推斷）：會計、財務人員，以及需要處理對帳與月結的團隊。",
+      "setup": "此功能不會自動啟用，須手動安裝：\n1. 開啟 macOS 或 Windows 的 ChatGPT 桌面版 App。\n2. 完成 computer use 設定。\n3. 開啟 Accounting 外掛頁面。\n4. 若你的方案與工作區可使用，選取 **Install plugin**。\n\n**注意事項**：\n- Enterprise 成員若無法安裝，請先聯絡工作區管理員確認是否已核准 Accounting。\n- 原文未提供管理員核准的設定路徑，可至 OpenAI Help Center 查閱相關說明。\n- 建議事先備妥交易紀錄與報表範本，並先以少量資料試行、人工覆核結果。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Accounting workflows in ChatGPT"
+    },
+    {
+      "id": "codex-2026-11-18-mobile",
+      "source": "codex-changelog",
+      "date": "2026-11-18",
+      "title": "ChatGPT for iOS",
+      "status": "改版",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "iOS",
+        "iPad",
+        "Subagents",
+        "Worktree"
+      ],
+      "summary": "ChatGPT for iOS 這次更新強化了行動端操作 Codex 任務的體驗：Side chats 會儲存在相容的已配對電腦上，日後可從原任務重新開啟；新的專案選擇器則可在建立任務時指定 Cloud，或選擇已配對電腦與專案。更新同時修正輸入框失去回應、對話記錄跳動、後續訊息卡在佇列，以及建立 worktree 時特定檔名的未追蹤檔案未被保留等問題。",
+      "mechanism": "**新功能**\n- **Side chats 保存**：側邊對話會儲存在相容的已配對電腦上，之後可從原任務重新開啟。\n- **專案選擇器**：建立任務時可選擇 Cloud，或指定已配對的電腦與專案。\n- **自動換行切換**：可針對任務中的個別程式碼區塊與 diff 切換 word wrap。\n- **iPad 快速鍵**：按 Command + N 即可建立新的 Codex 任務。\n\n**改進項目**\n- **Subagent 指示器**：只計算仍在執行或等待中的 agent；已完成的 agent 可從任務選單的 **Subagents** 回顧，並查看各自使用的模型與推理等級。\n- **任務搜尋與清單**：開啟搜尋結果時會自動收起鍵盤；iPhone 上已收合的任務清單區段會維持收合。\n- **效能**：在 1.2026.315 版中，任務清單與輸入框建議重新整理時較少出現卡頓。\n\n**問題修正**\n- 從任務完成通知開啟任務後，輸入框失去回應。\n- 重新開啟任務或返回 App 時，對話記錄會跳動。\n- 捲動經過或展開內嵌影片時當機。\n- 先前的回合仍顯示為進行中，導致後續訊息卡在佇列。\n- 返回 App 時，未儲存的註解文字現在會保留。\n- 建立 worktree 時，檔名含重音字母或引號的未追蹤檔案現在會保留。\n\n**限制**：Side chats 的保存僅適用於「相容的」已配對電腦，原文未說明相容條件。",
+      "plans": "原文未說明適用方案。依內容與中繼資料（ChatGPT、Codex）推斷，適用對象為在 iPhone 或 iPad 上透過 ChatGPT for iOS 使用 Codex 的使用者；實際可用範圍請以官方方案說明為準。\n\n- **iPad**：Command + N 快速鍵。\n- **iPhone**：任務清單區段維持收合。\n- **已配對電腦的使用者**：Side chats 保存，以及在專案選擇器中選擇電腦與專案。",
+      "setup": "原文未提供升級步驟，也未提及需調整設定檔。建議從 App Store 將 ChatGPT for iOS 更新至最新版本；原文唯一標明的版本為 1.2026.315，對應任務清單與輸入框建議的效能改善，其他項目未標示版本。\n\n更新後可依下列方式使用：\n- **建立任務**：在專案選擇器中選擇 Cloud，或選擇已配對的電腦與專案；iPad 可按 Command + N。\n- **查看 Subagents**：從任務選單開啟 **Subagents**，回顧已完成的 agent 及其模型與推理等級。\n- **重新開啟 Side chats**：需使用相容的已配對電腦，再從原任務開啟。\n- **調整換行**：在任務中的個別程式碼區塊或 diff 切換 word wrap。\n\n若看不到 Side chats 保存功能，可先確認電腦是否已配對，並查閱 Codex 官方文件的相容性說明。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-2026-11-18-mobile"
+    },
+    {
+      "id": "github-release-449494076",
+      "source": "codex-cli-changelog",
+      "date": "2026-11-18",
+      "title": "Codex CLI Release: 0.170.0",
+      "status": "改版",
+      "tags": [
+        "Codex CLI",
+        "v0.170.0",
+        "MCP",
+        "WebRTC",
+        "OpenTelemetry",
+        "Windows"
+      ],
+      "summary": "Codex CLI 0.170.0 為 TUI 的即時語音通話加入 WebRTC 協商，並讓 OpenTelemetry HTTP exporter 的驗證標頭可自動更新，另以實驗性功能支援跨環境使用同名 MCP 伺服器。此版也修正多項穩定性與安全性問題，包括 MCP OAuth 憑證競爭、Cloud 對話重新連線、Windows 檔案替換，以及權限更新與子執行緒遺失既有 sandbox 限制。",
+      "mechanism": "**新功能**\n- **即時語音**：TUI 的 realtime voice 通話新增 WebRTC 協商（#61172）。\n- **遙測驗證**：OpenTelemetry HTTP exporter 支援自動更新的驗證標頭（#61028）。\n- **同名 MCP 伺服器（實驗性）**：可在不同環境中使用名稱相同的 MCP 伺服器（#60905）。\n\n**錯誤修正**\n- **連線備援**：過大的 WebSocket 請求會改走 HTTP，不再進行不必要的重試（#60840、#60841）。\n- **MCP OAuth**：修正取消、登入與登出期間的憑證競爭狀況（#60849、#60981）。\n- **Cloud 對話**：改善自動重新連線，用戶端重連時會保留進行中的復原回合（#60969、#61014）。\n- **Windows**：修正檔案替換、sandbox 權限保留與 runtime 註冊復原（#60872、#60943、#60944）。\n- **Sandbox 限制**：修正權限更新與子執行緒遺失既有 sandbox 限制的問題（#60936、#61134）。\n- **搜尋**：移除重複的檔案搜尋結果，並修正查詢含空白字元時的執行緒搜尋摘要片段（#60845、#60846）。\n\n**文件**\n- 更新 sandbox 文件，說明 permission profiles 與檔案系統規則（#61133）。\n\n**原文範圍**：發行說明僅逐項簡述，未提供效能數據、WebSocket 請求的大小門檻或實驗性功能的詳細限制，細節可查閱對應的 PR 編號。",
+      "plans": "- **適用對象**：Codex CLI 使用者。原文未列出適用的 ChatGPT 方案，也未說明各項功能是否有方案限制。\n- **平台**：中繼資料標示為 Windows，內文也有 Windows 專屬修正；其餘項目未註明限定平台，推斷為 Codex CLI 的通用更新。\n- **建議優先評估**（依更新內容推斷）：在 Windows 上執行 Codex CLI、使用需 OAuth 的 MCP 伺服器、依賴 sandbox 權限控管，或以 OpenTelemetry 匯出遙測資料的團隊。",
+      "setup": "- **更新方式**：將 Codex CLI 升級至 0.170.0。原文未附升級指令，請依原本的安裝管道更新，並以 `codex --version` 確認版本。\n- **錯誤修正**：原文未提及需額外設定，推斷升級後即生效。\n- **需另查設定的功能**：原文未說明 OpenTelemetry 驗證標頭自動更新與同名 MCP 伺服器支援的設定鍵或啟用方式，請查閱官方文件及 #61028、#60905。\n- **升級後建議檢查**：\n  - 同名 MCP 伺服器支援仍屬實驗性，建議先在非正式環境測試。\n  - 使用子執行緒或曾動態調整權限者，可對照更新後的 sandbox 文件，確認 permission profiles 與檔案系統規則符合預期。",
+      "url": "https://developers.openai.com/codex/changelog/#github-release-449494076",
+      "version": "0.170.0",
+      "category": "CLI"
+    },
+    {
+      "id": "codex-gpt-62-astra",
+      "source": "codex-changelog",
+      "date": "2026-11-17",
+      "title": "GPT-6.2 Astra and GPT-6.2 Sol in Work and Codex",
+      "status": "模型更新",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "GPT-6.2 Astra",
+        "GPT-6.2 Sol",
+        "Work",
+        "Ultrafast"
+      ],
+      "summary": "OpenAI 在 ChatGPT Work 與 Codex 推出 GPT-6.2 Astra 與 GPT-6.2 Sol，並以預覽（preview）形式在 Work 與 Codex 桌面版提供。Astra 是面向研究、軟體開發等專業領域複雜工作的前沿模型；Sol 則兼顧推理能力、速度與效率，適合日常程式開發、寫作與多步驟工作流程。在相同付費方案下，使用 GPT-6.2 Sol 可完成的任務量多於 GPT-6.1 Sol。",
+      "mechanism": "- **GPT-6.2 Astra**：適合難度最高的專案，例如在既有程式碼庫中實作並測試一項變更，或將報告轉成符合自訂範本的簡報。\n- **GPT-6.2 Sol**：適合日常程式開發、寫作與多步驟工作流程，強調推理能力與速度、效率的平衡。\n- **用量效益**：在相同付費方案下，GPT-6.2 Sol 可完成的任務多於 GPT-6.1 Sol；原文未提供具體倍數或額度數字。\n- **Ultrafast 模式**：可用模型依 Pro 級別而異，Pro $200 僅支援 GPT-6.2 Sol，Pro $500 則同時支援 GPT-6.2 Sol 與 GPT-6.2 Astra。\n- **影響範圍**：兩款模型以預覽形式在 Work 與 Codex 桌面版提供；一般 Chat 的模型選項維持不變。\n- **原文未涵蓋**：基準測試成績、context window、API 供應情形，以及 Ultrafast 的實際速度與用量消耗，可查閱官方發布公告及 Models、Speed 文件。",
+      "plans": "- **Plus／Pro**：可在 Work 與 Codex 中選用 GPT-6.2 Astra 或 GPT-6.2 Sol。\n- **Pro $200**：另可使用 GPT-6.2 Sol 的 Ultrafast 模式。\n- **Pro $500**：另可使用 GPT-6.2 Sol 與 GPT-6.2 Astra 的 Ultrafast 模式。\n- **受管理的工作區**：可見模型取決於席位（seat）與工作區設定；原文未逐一列出方案名稱，推測涵蓋 Business、Enterprise、Edu 等。\n- **Free 與 API**：原文未提及是否適用。",
+      "setup": "- **在 Work 使用**：開啟 Work 的模型選擇器，選取 GPT-6.2 Astra 或 GPT-6.2 Sol。\n- **在 Codex 使用**：透過 Codex 的模型選擇器切換。\n- **受管理的工作區**：若看不到新模型，請向工作區管理員確認席位與工作區設定。\n- **Ultrafast 模式**：啟用前請先查閱 Speed 文件（/codex/agent-configuration/speed#gpt-62-speed-options）中的方案與工作區需求。\n- **選型建議**：日常任務可先用 Sol，高難度或跨程式碼庫的工作再切換至 Astra；詳細建議見 Models 文件（/codex/models#recommended-models）。\n- **注意事項**：原文未說明是否變更預設模型，也未提供 Codex CLI 升級指令或 config.toml 設定值。",
+      "url": "https://developers.openai.com/codex/changelog/#codex-gpt-62-astra",
+      "help_title": "GPT-6.2 Astra and Sol in ChatGPT Work and Codex"
+    },
+    {
+      "id": "github-release-449266447",
+      "source": "codex-cli-changelog",
+      "date": "2026-11-17",
+      "title": "Codex CLI Release: 0.169.1",
+      "status": "改版",
+      "tags": [
+        "Codex CLI",
+        "v0.169.1",
+        "Maintenance"
+      ],
+      "summary": "Codex CLI 發布 v0.169.1 維護版本，官方於發行日誌未列出額外的功能亮點或詳細摘要，建議前往 GitHub Release 查看此版本的完整程式碼差異（Changelog）。",
+      "mechanism": "本次發行未附上結構化的 New Features 或 Bug Fixes 條目，通常屬於例行維護、建置修正或細部相依更新。",
+      "plans": "適用於所有安裝並使用 OpenAI Codex CLI 的開發者（含 ChatGPT Plus / Pro / Business / Enterprise 與 API 使用者）。",
+      "setup": "可透過原本的安裝方式（例如 `npm install -g @openai/codex@latest` 或 `brew upgrade codex`）更新至最新版本，並至官方連結檢視 GitHub 差異。",
+      "url": "https://developers.openai.com/codex/changelog/#github-release-449266447",
+      "version": "0.169.1",
+      "category": "CLI"
+    },
+    {
+      "id": "chatgpt-2026-11-16-clinical-search-and-plugins-for-chatgpt-for-clinicians",
+      "source": "chatgpt-release-notes",
+      "date": "2026-11-16",
+      "title": "Clinical search and plugins for ChatGPT for Clinicians",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "ChatGPT for Clinicians",
+        "Clinical search",
+        "Plugins",
+        "Healthcare"
+      ],
+      "summary": "OpenAI 改進 ChatGPT for Clinicians 的臨床搜尋（clinical search），更新 ChatGPT 尋找、評估與引用醫學證據的方式。同時，使用者可透過醫療照護外掛（Healthcare plugins），將支援的工具連接至 ChatGPT。",
+      "mechanism": "- **臨床搜尋改進**：更新範圍涵蓋三個環節，即醫學證據的尋找（find）、評估（evaluate）與引用（cite）。\n- **醫療照護外掛**：可將支援的工具連接至 ChatGPT。\n- **限制**：各外掛的可用性與使用要求不盡相同。\n- **原文未涵蓋的細節**：公告篇幅簡短，未說明證據來源、評估標準、引用格式、成效數據，也未列出支援的外掛與工具名稱；詳情須查閱官方的 ChatGPT for Clinicians 說明文件。",
+      "plans": "- **適用對象**：ChatGPT for Clinicians 的使用者。\n- **外掛**：可用性與要求因外掛而異，原文未列出具體條件。\n- **其他方案**：原文未提及 Free、Plus、Pro、Business、Enterprise 等方案是否適用，不宜自行推定。",
+      "setup": "- **臨床搜尋**：原文未提及需要手動啟用或調整設定，也未明說是否自動生效。\n- **醫療照護外掛**：需將支援的工具連接至 ChatGPT，但原文未提供設定路徑或操作步驟。\n- **建議行動**：連接前，先透過 ChatGPT Release Notes 查閱其中指引的「ChatGPT for Clinicians」說明，確認各外掛的可用性與要求；團隊導入時，建議一併確認所屬機構的資料與合規規範（此為編輯建議，非原文內容）。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Clinical search and plugins for ChatGPT for Clinicians"
     }
   ]
 }
