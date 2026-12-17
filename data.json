@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-16T22:57:21+08:00",
+  "last_synced_at": "2026-12-17T08:50:06+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
@@ -10,10 +10,10 @@
     "last_reset_type": "regular",
     "last_reset_text": "Happy GPT-6.3 Astra day. Reset landed. https://t.co/OX5wriCWkq https://t.co/ShlqcmZSAj",
     "last_reset_url": "https://x.com/thsottiaux/status/2131602423676641488",
-    "days_since_last": 4.4,
+    "days_since_last": 4.9,
     "avg_interval_days": 5.9,
     "scheduled_reset": null,
-    "checked_at": "2026-12-16T22:57:21+08:00"
+    "checked_at": "2026-12-17T08:50:06+08:00"
   },
   "items": [
     {
