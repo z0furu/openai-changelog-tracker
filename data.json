@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-18T08:50:08+08:00",
+  "last_synced_at": "2026-12-19T08:50:07+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
@@ -10,12 +10,96 @@
     "last_reset_type": "regular",
     "last_reset_text": "Happy GPT-6.3 Astra day. Reset landed. https://t.co/OX5wriCWkq https://t.co/ShlqcmZSAj",
     "last_reset_url": "https://x.com/thsottiaux/status/2131602423676641488",
-    "days_since_last": 5.9,
+    "days_since_last": 6.9,
     "avg_interval_days": 5.9,
     "scheduled_reset": null,
-    "checked_at": "2026-12-18T08:50:08+08:00"
+    "checked_at": "2026-12-19T08:50:07+08:00"
   },
   "items": [
+    {
+      "id": "chatgpt-2026-12-18-live-1-2-video-and-screen-sharing-in-chatgpt-voice",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-18",
+      "title": "Live 1.2, video, and screen sharing in ChatGPT Voice",
+      "status": "模型更新",
+      "tags": [
+        "ChatGPT",
+        "Voice",
+        "Live 1.2",
+        "Work",
+        "iOS",
+        "Android"
+      ],
+      "summary": "OpenAI 正逐步在 ChatGPT Voice 推出新語音模型 Live 1.2。Free 與 Go 使用者可在所有平台進行純語音對話；Plus 與 Pro 則可在 Chat 或 Work 中邊講話邊分享相機或螢幕，讓 ChatGPT 即時看懂畫面內容並回答。同時，包含 Free 與 Go 在內的適用方案都會新增 15 種語音。",
+      "mechanism": "- **Live 1.2 語音模型**：ChatGPT Voice 改用 Live 1.2，目前為逐步推出（rolling out）。\n  - Free / Go：只支援純語音（audio-only）對話，可在 Web、桌面版、iOS 與 Android App 使用。\n  - Plus 與所有 Pro 方案：除了一般語音對話，Work 裡的語音（audio）也改由 Live 1.2 提供。\n- **影像與螢幕分享**：Plus 與 Pro 使用者在 Chat 或 Work 中語音對話時，可以同時分享相機畫面或螢幕。例如一邊翻菜單、一邊請 ChatGPT 找出素食選項。\n  - 限制：分享功能**只在 iOS 與 Android 的 ChatGPT App 提供**，Web 與桌面版目前不支援。\n- **新增 15 種語音**：所有適用方案都會加入 15 種新語音，Free 與 Go 也包含在內。\n- **用量影響**：Plus、Pro 與 Business 使用者開啟視訊後，額度的消耗速度**不會**變快。\n- 原文沒有說明 Live 1.2 和前一版在延遲、音質或模型能力上的具體差異，也沒有列出新語音的名稱。詳細內容請參考官方「ChatGPT Voice」說明文件。",
+      "plans": "- **Free / Go**：可用 Live 1.2 進行純語音對話（Web、桌面版、iOS、Android），也能使用新增的 15 種語音。\n- **Plus / Pro（所有 Pro 方案）**：除了 Live 1.2 語音對話，Work 也改用 Live 1.2 語音，並可在 iOS / Android App 分享相機或螢幕。\n- **Business**：原文只提到「開啟視訊不會加快額度消耗」也適用於 Business，但沒有明確寫出 Business 能否使用相機或螢幕分享，以及 Work 是否改用 Live 1.2。推測可能適用，請以官方 ChatGPT Voice 文件或實際介面為準。\n- **Enterprise / Edu**：原文完全沒有提及。",
+      "setup": "- **Live 1.2 與新語音**：伺服器端逐步推出，不用另外設定。啟用 ChatGPT Voice 後就會自動套用；新語音可以在 Voice 的語音選單中挑選。由於是分批開放，各帳號拿到的時間可能不一樣。\n- **相機或螢幕分享**：請把 iOS 或 Android 的 ChatGPT App 更新到最新版。在 Chat 或 Work 開啟 Voice 後，就可以分享相機或螢幕。第一次使用時，系統會要求相機或螢幕錄製權限，請允許。\n- **注意事項**：\n  - Web 與桌面版沒有分享功能。若團隊需要用到畫面分享，請改用行動 App。\n  - 開啟視訊不會加快 Plus、Pro 與 Business 的額度消耗，可放心使用。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Live 1.2, video, and screen sharing in ChatGPT Voice"
+    },
+    {
+      "id": "chatgpt-2026-12-18-support-for-intel-based-macs-ends-january-15-2027",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-18",
+      "title": "Support for Intel-based Macs ends January 15, 2027",
+      "status": "退役",
+      "tags": [
+        "ChatGPT",
+        "Codex CLI",
+        "Codex IDE extension",
+        "macOS",
+        "Intel Mac",
+        "Apple silicon"
+      ],
+      "summary": "OpenAI 宣布 2027 年 1 月 15 日起，終止 ChatGPT 桌面 App、Codex CLI（含 codex exec）與 Codex IDE extension 在 Intel 架構 Mac 上的官方支援。已安裝的版本不會被停用，但之後不再保證支援。已經是 Apple silicon 的 Mac 如果還在跑 Intel 版程式，可以在同一台 Mac 改裝原生版本。",
+      "mechanism": "- 生效日期：2026 年 1 月 15 日（原文為 January 15, 2027，以原文為準：2027 年 1 月 15 日）。\n- 影響範圍：Intel 架構 Mac 上的 ChatGPT 桌面 App、Codex CLI（含非互動模式 `codex exec`）以及 Codex IDE extension。\n- 既有安裝：不會被停用（Existing installations will not be disabled），但「終止官方支援」通常代表之後的新版本、修補與客服可能不再涵蓋 Intel Mac。原文沒有寫明後續是否還能更新或安裝新版。\n- 特殊情況：Mac 本身是 Apple silicon，但裝的是 Intel 版 ChatGPT 或 Codex（例如透過 Rosetta 執行）時，可以在同一台 Mac 改裝原生版本。\n- 原文沒有提到網頁版 ChatGPT、Codex 雲端或其他平台受影響；這次只針對 Intel Mac 上的本機用戶端。",
+      "plans": "原文沒有限定方案。依內容推斷，所有在 Intel Mac 上使用 ChatGPT 桌面 App、Codex CLI 或 Codex IDE extension 的使用者都受影響，包括 Free、Plus、Pro、Business、Enterprise、Edu。以 Codex CLI 搭配 API 金鑰的開發者，以及在 Intel Mac CI／建置機上執行 `codex exec` 的團隊，也在影響範圍內。",
+      "setup": "此變更會在 2027 年 1 月 15 日自動生效，不需要手動設定。建議依下列步驟處理：\n1. 確認處理器：點選 Apple 選單 →「關於這台 Mac」，查看「晶片」（Apple M 系列）或「處理器」（Intel）。\n2. Apple silicon Mac 但裝的是 Intel 版：移除 Intel 版 ChatGPT 或 Codex，改裝原生版本。可在「活動監視器」的「種類」欄確認目前程式是 Apple 還是 Intel。\n3. 仍在使用 Intel Mac：既有安裝仍可繼續使用，但請規劃在 2027 年 1 月 15 日前遷移到 Apple silicon 裝置，或改用其他受支援的平台。\n4. 團隊與 CI：盤點還在 Intel Mac 上執行 Codex CLI 或 `codex exec` 的自動化流程與建置機，排定遷移時程。\n詳細說明請參考 OpenAI Help Center 的「end of Intel Mac support for ChatGPT and Codex」相關文章。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Support for Intel-based Macs ends January 15, 2027"
+    },
+    {
+      "id": "chatgpt-2026-12-17-your-dot-on-apple-watch",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-17",
+      "title": "Your dot on Apple Watch",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Apple Watch",
+        "watchOS",
+        "dot",
+        "Voice",
+        "iOS"
+      ],
+      "summary": "OpenAI 推出全新的 ChatGPT Apple Watch App，使用者可以在手錶上查看 dot 傳來的訊息，用打字或聽寫回覆，也能直接和 dot 進行 App 內語音通話。手錶用 iPhone 登入後，就能自行透過 Wi-Fi 或行動網路連線，出門時不帶手機也能和 dot 對話。請注意，Apple Watch 版只支援 dot 互動，不提供一般的 ChatGPT 對話。",
+      "mechanism": "**主要功能**\n- 查看 dot 傳來的訊息。\n- 用打字或聽寫回覆 dot。\n- 和 dot 進行 App 內語音通話。\n- 可以在錶面加入聊天、聽寫與語音通話的捷徑。\n\n**連線方式**\n- 第一次需要用配對的 iPhone 登入。\n- 登入後，手錶可以自行透過 Wi-Fi 或行動網路連線，不必一直依賴 iPhone，手機留在家裡也能邊走路邊和 dot 對話。\n\n**限制與影響範圍**\n- 一般的 ChatGPT 對話**不能**在 Apple Watch 上使用，手錶 App 只用來和 dot 互動。\n- 必須有啟用中的 dot。\n- 支援一般的多重要素驗證（MFA）；但如果帳號開啟了 Advanced Account Security，目前無法登入。\n- 要求單一登入（SSO）的工作區都不能使用。\n- 原文沒有提到硬體型號、語言或地區以外的其他限制。",
+      "plans": "- **可以使用**：全球年滿 18 歲、符合資格的 ChatGPT **Plus**、**Pro**、**Business** 使用者。\n- **不能使用**：**Enterprise**、**Edu**、**Healthcare** 工作區，以及任何要求單一登入（SSO）的工作區。\n- **Free 方案**：原文沒有列入可用方案，可推斷目前不能使用。\n- 官方表示之後會努力開放給更多使用者，但沒有提供時程。",
+      "setup": "1. **事前準備**：\n   - 帳號要有啟用中的 dot。\n   - Apple Watch 需升級到 watchOS 26 或更新版本。\n   - 配對的 iPhone 要更新到最新版 ChatGPT App。\n2. **安裝與登入**：在 Apple Watch 安裝 ChatGPT App，再用配對的 iPhone 完成登入。登入後，手錶就能自行透過 Wi-Fi 或行動網路連線。\n3. **設定錶面捷徑（選用）**：在錶面加入聊天、聽寫或語音通話的捷徑，方便快速開啟。\n4. **注意事項**：\n   - 如果帳號開啟了 Advanced Account Security，目前無法登入。\n   - 企業管理者請注意：使用 SSO 的工作區，或 Enterprise／Edu／Healthcare 工作區，都不能使用這個 App。\n   - 更多細節可以查看 OpenAI Help Center 的 ChatGPT Release Notes 和 dot 相關說明文章。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Your dot on Apple Watch"
+    },
+    {
+      "id": "chatgpt-2026-12-17-use-reminders-contacts-home-and-alarms-on-iphone",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-17",
+      "title": "Use Reminders, Contacts, Home and Alarms on iPhone",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "iOS",
+        "iPhone",
+        "Plugins",
+        "Plus",
+        "Pro"
+      ],
+      "summary": "ChatGPT 的 iPhone 版新增 Reminders、Contacts、Home 與 Alarms 四種系統整合 Plugin，使用者用一句自然語言就能查聯絡人、建立提醒、控制智慧家庭裝置或設定鬧鐘。過去 ChatGPT 只能在對話中「給建議」，現在可以直接在 iOS 上執行這些個人事務，少了手動切換 App 的步驟。",
+      "mechanism": "- **新增的四種 iPhone 整合**：\n  - **Contacts**：查詢裝置上的聯絡人資料。\n  - **Reminders**：建立提醒事項。可以和 Contacts 搭配，例如「找出某位聯絡人，並建立明天打電話給他的提醒」。\n  - **Home**：控制智慧家庭裝置，例如「關掉客廳的燈」。\n  - **Alarms**：在 ChatGPT 中設定鬧鐘。\n- **Alarms 的限制**：在 ChatGPT 設定的鬧鐘只能在 Alarms Plugin 的設定裡管理，**不會出現在 iOS 內建的 Clock（時鐘）App**。習慣在時鐘 App 查看或關閉鬧鐘的人要特別留意，以免漏看或重複設定。\n- **權限機制**：每個 Plugin 連線前都會列出它要求的權限，使用者看過並同意後才會啟用。可存取的範圍取決於使用者授予的 iOS 權限。\n- **適用範圍**：原文只提到 iPhone，沒有提到 iPad、Android、macOS 或網頁版；也沒有說明各 Plugin 的地區限制或支援語言，詳細資訊需以官方說明為準。",
+      "plans": "- **ChatGPT Plus、Pro**：原文明確寫明開放給這兩種方案的 iPhone 使用者。\n- **Free、Business、Enterprise、Edu**：原文沒有提到，目前應視為不在適用範圍內。\n- **平台**：只限 iPhone（iOS 版 ChatGPT App）。",
+      "setup": "- **啟用方式**（擇一）：\n  1. 在對話中直接請 ChatGPT（或原文提到的「dot」）幫你連線對應的 App。\n  2. 到 ChatGPT 的 **Plugin directory**，選擇 Reminders、Contacts、Home 或 Alarms，看過它要求的權限後授權連線。\n- **注意事項**：\n  - 請先把 iPhone 上的 ChatGPT App 更新到最新版，並確認使用的是 Plus 或 Pro 帳號。\n  - 用 ChatGPT 設定的鬧鐘，要到 Alarms Plugin 的設定中管理或刪除，在 Clock App 裡看不到。\n  - 授權前請確認各 Plugin 要求的權限範圍，例如通訊錄、家庭裝置控制。之後也可以在 iOS 設定中調整或撤銷這些權限。\n- **延伸閱讀**：官方說明文件〈Connecting and managing app accounts in ChatGPT〉。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Use Reminders, Contacts, Home and Alarms on iPhone"
+    },
     {
       "id": "github-release-487135826",
       "source": "codex-cli-changelog",
