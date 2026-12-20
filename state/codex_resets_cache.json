@@ -1,38 +1,49 @@
 {
   "status": {
-    "etag": "W/\"8d795bc4f8c67f52cd54ca5047a266afe57ad45ffc41530c975d461003fda3ad\"",
+    "etag": "W/\"8a9401776fcedc2e80342338c11329fc6cdc7bb602c14e0aa748fbc2003c7fd3\"",
     "body": {
       "data": {
         "latest_reset": {
-          "id": "2131602423676641488",
+          "id": "2134413765903069224",
           "reset_type": "regular",
-          "announced_at": "2026-12-12T04:09:55.000Z",
-          "text": "Happy GPT-6.3 Astra day. Reset landed. https://t.co/OX5wriCWkq https://t.co/ShlqcmZSAj",
+          "announced_at": "2026-12-19T22:21:11.000Z",
+          "text": "Back to 100%. What will you do this weekend? https://t.co/gjEoQM5ZWq",
           "source": {
             "type": "x_post",
             "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2131602423676641488"
+            "url": "https://x.com/thsottiaux/status/2134413765903069224"
           }
         },
         "scheduled_reset": null,
         "active_watch": null,
         "stats": {
-          "total": 77,
-          "last_reset_at": "2026-12-12T04:09:55.000Z",
-          "days_since_last": 6.9,
-          "avg_interval_days": 5.9
+          "total": 78,
+          "last_reset_at": "2026-12-19T22:21:11.000Z",
+          "days_since_last": 0.1,
+          "avg_interval_days": 6
         }
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-19T00:49:49.686Z"
+        "generated_at": "2026-12-20T00:49:35.972Z"
       }
     }
   },
   "resets?limit=50": {
-    "etag": "W/\"62d1246e9241783df49dcedb8b87fae8d43c9f738daee1805b59ff448d44b280\"",
+    "etag": "W/\"17611767d9f23cb2a21040d24b68ecea5dfbc8155baca99874c8850c87440603\"",
     "body": {
       "data": [
+        {
+          "id": "2134413765903069224",
+          "reset_type": "regular",
+          "announced_at": "2026-12-19T22:21:11.000Z",
+          "text": "Back to 100%. What will you do this weekend? https://t.co/gjEoQM5ZWq",
+          "source": {
+            "type": "x_post",
+            "author": "thsottiaux",
+            "url": "https://x.com/thsottiaux/status/2134413765903069224"
+          }
+        },
         {
           "id": "2131602423676641488",
           "reset_type": "regular",
@@ -565,26 +576,15 @@
             "author": "thsottiaux",
             "url": "https://x.com/thsottiaux/status/2075641131002700120"
           }
-        },
-        {
-          "id": "2075330198887940337",
-          "reset_type": "regular",
-          "announced_at": "2026-07-09T21:24:11.000Z",
-          "text": "Enjoy a full reset of your usage limits for ChatGPT Work and Codex. Propagating in the next hour.\n\n@_rajanagarwal just joined to work on model research and push on coding capabilities. You can thank him for pressing the button today. https://t.co/vMMwKJibBI",
-          "source": {
-            "type": "x_post",
-            "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2075330198887940337"
-          }
         }
       ],
       "pagination": {
         "has_more": true,
-        "next_cursor": "eyJ2IjoxLCJvcmRlciI6ImRlc2MiLCJhbm5vdW5jZWRfYXQiOiIyMDI2LTA3LTA5VDIxOjI0OjExLjAwMFoiLCJpZCI6IjIwNzUzMzAxOTg4ODc5NDAzMzciLCJmcm9tIjpudWxsLCJ0byI6bnVsbH0"
+        "next_cursor": "eyJ2IjoxLCJvcmRlciI6ImRlc2MiLCJhbm5vdW5jZWRfYXQiOiIyMDI2LTA3LTEwVDE3OjU5OjQzLjAwMFoiLCJpZCI6IjIwNzU2NDExMzEwMDI3MDAxMjAiLCJmcm9tIjpudWxsLCJ0byI6bnVsbH0"
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-19T00:50:07.237Z"
+        "generated_at": "2026-12-20T00:50:09.034Z"
       }
     }
   }

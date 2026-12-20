@@ -1,21 +1,42 @@
 {
-  "last_synced_at": "2026-12-19T08:50:07+08:00",
+  "last_synced_at": "2026-12-20T08:50:09+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
   "tracked_since": "2026-11-16",
   "reset_stats": {
-    "total": 77,
-    "last_reset_at": "2026-12-12T04:09:55.000Z",
+    "total": 78,
+    "last_reset_at": "2026-12-19T22:21:11.000Z",
     "last_reset_type": "regular",
-    "last_reset_text": "Happy GPT-6.3 Astra day. Reset landed. https://t.co/OX5wriCWkq https://t.co/ShlqcmZSAj",
-    "last_reset_url": "https://x.com/thsottiaux/status/2131602423676641488",
-    "days_since_last": 6.9,
-    "avg_interval_days": 5.9,
+    "last_reset_text": "Back to 100%. What will you do this weekend? https://t.co/gjEoQM5ZWq",
+    "last_reset_url": "https://x.com/thsottiaux/status/2134413765903069224",
+    "days_since_last": 0.1,
+    "avg_interval_days": 6,
     "scheduled_reset": null,
-    "checked_at": "2026-12-19T08:50:07+08:00"
+    "checked_at": "2026-12-20T08:50:09+08:00"
   },
   "items": [
+    {
+      "id": "reset-2134413765903069224",
+      "source": "codex-resets",
+      "date": "2026-12-20",
+      "title": "Codex 一般重置｜2026-12-20",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "用量額度",
+        "X @thsottiaux"
+      ],
+      "summary": "Codex 團隊成員 @thsottiaux 於 2026-12-20（UTC+8 06:21）在 X 發文表示「Back to 100%」，宣告這次是 Codex 一般重置（regular），符合資格帳號的用量額度回到 100%。原文很短，只確認額度已重置，並問大家這個週末打算做什麼，沒有交代其他技術細節。",
+      "mechanism": "- 重置類型：一般重置（regular），系統會直接套用到符合資格的帳號，跟需要在期限內手動兌換的預存重置（banked）不一樣。\n- 生效內容：原文說「Back to 100%」，代表 Codex 的用量額度回到滿額。\n- 公告時間：2026-12-20 06:21（UTC+8），剛好在週末，貼文也問了週末要拿 Codex 做什麼。\n- 限制與範圍：原文沒提到受影響的方案、額度種類（例如 5 小時視窗或每週上限）、各介面（Codex CLI、Codex App、IDE 擴充功能、雲端任務）的套用差異，也沒說下次重置是什麼時候。這些細節請以官方介面顯示的用量為準。\n- 資料來源：Codex Resets API（codex-resets.com）收錄了這篇 X 貼文。",
+      "plans": "原文沒有寫出適用方案。照過往 Codex 額度重置的慣例推測，應該是有 Codex 用量額度的 ChatGPT 訂閱方案（例如 Plus、Pro、Business、Enterprise、Edu）；這只是推斷，實際範圍以帳號內的用量顯示為準。用 API 金鑰計費的 API 使用者走另一套計費方式，通常不受這類重置影響。",
+      "setup": "- 自動生效：一般重置會直接套用到帳號，不必手動兌換，也不用改設定或升級 Codex CLI。\n- 確認方式：可以到 Codex App 或 ChatGPT 的用量／設定頁面看剩餘額度；在 Codex CLI 裡可以用 `/status` 之類的狀態指令看目前用量（實際指令以你的 CLI 版本為準）。\n- 注意事項：如果額度看起來還沒恢復，試試重新登入或重開用戶端，讓用量資訊重新抓取。之後若有預存重置（banked）公告，記得留意兌換期限，那種需要自己手動領取。",
+      "url": "https://x.com/thsottiaux/status/2134413765903069224",
+      "author": "@thsottiaux",
+      "category": "regular"
+    },
     {
       "id": "chatgpt-2026-12-18-live-1-2-video-and-screen-sharing-in-chatgpt-voice",
       "source": "chatgpt-release-notes",
