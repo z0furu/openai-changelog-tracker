@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-21T08:50:08+08:00",
+  "last_synced_at": "2026-12-22T08:50:07+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
@@ -10,10 +10,10 @@
     "last_reset_type": "regular",
     "last_reset_text": "Back to 100%. What will you do this weekend? https://t.co/gjEoQM5ZWq",
     "last_reset_url": "https://x.com/thsottiaux/status/2134413765903069224",
-    "days_since_last": 1.1,
+    "days_since_last": 2.1,
     "avg_interval_days": 6,
     "scheduled_reset": null,
-    "checked_at": "2026-12-21T08:50:08+08:00"
+    "checked_at": "2026-12-22T08:50:07+08:00"
   },
   "items": [
     {
