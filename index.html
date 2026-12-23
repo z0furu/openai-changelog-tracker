@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>OpenAI Changelog 繁體中文深度追蹤</title>
   <meta name="description" content="每日自動追蹤 OpenAI ChatGPT 版本紀錄、Codex 產品日誌、Codex CLI 發行與額度重置動態，提供繁體中文深度摘要。" />
+  <meta name="theme-color" content="#0f8f6f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OpenAI Changelog 繁體中文深度追蹤" />
+  <meta property="og:description" content="每日自動追蹤 OpenAI ChatGPT 版本紀錄、Codex 產品日誌、Codex CLI 發行與額度重置動態，提供繁體中文深度摘要。" />
+  <meta property="og:url" content="https://z0furu.github.io/openai-changelog-tracker/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="OpenAI Changelog 繁體中文深度追蹤" />
+  <meta name="twitter:description" content="每日自動追蹤 OpenAI ChatGPT、Codex、Codex CLI 與額度重置動態的繁體中文深度摘要站。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310a37f'/%3E%3Cstop offset='100%25' stop-color='%230a775b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpolygon points='16,6 24.5,11 24.5,21 16,26 7.5,21 7.5,11' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -273,12 +282,12 @@
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #d97757 0%, #b85434 100%);
+      background: linear-gradient(135deg, #10a37f 0%, #0a775b 100%);
       color: #fff;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(201, 100, 66, 0.28);
+      box-shadow: 0 2px 8px rgba(15, 143, 111, 0.30);
     }
 
     .brand-title {
@@ -2984,6 +2993,129 @@
       .back-to-top .btt-ring { width: 42px; height: 42px; }
     }
 
+    /* Codex Reset Stats Dashboard Card */
+    .reset-dashboard-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--src-resets-bd);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .reset-dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .reset-dash-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .reset-dash-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--src-resets-bg);
+      color: var(--src-resets-fg);
+      border: 1px solid var(--src-resets-bd);
+    }
+    .reset-dash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .reset-metric {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .reset-metric-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .reset-metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .reset-metric-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+    .reset-cycle-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .reset-cycle-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+    .reset-cycle-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .reset-cycle-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, #f59e0b 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reset-latest-quote {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--src-resets-fg);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .reset-latest-quote-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .reset-latest-quote a {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    @media (max-width: 680px) {
+      .reset-dashboard-card { padding: 14px 14px; }
+      .reset-dash-grid { grid-template-columns: 1fr; }
+      .reset-latest-quote { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -3018,7 +3150,7 @@
           <span class="sync-label">最近同步</span>
           <span id="lastSyncedText">載入中...</span>
         </div>
-        <button class="theme-capsule" id="themeToggleBtn" type="button" aria-label="切換深淺色模式" aria-pressed="false" title="切換暖白 / 深炭黑模式">
+        <button class="theme-capsule" id="themeToggleBtn" type="button" aria-label="切換深淺色模式" aria-pressed="false" title="切換淺色 / 深色模式">
           <span class="theme-capsule-sky" aria-hidden="true">
             <span class="theme-cloud"></span>
             <span class="theme-stars">
@@ -4378,13 +4510,74 @@
         }
       }
 
+      function renderResetDashboard() {
+        const rs = state.rawData && state.rawData.reset_stats;
+        if (!rs || state.selectedSource !== "codex-resets" || state.sharedItemId) return "";
+        const total = typeof rs.total === "number" ? `${rs.total} 次` : "--";
+        const daysSince = typeof rs.days_since_last === "number" ? rs.days_since_last : null;
+        const avgDays = typeof rs.avg_interval_days === "number" && rs.avg_interval_days > 0 ? rs.avg_interval_days : null;
+        const pct = daysSince !== null && avgDays !== null ? Math.min(100, Math.max(4, Math.round((daysSince / avgDays) * 100))) : 0;
+        const scheduledText = rs.scheduled_reset ? escapeHtml(String(rs.scheduled_reset)) : "目前無預告";
+        const lastDate = rs.last_reset_at ? escapeHtml(extractDatePart(rs.last_reset_at)) : "--";
+        const quoteHtml = rs.last_reset_text
+          ? `
+            <div class="reset-latest-quote">
+              <div class="reset-latest-quote-text"><strong>最新公告（${lastDate}）：</strong>${escapeHtml(rs.last_reset_text)}</div>
+              ${rs.last_reset_url ? `<a href="${escapeHtml(rs.last_reset_url)}" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a>` : ""}
+            </div>
+          `
+          : "";
+        return `
+          <section class="reset-dashboard-card" aria-label="Codex 額度重置統計儀表板">
+            <div class="reset-dash-head">
+              <h3 class="reset-dash-title">⚡ Codex 額度重置狀態總覽</h3>
+              <span class="reset-dash-badge">${rs.scheduled_reset ? "已有重置預告" : "定期監測中"}</span>
+            </div>
+            <div class="reset-dash-grid">
+              <div class="reset-metric">
+                <span class="reset-metric-label">累計記錄重置</span>
+                <span class="reset-metric-value">${escapeHtml(total)}</span>
+                <span class="reset-metric-sub">最近一次：${lastDate}</span>
+              </div>
+              <div class="reset-metric">
+                <span class="reset-metric-label">距離上次重置</span>
+                <span class="reset-metric-value">${daysSince !== null ? `${daysSince.toFixed(1)} 天` : "--"}</span>
+                <span class="reset-metric-sub">${avgDays !== null ? `歷史平均間隔 ${avgDays.toFixed(1)} 天` : "統計中"}</span>
+              </div>
+              <div class="reset-metric">
+                <span class="reset-metric-label">下次預告重置</span>
+                <span class="reset-metric-value" style="font-size:0.95rem;">${scheduledText}</span>
+                <span class="reset-metric-sub">來源：Codex Resets API</span>
+              </div>
+            </div>
+            ${
+              daysSince !== null && avgDays !== null
+                ? `
+              <div class="reset-cycle-wrap">
+                <div class="reset-cycle-meta">
+                  <span>週期進度（相對平均間隔）</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="reset-cycle-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="reset-cycle-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `
+                : ""
+            }
+            ${quoteHtml}
+          </section>
+        `;
+      }
+
       /* ---------- Render Feed Cards ---------- */
       function renderFeed(filtered) {
+        const resetDashHtml = renderResetDashboard();
         if (filtered.length === 0) {
           const isEmptyFavorites = state.onlyFavorites && state.favorites.size === 0;
           const isEmptySelectedDay =
             state.selectedDay && !getSourceScopedItems().some((i) => i.date === state.selectedDay);
-          el.feedContainer.innerHTML = `
+          el.feedContainer.innerHTML = `${resetDashHtml}
             <div class="state-box">
               <h3>${
                 isEmptyFavorites
@@ -4412,7 +4605,7 @@
           groups.get(item.date).push(item);
         }
 
-        let html = "";
+        let html = resetDashHtml;
         let cardOrder = 0;
         if (state.sharedItemId) {
           html += `
