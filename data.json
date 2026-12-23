@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-22T08:50:07+08:00",
+  "last_synced_at": "2026-12-23T08:50:08+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
@@ -10,12 +10,33 @@
     "last_reset_type": "regular",
     "last_reset_text": "Back to 100%. What will you do this weekend? https://t.co/gjEoQM5ZWq",
     "last_reset_url": "https://x.com/thsottiaux/status/2134413765903069224",
-    "days_since_last": 2.1,
+    "days_since_last": 3.1,
     "avg_interval_days": 6,
     "scheduled_reset": null,
-    "checked_at": "2026-12-22T08:50:07+08:00"
+    "checked_at": "2026-12-23T08:50:08+08:00"
   },
   "items": [
+    {
+      "id": "chatgpt-2026-12-22-your-dot-can-follow-along-in-meetings",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-22",
+      "title": "Your dot can follow along in meetings",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "dot",
+        "macOS",
+        "ChatGPT Space",
+        "Business",
+        "Enterprise"
+      ],
+      "summary": "在所有與會者同意的前提下，ChatGPT 的 dot 現在可以透過電腦音訊同步聆聽並轉錄會議，而且不會以參與者身分加入會議。會議進行中，你可以私訊 dot 確認討論內容；dot 也會主動協助處理你答應要做的事。結束錄製後，dot 會產出會議紀錄與待辦事項清單，並存放在 ChatGPT Space。",
+      "mechanism": "- **音訊來源**：dot 擷取的是使用者電腦的音訊，不會以參與者身分加入會議（也就是不會出現在與會者名單中）。使用前必須取得所有與會者同意（官方原文：「With everyone's permission」）。\n- **即時轉錄與私下提問**：會議進行中可以私訊 dot 確認討論內容，例如：「我們是說要把整份簡報寄給客戶，還是只寄定價那一頁？」\n- **主動跟進承諾事項**：dot 能辨識你在會議中答應的工作，並主動提供協助。例如你說週五前會寄出更新版定價稽核報告，dot 會主動擬好報告草稿讓你審閱。\n- **會後產出**：停止錄製後，dot 會產生會議紀錄（meeting notes）與待辦事項清單（action items），兩者都存放在 ChatGPT Space。\n- **限制**：目前只支援 macOS 桌面 App。原文沒有提到 Windows、網頁版或行動版是否支援、支援哪些會議軟體、轉錄支援哪些語言，也沒有說明資料保存期限。",
+      "plans": "- **適用方案**：符合資格的 ChatGPT Business 與 Enterprise 使用者，全球推出中。\n- **未列入**：原文沒有提到 Free、Plus、Pro 或 Edu，目前應推斷為不適用。\n- **平台**：只限 macOS 桌面 App。",
+      "setup": "- **推出方式**：分批推出，帳號可能需要等一段時間才會出現這項功能。請先將 ChatGPT macOS 桌面 App 更新到最新版本。\n- **Business**：原文沒有提到需要管理員啟用，符合資格的使用者應該會自動取得。\n- **Enterprise**：必須先由工作區管理員（workspace admin）啟用這項功能，成員才能使用。原文沒有寫出具體的設定路徑，建議到工作區管理後台的功能設定中尋找。\n- **合規提醒**：錄製前務必取得所有與會者同意，並確認符合公司的錄音與資料治理政策，以及當地法規。\n- **查閱方向**：細節可以參考 ChatGPT Release Notes（help.openai.com）以及 Enterprise 管理員文件。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Your dot can follow along in meetings"
+    },
     {
       "id": "reset-2134413765903069224",
       "source": "codex-resets",
