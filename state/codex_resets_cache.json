@@ -1,6 +1,6 @@
 {
   "status": {
-    "etag": "W/\"f47a752ee414294f20627f62043a3642b6d624ee40cab65134f0883bac469aa8\"",
+    "etag": "W/\"53e4f0f7b35ecd9ae78e4f6fcdef7d37245f1c7a63d4c50d57f0ca6241f9f389\"",
     "body": {
       "data": {
         "latest_reset": {
@@ -19,18 +19,18 @@
         "stats": {
           "total": 78,
           "last_reset_at": "2026-12-19T22:21:11.000Z",
-          "days_since_last": 3.1,
+          "days_since_last": 4.1,
           "avg_interval_days": 6
         }
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-23T00:49:26.083Z"
+        "generated_at": "2026-12-24T00:49:23.873Z"
       }
     }
   },
   "resets?limit=50": {
-    "etag": "W/\"e95b1451960366cee5ae998ecb176d6296952feaeee61016951f998a4f640bf6\"",
+    "etag": "W/\"c8624ec2f4459da3267b3d18005a6099add9fb7faa1e2fbf4abe4cb41e3a0c54\"",
     "body": {
       "data": [
         {
@@ -584,7 +584,7 @@
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-23T00:50:08.228Z"
+        "generated_at": "2026-12-24T00:50:07.368Z"
       }
     }
   }

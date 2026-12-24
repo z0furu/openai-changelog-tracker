@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-23T08:50:08+08:00",
+  "last_synced_at": "2026-12-24T08:50:07+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
@@ -10,12 +10,55 @@
     "last_reset_type": "regular",
     "last_reset_text": "Back to 100%. What will you do this weekend? https://t.co/gjEoQM5ZWq",
     "last_reset_url": "https://x.com/thsottiaux/status/2134413765903069224",
-    "days_since_last": 3.1,
+    "days_since_last": 4.1,
     "avg_interval_days": 6,
     "scheduled_reset": null,
-    "checked_at": "2026-12-23T08:50:08+08:00"
+    "checked_at": "2026-12-24T08:50:07+08:00"
   },
   "items": [
+    {
+      "id": "chatgpt-2026-12-23-add-sound-to-your-projects-in-chatgpt-and-codex",
+      "source": "chatgpt-release-notes",
+      "date": "2026-12-23",
+      "title": "Add sound to your projects in ChatGPT and Codex",
+      "status": "整合上線",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "Work",
+        "Sound generation",
+        "Plus",
+        "Pro"
+      ],
+      "summary": "ChatGPT 的 Work 與 Codex 新增「聲音生成」功能。使用者可以用文字提示生成逼真的音效、環境音、器樂和語音，並把多層聲音疊加起來，直接加進現有專案或新作品，不必另外找音效素材再自己混音。這項功能正向所有付費 ChatGPT 方案的 web 與桌面版全球推出，目前還不能透過 API 使用。",
+      "mechanism": "- **生成類型**：用文字提示生成四類聲音：\n  - 逼真音效（sound effects）\n  - 環境音（ambience）\n  - 器樂（instrumental music）\n  - 語音（speech）\n- **分層疊加（layering）**：同一個場景可以同時放好幾種聲音。官方範例提示是「Add quiet rain throughout the scene and a creak when the door opens.」，也就是整段場景鋪上細雨聲，再在開門的時間點加一聲嘎吱聲，代表能依場景事件放置音效。\n- **適用情境**：可以替現有專案加聲音，也可以從頭做新作品。\n- **使用介面**：Codex 與 ChatGPT 的 Work。\n- **限制**：\n  - 在 ChatGPT 裡使用時，需要選用較高的推理等級（higher reasoning）。\n  - 目前不提供 API 存取。\n  - 原文沒有說明輸出格式、長度上限、用量額度或商用授權條款，詳細規格請看官方說明文章〈generating sound in ChatGPT and Codex〉。",
+      "plans": "- **適用對象**：所有付費 ChatGPT 方案。原文只寫「all paid ChatGPT plans」，沒有逐一列出；依一般分類推斷應包含 Plus、Pro、Business、Enterprise、Edu 等，實際範圍請以官方說明為準。\n- **平台**：web 與桌面版。原文沒有提到 iOS 或 Android 行動版。\n- **不適用**：\n  - Free 方案（原文明確限付費方案）。\n  - API：目前還不能使用。",
+      "setup": "- **推出方式**：全球分批推出（rolling out），符合資格的付費帳號開放後就能使用，不需要另外安裝或設定。不同帳號開放的時間可能不一樣。\n- **ChatGPT 使用步驟**：\n  1. 在 web 或桌面版進入 Work。\n  2. 把推理等級調高（higher reasoning），這是使用聲音生成的必要條件。\n  3. 用自然語言描述想要的聲音和出現時機，例如「Add quiet rain throughout the scene and a creak when the door opens.」。\n- **Codex 使用方式**：在 Codex 專案裡直接用文字提示，要求替專案加入或生成聲音即可。\n- **注意事項**：\n  - 需要以程式整合的開發者請注意，這項功能目前還沒有 API，無法在自家服務中自動化呼叫。\n  - 操作細節請看官方說明文章〈Learn more about generating sound in ChatGPT and Codex〉與 ChatGPT Release Notes。",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "help_title": "Add sound to your projects in ChatGPT and Codex"
+    },
+    {
+      "id": "github-release-493867928",
+      "source": "codex-cli-changelog",
+      "date": "2026-12-23",
+      "title": "Codex CLI Release: 0.180.0",
+      "status": "改版",
+      "tags": [
+        "Codex CLI",
+        "v0.180.0",
+        "codex exec",
+        "MCP",
+        "TUI",
+        "Windows"
+      ],
+      "summary": "Codex CLI v0.180.0 讓 `codex exec` 與 `codex review` 能直接用 `--effort` 調整 reasoning effort。本地 `codex exec` 現在也能控制 service tier、approval reviewer、web search 與 memory reads，方便腳本與 CI 自動化。這一版也支援追蹤長時間執行的 MCP 任務，並讓符合條件的 workspace-write 工作階段預設啟用自動核准審查。另外修正了 /export 漏掉訊息、Linux sandbox 權限控管不正確、Windows 外部編輯器按鍵失效等問題。",
+      "mechanism": "**新功能**\n- **推理參數旗標**：`codex exec` 與 `codex review` 新增 `--effort`，可設定 reasoning effort。本地執行另外支援 `--verbosity` 與 `--reasoning-summary`（#68370、#68374、#68378）。\n- **exec 細部控制**：本地 `codex exec` 指令可以直接控制 service tier、approval reviewer、web search 與 memory reads（#68914、#68935、#68944、#68947）。\n- **自動核准審查成為預設**：符合條件的 workspace-write 工作階段，現在預設使用自動 approval review。如果使用者已明確指定 reviewer，或組織有 managed policies，仍以這些設定為準（#68884）。\n- **長時間 MCP 任務**：Codex 會持續追蹤長時間執行的 MCP 任務直到完成，並在 TUI 與 `codex exec` 即時顯示進度（#68372、#68972）。\n- **執行中也能操作**：turn 還在執行時，也能開新工作階段、用名稱或 ID 恢復 thread，或開啟設定（#68939）。\n- **分割檢視開檔**：在 split view 中，兩邊的對話都能開啟檔案連結。本機文件與媒體會用桌面應用程式開啟，原始碼位置則留在側邊欄顯示（#68566、#68986、#68987）。\n\n**錯誤修正**\n- 對話歷史只載入一部分時，`/export` 會默默漏掉訊息，已修正（#68976）。\n- 重新開啟已斷線的 Cloud thread 時，不會再重送已確認的訊息，被中斷的輸入也會保留下來供檢查（#68767）。\n- 自動 context compaction 在開始 turn 之前，會先把即將送出的 prompt 文字算進去，減少 context overflow（#68618）。\n- Windows 上的外部編輯器中，Enter 與 Backspace 運作不正常，已修正（#68642）。\n- 修正 Markdown 表格與含 inline hex 色碼文字的從右到左（RTL）顯示問題（#68760、#68908）。\n- **Linux sandbox**：權限控管現在在 symlink 與 bind mount 之間也能正確套用；同時有多個 sandbox 執行時，不會再移除仍在使用中的 mount point（#68890、#68907）。\n\n**文件**\n- 新增設定範例，說明如何把共用的 OpenTelemetry resource attributes 套用到 logs、traces 與 metrics（#68881）。\n- 說明 app-server 用戶端如何接收長時間 MCP 任務的進度更新（#68972）。\n\n**維護（Chores）**\n- 重複使用 Git checkout 查詢結果，並同時檢查多個設定資料夾，降低搜尋專案設定的負擔（#68969、#68970）。\n- TUI 診斷日誌預設啟用並自動輪替，診斷報告也會附上近期的工作階段日誌（#68619、#68620）。",
+      "plans": "- **對象**：Codex CLI 使用者，包含在終端機、腳本、CI 中使用 `codex exec` / `codex review` 的開發者。\n- **平台**：中繼資料標示 Windows、Linux。其中 Linux sandbox 與 Windows 外部編輯器的修正分別只影響各自的平台。\n- **方案**：原文沒有寫明適用方案。Codex CLI 一般可用 ChatGPT 帳號（Plus / Pro / Business / Enterprise / Edu 等）或 API key 登入使用。service tier 能選哪些，可能因帳號或方案而不同，請以官方文件為準。\n- **企業管理者**：組織若設定了 managed policies，新的自動核准審查預設行為會遵守這些政策。",
+      "setup": "- **升級**：更新到 v0.180.0，例如 `npm install -g @openai/codex@latest`；用 Homebrew 安裝的請改用 `brew upgrade codex`。完成後用 `codex --version` 確認版本。\n- **新旗標**：在 `codex exec` / `codex review` 加上 `--effort`；本地執行還能加 `--verbosity`、`--reasoning-summary`。service tier、approval reviewer、web search、memory reads 的實際旗標名稱，原文沒有列出，請查 `codex exec --help` 或官方 CLI 文件。\n- **注意預設行為改變**：workspace-write 工作階段若符合條件，升級後會自動啟用 approval review。如果想保留原本的核准流程，請在 `config.toml` 或指令參數中明確指定 reviewer。\n- **自動生效的部分**：錯誤修正、context compaction 改進、MCP 任務進度顯示，以及診斷日誌輪替，升級後就會生效，不需另外設定。\n- **OpenTelemetry**：要統一資源屬性的團隊，可以參考本版新增的設定範例調整 `config.toml`。\n- 完整細節請看 GitHub release 與上面列出的 PR 編號。",
+      "url": "https://developers.openai.com/codex/changelog/#github-release-493867928",
+      "version": "0.180.0",
+      "category": "CLI"
+    },
     {
       "id": "chatgpt-2026-12-22-your-dot-can-follow-along-in-meetings",
       "source": "chatgpt-release-notes",
