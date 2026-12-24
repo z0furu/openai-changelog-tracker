@@ -2175,8 +2175,69 @@
       font-size: 0.89rem;
       color: var(--text-primary);
       line-height: 1.7;
-      white-space: pre-line;
       overflow-wrap: anywhere;
+    }
+
+    .detail-block-text > :first-child { margin-top: 0; }
+    .detail-block-text > :last-child { margin-bottom: 0; }
+
+    .detail-block-text strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .detail-para {
+      margin: 0 0 8px;
+    }
+
+    .detail-subhead {
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      gap: 5px;
+      margin: 12px 0 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .detail-list,
+    .detail-sublist {
+      margin: 4px 0 8px;
+      padding-left: 1.25em;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .detail-list {
+      list-style: disc;
+    }
+
+    .detail-sublist {
+      list-style: circle;
+      margin: 5px 0 2px;
+      gap: 4px;
+    }
+
+    .detail-list-ordered {
+      list-style: decimal;
+      padding-left: 1.45em;
+    }
+
+    .detail-list > li,
+    .detail-sublist > li {
+      padding-left: 2px;
+    }
+
+    .detail-list > li::marker,
+    .detail-sublist > li::marker {
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .inline-code {
@@ -3775,8 +3836,104 @@
           .replace(/'/g, "&#39;");
       }
 
+      function formatInlineRichText(str) {
+        const src = String(str ?? "").replace(/\u0000/g, "");
+        const codeTokens = [];
+        const withTokens = src.replace(/`([^`\n]+)`/g, (_, code) => {
+          const idx = codeTokens.length;
+          codeTokens.push(`<code class="inline-code">${escapeHtml(code)}</code>`);
+          return `\u0000CODE${idx}\u0000`;
+        });
+        let html = escapeHtml(withTokens).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+        return html.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)]);
+      }
+
       function formatRichText(str) {
-        return escapeHtml(str).replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+        return formatInlineRichText(str);
+      }
+
+      function formatRichBlock(str) {
+        const lines = String(str ?? "").replace(/\r\n/g, "\n").split("\n");
+        const out = [];
+        const listStack = [];
+        let paraBuf = [];
+
+        const flushPara = () => {
+          if (paraBuf.length === 0) return;
+          out.push(`<p class="detail-para">${paraBuf.map(formatInlineRichText).join("<br />")}</p>`);
+          paraBuf = [];
+        };
+
+        const closeListsTo = (minIndent = -1) => {
+          while (listStack.length > 0 && listStack[listStack.length - 1].indent > minIndent) {
+            const top = listStack.pop();
+            if (top.liOpen) out.push("</li>");
+            out.push(`</${top.tag}>`);
+          }
+        };
+
+        const openList = (tag, indent, isNested) => {
+          const cls = isNested
+            ? `detail-sublist${tag === "ol" ? " detail-list-ordered" : ""}`
+            : `detail-list${tag === "ol" ? " detail-list-ordered" : ""}`;
+          out.push(`<${tag} class="${cls}">`);
+          listStack.push({ indent, tag, liOpen: false });
+        };
+
+        for (const rawLine of lines) {
+          const trimmed = rawLine.trim();
+          if (!trimmed) {
+            flushPara();
+            closeListsTo(-1);
+            continue;
+          }
+
+          const lm = rawLine.match(/^([ \t]*)([-*]|\d+\.)\s+(.+)$/);
+          if (lm) {
+            flushPara();
+            const indent = lm[1].replace(/\t/g, "  ").length;
+            const tag = /^\d+\.$/.test(lm[2]) ? "ol" : "ul";
+            const content = lm[3];
+
+            if (listStack.length === 0) {
+              openList(tag, indent, false);
+            } else if (indent > listStack[listStack.length - 1].indent) {
+              openList(tag, indent, true);
+            } else {
+              closeListsTo(indent);
+              if (listStack.length === 0) {
+                openList(tag, indent, false);
+              } else if (listStack[listStack.length - 1].tag !== tag) {
+                const top = listStack.pop();
+                if (top.liOpen) out.push("</li>");
+                out.push(`</${top.tag}>`);
+                openList(tag, indent, listStack.length > 0);
+              } else if (listStack[listStack.length - 1].liOpen) {
+                out.push("</li>");
+                listStack[listStack.length - 1].liOpen = false;
+              }
+            }
+
+            out.push(`<li>${formatInlineRichText(content)}`);
+            listStack[listStack.length - 1].liOpen = true;
+            continue;
+          }
+
+          const sh = trimmed.match(/^\*\*([^*\n]+)\*\*\s*$/);
+          if (sh) {
+            flushPara();
+            closeListsTo(-1);
+            out.push(`<div class="detail-subhead">${formatInlineRichText(sh[1])}</div>`);
+            continue;
+          }
+
+          closeListsTo(-1);
+          paraBuf.push(trimmed);
+        }
+
+        flushPara();
+        closeListsTo(-1);
+        return out.join("");
       }
 
       /* ---------- Lightweight Safe Markdown Renderer for Full Translations ---------- */
@@ -4735,19 +4892,19 @@
                   <div class="detail-grid">
                     <div class="detail-block">
                       <h4 class="detail-block-title">核心功能與解決的問題</h4>
-                      <p class="detail-block-text">${formatRichText(item.summary)}</p>
+                      <div class="detail-block-text">${formatRichBlock(item.summary)}</div>
                     </div>
                     <div class="detail-block">
                       <h4 class="detail-block-title">運作機制與技術細節</h4>
-                      <p class="detail-block-text">${formatRichText(item.mechanism)}</p>
+                      <div class="detail-block-text">${formatRichBlock(item.mechanism)}</div>
                     </div>
                     <div class="detail-block">
                       <h4 class="detail-block-title">適用方案／對象</h4>
-                      <p class="detail-block-text">${formatRichText(item.plans)}</p>
+                      <div class="detail-block-text">${formatRichBlock(item.plans)}</div>
                     </div>
                     <div class="detail-block">
                       <h4 class="detail-block-title">啟用方式與注意事項</h4>
-                      <p class="detail-block-text">${formatRichText(item.setup)}</p>
+                      <div class="detail-block-text">${formatRichBlock(item.setup)}</div>
                     </div>
                   </div>
                   <div class="card-footer-row">
