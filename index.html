@@ -3177,6 +3177,56 @@
       .reset-latest-quote { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
 
+    /* Search Match Highlighting & Hidden Field Hints */
+    .search-mark {
+      background: #fef08a;
+      color: #422006;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: inherit;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    html[data-theme="dark"] .search-mark {
+      background: rgba(250, 204, 21, 0.28);
+      color: #fef9c3;
+    }
+    .inline-code .search-mark {
+      padding: 0 1px;
+      border-radius: 3px;
+    }
+    .search-hit-hints {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .card.expanded .search-hit-hints {
+      display: none;
+    }
+    .search-hit-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .search-hit-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+    .search-hit-summary-only {
+      display: none;
+    }
+    .feed.compact-mode .card:not(.expanded) .search-hit-summary-only {
+      display: inline-flex;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -3346,6 +3396,7 @@
               id="searchInput"
               class="input-control search-input"
               placeholder="搜尋標題、功能、方案或標籤..."
+              title="搜尋更新（按 / 快速聚焦，Esc 清除）"
               autocomplete="off"
             />
             <button type="button" class="search-clear" id="searchClearBtn" aria-label="清除搜尋">✕</button>
@@ -3836,23 +3887,59 @@
           .replace(/'/g, "&#39;");
       }
 
-      function formatInlineRichText(str) {
+      function escapeRegExp(str) {
+        return String(str ?? "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function highlightPlainText(str, query = "") {
+        const text = String(str ?? "");
+        const q = String(query ?? "").trim();
+        if (!q) return escapeHtml(text);
+        const re = new RegExp(escapeRegExp(q), "gi");
+        let out = "";
+        let lastIndex = 0;
+        let match;
+        while ((match = re.exec(text)) !== null) {
+          out += escapeHtml(text.slice(lastIndex, match.index));
+          out += `<mark class="search-mark">${escapeHtml(match[0])}</mark>`;
+          lastIndex = match.index + match[0].length;
+          if (match[0].length === 0) break;
+        }
+        out += escapeHtml(text.slice(lastIndex));
+        return out;
+      }
+
+      function formatInlineRichText(str, query = "") {
         const src = String(str ?? "").replace(/\u0000/g, "");
+        const q = String(query ?? "").trim();
         const codeTokens = [];
         const withTokens = src.replace(/`([^`\n]+)`/g, (_, code) => {
           const idx = codeTokens.length;
-          codeTokens.push(`<code class="inline-code">${escapeHtml(code)}</code>`);
+          codeTokens.push(`<code class="inline-code">${highlightPlainText(code, q)}</code>`);
           return `\u0000CODE${idx}\u0000`;
         });
-        let html = escapeHtml(withTokens).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
-        return html.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)]);
+        const restoreTokens = (seg) =>
+          seg
+            .split(/(\u0000CODE\d+\u0000)/g)
+            .map((part) => {
+              const tm = part.match(/^\u0000CODE(\d+)\u0000$/);
+              return tm ? codeTokens[Number(tm[1])] : highlightPlainText(part, q);
+            })
+            .join("");
+        return withTokens
+          .split(/(\*\*[^*\n]+\*\*)/g)
+          .map((part) => {
+            const bm = part.match(/^\*\*([^*\n]+)\*\*$/);
+            return bm ? `<strong>${restoreTokens(bm[1])}</strong>` : restoreTokens(part);
+          })
+          .join("");
       }
 
-      function formatRichText(str) {
-        return formatInlineRichText(str);
+      function formatRichText(str, query = "") {
+        return formatInlineRichText(str, query);
       }
 
-      function formatRichBlock(str) {
+      function formatRichBlock(str, query = "") {
         const lines = String(str ?? "").replace(/\r\n/g, "\n").split("\n");
         const out = [];
         const listStack = [];
@@ -3860,7 +3947,7 @@
 
         const flushPara = () => {
           if (paraBuf.length === 0) return;
-          out.push(`<p class="detail-para">${paraBuf.map(formatInlineRichText).join("<br />")}</p>`);
+          out.push(`<p class="detail-para">${paraBuf.map((line) => formatInlineRichText(line, query)).join("<br />")}</p>`);
           paraBuf = [];
         };
 
@@ -3914,7 +4001,7 @@
               }
             }
 
-            out.push(`<li>${formatInlineRichText(content)}`);
+            out.push(`<li>${formatInlineRichText(content, query)}`);
             listStack[listStack.length - 1].liOpen = true;
             continue;
           }
@@ -3923,7 +4010,7 @@
           if (sh) {
             flushPara();
             closeListsTo(-1);
-            out.push(`<div class="detail-subhead">${formatInlineRichText(sh[1])}</div>`);
+            out.push(`<div class="detail-subhead">${formatInlineRichText(sh[1], query)}</div>`);
             continue;
           }
 
@@ -3934,6 +4021,24 @@
         flushPara();
         closeListsTo(-1);
         return out.join("");
+      }
+
+      function getSearchMatchedFields(item, query) {
+        const q = String(query ?? "").trim().toLowerCase();
+        if (!q) return [];
+        const has = (val) => String(val ?? "").toLowerCase().includes(q);
+        const hits = [];
+        if (has(item.summary)) hits.push({ label: "核心摘要", summaryOnly: true });
+        if (has(item.mechanism)) hits.push({ label: "運作機制" });
+        if (has(item.plans)) hits.push({ label: "適用方案" });
+        if (has(item.setup)) hits.push({ label: "啟用方式" });
+        if ((item.tags || []).some((t) => has(t))) hits.push({ label: "標籤" });
+        if (hits.length === 0 && !has(item.title)) {
+          if (has(item.status)) hits.push({ label: "狀態" });
+          if (has(item.date)) hits.push({ label: "日期" });
+          if (has(SOURCE_LABEL_MAP[getItemSource(item)] || "")) hits.push({ label: "來源" });
+        }
+        return hits;
       }
 
       /* ---------- Lightweight Safe Markdown Renderer for Full Translations ---------- */
@@ -4656,10 +4761,17 @@
         el.toggleExpandAllBtn.textContent = allExpanded ? "全部收合" : "全部展開";
         el.toggleExpandAllBtn.style.display = filtered.length > 0 ? "inline-block" : "none";
 
-        if (state.onlyFavorites) {
+        const q = state.sharedItemId ? "" : state.search.trim();
+        if (state.onlyFavorites && q) {
+          el.resultSummary.innerHTML = `我的收藏・搜尋「<strong>${escapeHtml(q)}</strong>」找到 <strong>${filtered.length}</strong> 則`;
+        } else if (state.onlyFavorites) {
           el.resultSummary.innerHTML = `我的收藏・顯示 <strong>${filtered.length}</strong> 則文章`;
+        } else if (q && state.selectedDay) {
+          el.resultSummary.innerHTML = `<strong>${escapeHtml(state.selectedDay)}</strong>・搜尋「<strong>${escapeHtml(q)}</strong>」找到 <strong>${filtered.length}</strong> 則`;
         } else if (state.selectedDay) {
           el.resultSummary.innerHTML = `<strong>${escapeHtml(state.selectedDay)}</strong>・顯示 <strong>${filtered.length}</strong> 則更新`;
+        } else if (q) {
+          el.resultSummary.innerHTML = `搜尋「<strong>${escapeHtml(q)}</strong>」・顯示 <strong>${filtered.length}</strong> / ${state.items.length} 則更新`;
         } else if (filtered.length !== state.items.length) {
           el.resultSummary.innerHTML = `顯示 <strong>${filtered.length}</strong> / ${state.items.length} 則更新`;
         } else {
@@ -4799,12 +4911,23 @@
         const statusClass = `status-${item.status}`;
         const srcKey = getItemSource(item);
         const srcLabel = SOURCE_LABEL_MAP[srcKey] || "Codex 日誌";
+        const activeQuery = state.sharedItemId ? "" : state.search.trim();
         const tagsHtml = (item.tags || [])
           .map(
             (t) =>
-              `<button type="button" class="tag-pill" data-card-tag="${escapeHtml(t)}" title="依標籤篩選：${escapeHtml(t)}">#${escapeHtml(t)}</button>`
+              `<button type="button" class="tag-pill" data-card-tag="${escapeHtml(t)}" title="依標籤篩選：${escapeHtml(t)}">#${highlightPlainText(t, activeQuery)}</button>`
           )
           .join("");
+        const matchedFields = activeQuery ? getSearchMatchedFields(item, activeQuery) : [];
+        const hasVisibleNonSummaryHit = matchedFields.some((f) => !f.summaryOnly);
+        const searchHitHintsHtml = matchedFields.length
+          ? `<div class="search-hit-hints${hasVisibleNonSummaryHit ? "" : " search-hit-summary-only"}"><span class="search-hit-label">符合欄位：</span>${matchedFields
+              .map(
+                (f) =>
+                  `<span class="search-hit-chip${f.summaryOnly ? " search-hit-summary-only" : ""}">${escapeHtml(f.label)}</span>`
+              )
+              .join("")}</div>`
+          : "";
 
         const versionHtml = item.version
           ? `<span class="version-badge">v${escapeHtml(item.version)}</span>`
@@ -4880,8 +5003,9 @@
                   </span>
                 </div>
               </div>
-              <h3 class="card-title">${escapeHtml(item.title)}</h3>
-              <p class="card-preview">${formatRichText(item.summary)}</p>
+              <h3 class="card-title">${highlightPlainText(item.title, activeQuery)}</h3>
+              <p class="card-preview">${formatRichText(item.summary, activeQuery)}</p>
+              ${searchHitHintsHtml}
             </div>
 
             <div class="card-body-wrap">
@@ -4892,19 +5016,19 @@
                   <div class="detail-grid">
                     <div class="detail-block">
                       <h4 class="detail-block-title">核心功能與解決的問題</h4>
-                      <div class="detail-block-text">${formatRichBlock(item.summary)}</div>
+                      <div class="detail-block-text">${formatRichBlock(item.summary, activeQuery)}</div>
                     </div>
                     <div class="detail-block">
                       <h4 class="detail-block-title">運作機制與技術細節</h4>
-                      <div class="detail-block-text">${formatRichBlock(item.mechanism)}</div>
+                      <div class="detail-block-text">${formatRichBlock(item.mechanism, activeQuery)}</div>
                     </div>
                     <div class="detail-block">
                       <h4 class="detail-block-title">適用方案／對象</h4>
-                      <div class="detail-block-text">${formatRichBlock(item.plans)}</div>
+                      <div class="detail-block-text">${formatRichBlock(item.plans, activeQuery)}</div>
                     </div>
                     <div class="detail-block">
                       <h4 class="detail-block-title">啟用方式與注意事項</h4>
-                      <div class="detail-block-text">${formatRichBlock(item.setup)}</div>
+                      <div class="detail-block-text">${formatRichBlock(item.setup, activeQuery)}</div>
                     </div>
                   </div>
                   <div class="card-footer-row">
@@ -5338,12 +5462,50 @@
             }
             return;
           }
+          if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            const active = document.activeElement;
+            const inEditable =
+              active &&
+              (active.tagName === "INPUT" ||
+                active.tagName === "TEXTAREA" ||
+                active.tagName === "SELECT" ||
+                active.isContentEditable);
+            const hasOverlay =
+              (el.cmdkOverlay && el.cmdkOverlay.classList.contains("open")) ||
+              (el.readerOverlay && el.readerOverlay.classList.contains("open")) ||
+              (el.lightboxOverlay && el.lightboxOverlay.classList.contains("open"));
+            if (!inEditable && !hasOverlay && el.searchInput) {
+              e.preventDefault();
+              el.searchInput.focus();
+              el.searchInput.select();
+            }
+            return;
+          }
           if (e.key === "Escape") {
-            closeCommandPalette();
-            closeDiagramLightbox();
-            closeTranslationReader();
-            setFilterPanelOpen(false);
-            toggleSidebar(false);
+            const hadOverlay =
+              (el.cmdkOverlay && el.cmdkOverlay.classList.contains("open")) ||
+              (el.lightboxOverlay && el.lightboxOverlay.classList.contains("open")) ||
+              (el.readerOverlay && el.readerOverlay.classList.contains("open")) ||
+              state.filterPanelOpen ||
+              (el.sidebar && el.sidebar.classList.contains("open"));
+            if (hadOverlay) {
+              closeCommandPalette();
+              closeDiagramLightbox();
+              closeTranslationReader();
+              setFilterPanelOpen(false);
+              toggleSidebar(false);
+              return;
+            }
+            if (document.activeElement === el.searchInput) {
+              if (state.search) {
+                state.search = "";
+                el.searchInput.value = "";
+                el.searchClearBtn.classList.remove("visible");
+                renderAll();
+              } else {
+                el.searchInput.blur();
+              }
+            }
           }
         });
       }
