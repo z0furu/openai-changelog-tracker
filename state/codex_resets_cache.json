@@ -1,38 +1,61 @@
 {
   "status": {
-    "etag": "W/\"8196f39aa40331dbe9861deef0c6560c4f2a764599ea1df0c20bf374cc7444c1\"",
+    "etag": "W/\"b4e667bc70801edbfa80d25f3ddb4e658802d3e7d591276607465b9bf1eca7dc\"",
     "body": {
       "data": {
         "latest_reset": {
-          "id": "2134413765903069224",
+          "id": "2136595292728484104",
           "reset_type": "regular",
-          "announced_at": "2026-12-19T22:21:11.000Z",
-          "text": "Back to 100%. What will you do this weekend? https://t.co/gjEoQM5ZWq",
+          "announced_at": "2026-12-25T22:49:48.000Z",
+          "text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
           "source": {
             "type": "x_post",
             "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2134413765903069224"
+            "url": "https://x.com/thsottiaux/status/2136595292728484104"
           }
         },
-        "scheduled_reset": null,
+        "scheduled_reset": {
+          "id": "2136595292728484104",
+          "status": "scheduled",
+          "reset_type": "regular",
+          "announced_at": "2026-12-25T22:49:48.000Z",
+          "scheduled_for": "2026-12-27T00:00:00.000Z",
+          "text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
+          "source": {
+            "type": "x_post",
+            "author": "thsottiaux",
+            "url": "https://x.com/thsottiaux/status/2136595292728484104"
+          }
+        },
         "active_watch": null,
         "stats": {
-          "total": 78,
-          "last_reset_at": "2026-12-19T22:21:11.000Z",
-          "days_since_last": 5.1,
+          "total": 79,
+          "last_reset_at": "2026-12-25T22:49:48.000Z",
+          "days_since_last": 0.1,
           "avg_interval_days": 6
         }
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-25T00:50:07.522Z"
+        "generated_at": "2026-12-26T00:49:56.502Z"
       }
     }
   },
   "resets?limit=50": {
-    "etag": "W/\"aaeab8091aaec4468c2dfe9a3a92a5335b837846e21ab849589cb5e1eab108cb\"",
+    "etag": "W/\"69d283f0c7f9725c746f7ad93eb610cfaac9b4f7d485b7b6e5716b21ac15ab41\"",
     "body": {
       "data": [
+        {
+          "id": "2136595292728484104",
+          "reset_type": "regular",
+          "announced_at": "2026-12-25T22:49:48.000Z",
+          "text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
+          "source": {
+            "type": "x_post",
+            "author": "thsottiaux",
+            "url": "https://x.com/thsottiaux/status/2136595292728484104"
+          }
+        },
         {
           "id": "2134413765903069224",
           "reset_type": "regular",
@@ -565,26 +588,15 @@
             "author": "thsottiaux",
             "url": "https://x.com/thsottiaux/status/2075820987833274448"
           }
-        },
-        {
-          "id": "2075641131002700120",
-          "reset_type": "regular",
-          "announced_at": "2026-07-10T17:59:43.000Z",
-          "text": "Hello beautiful people! We have reset usage limits across Codex and ChatGPT Work. And another one will come later in the day. Rejoice.\n\nNow that I have your attention, a quick update on ChatGPT Work, Codex and all the updates we shared yesterday.\n\nWe’ve spent the last 24 hours",
-          "source": {
-            "type": "x_post",
-            "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2075641131002700120"
-          }
         }
       ],
       "pagination": {
         "has_more": true,
-        "next_cursor": "eyJ2IjoxLCJvcmRlciI6ImRlc2MiLCJhbm5vdW5jZWRfYXQiOiIyMDI2LTA3LTEwVDE3OjU5OjQzLjAwMFoiLCJpZCI6IjIwNzU2NDExMzEwMDI3MDAxMjAiLCJmcm9tIjpudWxsLCJ0byI6bnVsbH0"
+        "next_cursor": "eyJ2IjoxLCJvcmRlciI6ImRlc2MiLCJhbm5vdW5jZWRfYXQiOiIyMDI2LTA3LTExVDA1OjU0OjI1LjAwMFoiLCJpZCI6IjIwNzU4MjA5ODc4MzMyNzQ0NDgiLCJmcm9tIjpudWxsLCJ0byI6bnVsbH0"
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-25T00:50:08.006Z"
+        "generated_at": "2026-12-26T00:50:08.778Z"
       }
     }
   }

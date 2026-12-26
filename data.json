@@ -1,21 +1,48 @@
 {
-  "last_synced_at": "2026-12-25T08:50:08+08:00",
+  "last_synced_at": "2026-12-26T08:50:08+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
   "tracked_since": "2026-11-16",
   "reset_stats": {
-    "total": 78,
-    "last_reset_at": "2026-12-19T22:21:11.000Z",
+    "total": 79,
+    "last_reset_at": "2026-12-25T22:49:48.000Z",
     "last_reset_type": "regular",
-    "last_reset_text": "Back to 100%. What will you do this weekend? https://t.co/gjEoQM5ZWq",
-    "last_reset_url": "https://x.com/thsottiaux/status/2134413765903069224",
-    "days_since_last": 5.1,
+    "last_reset_text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
+    "last_reset_url": "https://x.com/thsottiaux/status/2136595292728484104",
+    "days_since_last": 0.1,
     "avg_interval_days": 6,
-    "scheduled_reset": null,
-    "checked_at": "2026-12-25T08:50:08+08:00"
+    "scheduled_reset": {
+      "id": "2136595292728484104",
+      "reset_type": "regular",
+      "announced_at": "2026-12-25T22:49:48.000Z",
+      "scheduled_for": "2026-12-27T00:00:00.000Z",
+      "text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
+      "url": "https://x.com/thsottiaux/status/2136595292728484104"
+    },
+    "checked_at": "2026-12-26T08:50:08+08:00"
   },
   "items": [
+    {
+      "id": "reset-2136595292728484104",
+      "source": "codex-resets",
+      "date": "2026-12-26",
+      "title": "Codex 一般重置｜2026-12-26",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "重置預告"
+      ],
+      "summary": "@thsottiaux 於 X 表示，本次 Codex 重置已大致推送完成（Mostly propagated），並預告第二次重置將於隔天 4pm PST 前到位。本次歸類為一般重置（regular），會自動套用至符合資格的帳號，讓使用者在假期間有更充裕的 Codex 用量。",
+      "mechanism": "- **本次重置**：原文為「Mostly propagated」，代表已大致生效但未必涵蓋所有帳號，部分使用者可能稍晚才會看到額度更新。\n- **第二次重置**：預計「tomorrow by 4pm PST」前到位。公告時間為 2026-12-26 06:49（UTC+8），即 PST 12 月 25 日下午；據此換算，期限約為 **2026-12-27 08:00（UTC+8）**。\n- **重置類型**：中繼資料標示為一般重置（regular），由系統自動套用；預存重置（banked）則通常需在期限內手動兌換或領取。\n- **原文未說明**：貼文僅有簡短數句，未提及重置的額度範圍（例如短時段或每週用量）、重置原因，也未說明第二次重置的類型。",
+      "plans": "原文未列出適用方案，僅能依中繼資料得知對象為「符合資格的 Codex 帳號」。合理推斷以具有 Codex 用量額度的 ChatGPT 方案使用者為主；各方案是否全數適用，以及以 API 計費的用量是否受影響，原文均未說明，請以帳號實際顯示的額度為準。",
+      "setup": "- **自動生效**：一般重置無須手動兌換，也不需要升級 Codex CLI 或修改 config.toml。\n- **確認方式**：查看 Codex 的用量資訊，確認額度是否已更新；若尚未變動，可能仍在推送中，建議稍後再查看。\n- **安排建議**：第二次重置預計於 2026-12-27 08:00（UTC+8，換算值）前到位，可據此安排用量較大的任務，但實際時間仍以官方推送為準。\n- **後續查閱**：可追蹤 @thsottiaux 的 X 貼文或 codex-resets.com，掌握第二次重置的進度與類型。",
+      "url": "https://x.com/thsottiaux/status/2136595292728484104",
+      "author": "@thsottiaux",
+      "category": "regular"
+    },
     {
       "id": "chatgpt-2026-12-23-add-sound-to-your-projects-in-chatgpt-and-codex",
       "source": "chatgpt-release-notes",
