@@ -34,3 +34,14 @@
   3. **鍵盤搜尋快捷鍵（`/` 與 `Esc`）**：新增全域 `/` 快速聚焦並選取搜尋欄（避開輸入框與已開啟彈窗），以及在搜尋欄聚焦時按 `Esc` 依序執行「清空關鍵字」與「失焦」，並更新搜尋欄 `title` 操作提示。
 - **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：`node --check` 通過內嵌 `<script>` 語法檢查；以 `data.json` 全部 68 則（標題與 272 個欄位）針對 17 組測試關鍵字（含 `MCP`、`--effort`、`0.180.0`、`CODE`、`0`、`amp`、`strong`、`span`、`class`、`新功能`、`<` 等）實測，標籤失衡數為 0、佔位符外洩為 0、`amp`/`strong`/`span`/`class` 零誤標，巢狀 ``**bold `code` test**``、token 碰撞與 XSS（`<img src=x onerror=alert(1)>`）邊界測試全數通過。
+
+---
+
+## 2026-12-26 — 修復 Codex 額度重置預告顯示並新增 UTC+8 倒數與狀態視覺
+
+- **優化內容**：
+  1. **修復 `[object Object]` 顯示缺陷與結構化解析（`parseScheduledReset`、`formatResetTypeLabel`）**：`data.json` 的 `reset_stats.scheduled_reset` 實際為物件結構（含 `reset_type`、`announced_at`、`scheduled_for`、`text`、`url`），原 `String(rs.scheduled_reset)` 會直接顯示 `[object Object]`。改為安全解析物件、字串與空值三種情況，正確呈現重置類型（`一般重置`／`預存重置`）、排定時間與語意化 `<time datetime>` 標籤；若預告公告與最新公告為不同貼文，會自動顯示獨立的預告區塊，相同時則避免重複渲染。
+  2. **統一 UTC+8 時區與相對倒數（`formatTaipeiDateTime`、`formatResetCountdown`）**：將「下次預告重置」與「最近一次重置」統一以 UTC+8 換算顯示（如 `12/27 08:00 UTC+8`、`12/26 06:49・一般重置`），修正原本 UTC 日期比卡片早一天的落差，並依目前時間自動計算倒數文字（如「約 22 小時後」、「約 3 小時 15 分後」、「預計時間已到・待同步確認」）。
+  3. **狀態視覺層次與連結安全驗證（`safeExternalUrl`）**：為進行中預告加上呼吸圓點徽章與暖色強調卡片邊框，到期時切換為翡翠綠「預告時間已到」徽章，無預告時以柔和灰字顯示「目前無預告」；所有外部連結皆驗證 `http(s)://` 協定以防範 `javascript:` 等非安全 URL，數值套用 `tabular-nums` 並移除行內樣式。
+- **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；以今日實際 `data.json`（含 `scheduled_reset` 物件）及 12 組邊界案例（22 小時／3 小時 15 分／20 分鐘／2 天 2 小時倒數、到期狀態、`null`、純文字 XSS、獨立預告貼文、`javascript:` 連結過濾、缺時間欄位與非重置分頁）實測全數通過。

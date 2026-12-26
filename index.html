@@ -3085,6 +3085,7 @@
     .reset-dash-badge {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       padding: 2px 9px;
       border-radius: 999px;
       font-size: 0.72rem;
@@ -3092,6 +3093,23 @@
       background: var(--src-resets-bg);
       color: var(--src-resets-fg);
       border: 1px solid var(--src-resets-bd);
+    }
+    .reset-dash-badge.is-scheduled::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: resetPulse 2s ease-in-out infinite;
+    }
+    .reset-dash-badge.is-due {
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+    }
+    @keyframes resetPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
     }
     .reset-dash-grid {
       display: grid;
@@ -3107,15 +3125,39 @@
       flex-direction: column;
       gap: 3px;
     }
+    .reset-metric.is-scheduled {
+      border-color: var(--src-resets-bd);
+      background: color-mix(in srgb, var(--src-resets-bg) 42%, var(--bg-subtle));
+    }
     .reset-metric-label {
       font-size: 0.74rem;
       color: var(--text-muted);
     }
     .reset-metric-value {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .reset-metric-value.is-muted {
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+    .reset-metric-value.is-compact {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .reset-metric-unit {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
     }
     .reset-metric-sub {
       font-size: 0.72rem;
@@ -3157,6 +3199,10 @@
       border-left: 3px solid var(--src-resets-fg);
       font-size: 0.82rem;
       color: var(--text-secondary);
+    }
+    .reset-latest-quote.is-scheduled-note {
+      border-left-color: var(--accent);
+      background: var(--bg-accent-soft);
     }
     .reset-latest-quote-text {
       overflow: hidden;
@@ -4779,6 +4825,132 @@
         }
       }
 
+      function safeExternalUrl(url) {
+        if (typeof url !== "string") return "";
+        const trimmed = url.trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+      }
+
+      function formatTaipeiDateTime(isoStr, includeYear = false) {
+        if (!isoStr) return null;
+        const ms = Date.parse(isoStr);
+        if (Number.isNaN(ms)) return null;
+        const d = new Date(ms + 8 * 60 * 60 * 1000);
+        const pad = (n) => String(n).padStart(2, "0");
+        const datePart = includeYear
+          ? `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`
+          : `${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())}`;
+        return `${datePart} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+      }
+
+      function formatResetTypeLabel(resetType) {
+        if (resetType === "regular") return "一般重置";
+        if (resetType === "banked") return "預存重置";
+        return typeof resetType === "string" ? resetType.trim() : "";
+      }
+
+      function formatResetCountdown(isoStr, nowMs = Date.now()) {
+        if (!isoStr) return "";
+        const targetMs = Date.parse(isoStr);
+        if (Number.isNaN(targetMs)) return "";
+        const diffMs = targetMs - nowMs;
+        if (diffMs <= 0) return "預計時間已到・待同步確認";
+        const totalMins = Math.ceil(diffMs / 60000);
+        if (totalMins < 60) return `約 ${totalMins} 分鐘後`;
+        const totalHours = Math.floor(diffMs / 3600000);
+        if (totalHours < 24) {
+          const remMins = Math.floor((diffMs % 3600000) / 60000);
+          return remMins > 0 && totalHours < 6
+            ? `約 ${totalHours} 小時 ${remMins} 分後`
+            : `約 ${totalHours} 小時後`;
+        }
+        const days = Math.floor(totalHours / 24);
+        const remHours = totalHours % 24;
+        return remHours > 0 ? `約 ${days} 天 ${remHours} 小時後` : `約 ${days} 天後`;
+      }
+
+      function parseScheduledReset(raw, lastUrl, lastText, nowMs = Date.now()) {
+        if (!raw) {
+          return {
+            hasScheduled: false,
+            isDue: false,
+            badgeText: "定期監測中",
+            valueHtml: "目前無預告",
+            valueClass: "is-muted",
+            subText: "來源：Codex Resets API",
+            noteHtml: "",
+          };
+        }
+        if (typeof raw === "string") {
+          const trimmed = raw.trim();
+          if (!trimmed) return parseScheduledReset(null, lastUrl, lastText, nowMs);
+          return {
+            hasScheduled: true,
+            isDue: false,
+            badgeText: "已有重置預告",
+            valueHtml: escapeHtml(trimmed),
+            valueClass: "is-compact",
+            subText: "來源：Codex Resets API",
+            noteHtml: "",
+          };
+        }
+        if (typeof raw !== "object") {
+          return parseScheduledReset(null, lastUrl, lastText, nowMs);
+        }
+
+        const typeLabel = formatResetTypeLabel(raw.reset_type);
+        const scheduledIso = typeof raw.scheduled_for === "string" ? raw.scheduled_for.trim() : "";
+        const scheduledMs = scheduledIso ? Date.parse(scheduledIso) : NaN;
+        const hasValidTime = !Number.isNaN(scheduledMs);
+        const formattedTime = hasValidTime ? formatTaipeiDateTime(scheduledIso, false) : null;
+        const countdown = hasValidTime ? formatResetCountdown(scheduledIso, nowMs) : "";
+        const isDue = hasValidTime && scheduledMs <= nowMs;
+
+        let valueHtml = "";
+        let valueClass = "";
+        if (formattedTime) {
+          valueHtml = `<time datetime="${escapeHtml(scheduledIso)}">${escapeHtml(formattedTime)}</time><span class="reset-metric-unit">UTC+8</span>`;
+        } else if (typeLabel) {
+          valueHtml = escapeHtml(`${typeLabel}已排定`);
+          valueClass = "is-compact";
+        } else {
+          valueHtml = "已排定重置";
+          valueClass = "is-compact";
+        }
+
+        const subParts = [];
+        if (typeLabel) subParts.push(typeLabel);
+        if (countdown) subParts.push(countdown);
+        else if (!formattedTime) subParts.push("確切時間待公布");
+
+        const schedUrl = safeExternalUrl(raw.url);
+        const schedText = typeof raw.text === "string" ? raw.text.trim() : "";
+        const sameAsLatest =
+          (schedText && lastText && schedText === lastText.trim()) ||
+          (schedUrl && lastUrl && schedUrl === lastUrl.trim());
+        let noteHtml = "";
+        if (!sameAsLatest && (schedText || schedUrl)) {
+          const announcedDisplay = formatTaipeiDateTime(raw.announced_at, true);
+          const announcedLabel = announcedDisplay ? `（${escapeHtml(announcedDisplay)} UTC+8）` : "";
+          noteHtml = `
+            <div class="reset-latest-quote is-scheduled-note">
+              <div class="reset-latest-quote-text"><strong>重置預告${announcedLabel}：</strong>${escapeHtml(schedText || "官方已排定下一次額度重置")}</div>
+              ${schedUrl ? `<a href="${escapeHtml(schedUrl)}" target="_blank" rel="noopener noreferrer">查看預告 ↗</a>` : ""}
+            </div>
+          `;
+        }
+
+        return {
+          hasScheduled: true,
+          isDue,
+          badgeText: isDue ? "預告時間已到" : "已有重置預告",
+          valueHtml,
+          valueClass,
+          subText: subParts.length ? subParts.join("・") : "來源：Codex Resets API",
+          noteHtml,
+        };
+      }
+
       function renderResetDashboard() {
         const rs = state.rawData && state.rawData.reset_stats;
         if (!rs || state.selectedSource !== "codex-resets" || state.sharedItemId) return "";
@@ -4786,13 +4958,28 @@
         const daysSince = typeof rs.days_since_last === "number" ? rs.days_since_last : null;
         const avgDays = typeof rs.avg_interval_days === "number" && rs.avg_interval_days > 0 ? rs.avg_interval_days : null;
         const pct = daysSince !== null && avgDays !== null ? Math.min(100, Math.max(4, Math.round((daysSince / avgDays) * 100))) : 0;
-        const scheduledText = rs.scheduled_reset ? escapeHtml(String(rs.scheduled_reset)) : "目前無預告";
-        const lastDate = rs.last_reset_at ? escapeHtml(extractDatePart(rs.last_reset_at)) : "--";
-        const quoteHtml = rs.last_reset_text
+
+        const lastResetIso = typeof rs.last_reset_at === "string" ? rs.last_reset_at.trim() : "";
+        const lastFullDisplay = formatTaipeiDateTime(lastResetIso, true) || extractDatePart(lastResetIso) || "--";
+        const lastShortDisplay = formatTaipeiDateTime(lastResetIso, false) || extractDatePart(lastResetIso) || "--";
+        const lastTypeLabel = formatResetTypeLabel(rs.last_reset_type);
+        const lastSubText = lastTypeLabel ? `最近：${lastShortDisplay}・${lastTypeLabel}` : `最近一次：${lastShortDisplay}`;
+        const lastQuoteTime = lastFullDisplay !== "--" && lastFullDisplay.includes(" ") ? `${lastFullDisplay} UTC+8` : lastFullDisplay;
+        const lastUrl = safeExternalUrl(rs.last_reset_url);
+        const lastText = typeof rs.last_reset_text === "string" ? rs.last_reset_text : "";
+
+        const scheduled = parseScheduledReset(rs.scheduled_reset, lastUrl, lastText);
+        const badgeClass = scheduled.isDue
+          ? "reset-dash-badge is-due"
+          : scheduled.hasScheduled
+            ? "reset-dash-badge is-scheduled"
+            : "reset-dash-badge";
+
+        const quoteHtml = lastText
           ? `
             <div class="reset-latest-quote">
-              <div class="reset-latest-quote-text"><strong>最新公告（${lastDate}）：</strong>${escapeHtml(rs.last_reset_text)}</div>
-              ${rs.last_reset_url ? `<a href="${escapeHtml(rs.last_reset_url)}" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a>` : ""}
+              <div class="reset-latest-quote-text"><strong>最新公告（${escapeHtml(lastQuoteTime)}）：</strong>${escapeHtml(lastText)}</div>
+              ${lastUrl ? `<a href="${escapeHtml(lastUrl)}" target="_blank" rel="noopener noreferrer">查看原貼文 ↗</a>` : ""}
             </div>
           `
           : "";
@@ -4800,23 +4987,23 @@
           <section class="reset-dashboard-card" aria-label="Codex 額度重置統計儀表板">
             <div class="reset-dash-head">
               <h3 class="reset-dash-title">⚡ Codex 額度重置狀態總覽</h3>
-              <span class="reset-dash-badge">${rs.scheduled_reset ? "已有重置預告" : "定期監測中"}</span>
+              <span class="${badgeClass}">${escapeHtml(scheduled.badgeText)}</span>
             </div>
             <div class="reset-dash-grid">
               <div class="reset-metric">
                 <span class="reset-metric-label">累計記錄重置</span>
                 <span class="reset-metric-value">${escapeHtml(total)}</span>
-                <span class="reset-metric-sub">最近一次：${lastDate}</span>
+                <span class="reset-metric-sub">${lastResetIso ? `<time datetime="${escapeHtml(lastResetIso)}">${escapeHtml(lastSubText)}</time>` : escapeHtml(lastSubText)}</span>
               </div>
               <div class="reset-metric">
                 <span class="reset-metric-label">距離上次重置</span>
                 <span class="reset-metric-value">${daysSince !== null ? `${daysSince.toFixed(1)} 天` : "--"}</span>
                 <span class="reset-metric-sub">${avgDays !== null ? `歷史平均間隔 ${avgDays.toFixed(1)} 天` : "統計中"}</span>
               </div>
-              <div class="reset-metric">
+              <div class="reset-metric${scheduled.hasScheduled && !scheduled.isDue ? " is-scheduled" : ""}">
                 <span class="reset-metric-label">下次預告重置</span>
-                <span class="reset-metric-value" style="font-size:0.95rem;">${scheduledText}</span>
-                <span class="reset-metric-sub">來源：Codex Resets API</span>
+                <span class="reset-metric-value${scheduled.valueClass ? ` ${scheduled.valueClass}` : ""}">${scheduled.valueHtml}</span>
+                <span class="reset-metric-sub">${escapeHtml(scheduled.subText)}</span>
               </div>
             </div>
             ${
@@ -4834,6 +5021,7 @@
             `
                 : ""
             }
+            ${scheduled.noteHtml}
             ${quoteHtml}
           </section>
         `;
