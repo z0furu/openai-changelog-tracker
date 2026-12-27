@@ -3223,6 +3223,263 @@
       .reset-latest-quote { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
 
+    /* Codex CLI Release Overview Dashboard Card */
+    .cli-dashboard-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--src-cli-bd);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cli-dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cli-dash-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .cli-dash-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--src-cli-bg);
+      color: var(--src-cli-fg);
+      border: 1px solid var(--src-cli-bd);
+      flex-shrink: 0;
+    }
+    .cli-dash-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--src-cli-bg);
+      color: var(--src-cli-fg);
+      border: 1px solid var(--src-cli-bd);
+    }
+    .cli-dash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cli-metric {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cli-metric.is-highlight {
+      border-color: var(--src-cli-bd);
+      background: color-mix(in srgb, var(--src-cli-bg) 44%, var(--bg-subtle));
+    }
+    .cli-metric-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .cli-metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .cli-metric-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .cli-cmd-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cli-cmd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cli-cmd-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .cli-pm-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .cli-pm-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .cli-pm-btn:hover {
+      color: var(--text-primary);
+    }
+    .cli-pm-btn.active {
+      background: var(--bg-surface);
+      color: var(--src-cli-fg);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .cli-cmd-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--src-cli-fg);
+    }
+    .cli-cmd-prompt {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--src-cli-fg);
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .cli-cmd-code {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .cli-cmd-code::-webkit-scrollbar {
+      display: none;
+    }
+    .cli-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--src-cli-bd);
+      background: var(--bg-surface);
+      color: var(--src-cli-fg);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .cli-copy-btn:hover {
+      background: var(--src-cli-bg);
+    }
+    .cli-copy-btn.copied {
+      border-color: var(--st-ga-bd);
+      background: var(--st-ga-bg);
+      color: var(--st-ga-fg);
+    }
+    .cli-versions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cli-versions-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .cli-version-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cli-version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .cli-version-chip:hover {
+      border-color: var(--src-cli-bd);
+      background: var(--src-cli-bg);
+      color: var(--src-cli-fg);
+    }
+    .cli-version-chip.is-latest {
+      border-color: var(--src-cli-bd);
+      background: var(--src-cli-bg);
+      color: var(--src-cli-fg);
+    }
+    .cli-version-chip-tag {
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    @keyframes cliJumpFlash {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--src-cli-fg) 42%, transparent); border-color: var(--src-cli-fg); }
+      45% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--src-cli-fg) 22%, transparent); border-color: var(--src-cli-fg); }
+      100% { box-shadow: var(--shadow-sm); }
+    }
+    .card.cli-jump-flash {
+      animation: cliJumpFlash 1.3s ease;
+    }
+    @media (max-width: 680px) {
+      .cli-dashboard-card { padding: 14px 14px; }
+      .cli-dash-grid { grid-template-columns: 1fr; }
+      .cli-cmd-bar { padding: 8px 8px 8px 11px; gap: 7px; }
+      .cli-cmd-code { font-size: 0.78rem; }
+      .cli-copy-btn { padding: 5px 8px; }
+    }
+
     /* Search Match Highlighting & Hidden Field Hints */
     .search-mark {
       background: #fef08a;
@@ -3660,6 +3917,12 @@
       const FAVORITES_STORAGE_KEY = "openai-changelog-favorites";
       const SIDEBAR_STORAGE_KEY = "openai-changelog-sidebar-collapsed";
       const VIEW_MODE_STORAGE_KEY = "openai-changelog-view-mode";
+      const CLI_PM_STORAGE_KEY = "openai-changelog-cli-pm";
+      const CLI_COMMANDS = {
+        npm: { label: "npm", cmd: "npm install -g @openai/codex@latest" },
+        brew: { label: "Homebrew", cmd: "brew upgrade codex" },
+        check: { label: "驗證版本", cmd: "codex --version" },
+      };
       const INITIAL_TAG_LIMIT = 12;
 
       const state = {
@@ -3678,6 +3941,7 @@
         favorites: new Set(),
         onlyFavorites: false,
         viewMode: "standard",
+        cliInstallManager: "npm",
         sidebarCollapsed: false,
         showEmptyDays: true,
         showAllTags: false,
@@ -3820,6 +4084,15 @@
           const saved = localStorage.getItem(VIEW_MODE_STORAGE_KEY);
           if (saved === "compact" || saved === "standard") {
             setViewMode(saved);
+          }
+        } catch (_) {}
+      }
+
+      function initCliInstallManager() {
+        try {
+          const saved = localStorage.getItem(CLI_PM_STORAGE_KEY);
+          if (saved && Object.prototype.hasOwnProperty.call(CLI_COMMANDS, saved)) {
+            state.cliInstallManager = saved;
           }
         } catch (_) {}
       }
@@ -5027,14 +5300,231 @@
         `;
       }
 
+      function normalizeCliVersion(item) {
+        if (!item) return "";
+        if (typeof item.version === "string" && item.version.trim()) {
+          return item.version.trim().replace(/^v/i, "");
+        }
+        if (typeof item.title === "string") {
+          const m = item.title.match(/Codex CLI Release:\s*v?([0-9][0-9A-Za-z._-]*)/i);
+          if (m) return m[1];
+        }
+        return "";
+      }
+
+      function parseCliSemver(versionStr) {
+        if (!versionStr) return null;
+        const m = String(versionStr).trim().match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?/);
+        if (!m) return null;
+        return {
+          major: Number(m[1]),
+          minor: Number(m[2]),
+          patch: Number(m[3]),
+          pre: m[4] || "",
+        };
+      }
+
+      function compareCliItemsDesc(a, b) {
+        const va = parseCliSemver(normalizeCliVersion(a));
+        const vb = parseCliSemver(normalizeCliVersion(b));
+        if (va && vb) {
+          if (vb.major !== va.major) return vb.major - va.major;
+          if (vb.minor !== va.minor) return vb.minor - va.minor;
+          if (vb.patch !== va.patch) return vb.patch - va.patch;
+          if (va.pre !== vb.pre) {
+            if (!va.pre) return -1;
+            if (!vb.pre) return 1;
+            return vb.pre.localeCompare(va.pre, undefined, { numeric: true });
+          }
+        } else if (va || vb) {
+          return va ? -1 : 1;
+        }
+        const dateCmp = String(b.date || "").localeCompare(String(a.date || ""));
+        if (dateCmp !== 0) return dateCmp;
+        return String(b.id || "").localeCompare(String(a.id || ""));
+      }
+
+      function formatCliReleaseAge(dateStr, nowMs = Date.now()) {
+        if (typeof dateStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim())) return "";
+        const releaseMs = Date.parse(`${dateStr.trim()}T00:00:00Z`);
+        if (Number.isNaN(releaseMs)) return "";
+        const nowTaipei = new Date(nowMs + 8 * 60 * 60 * 1000);
+        const todayMs = Date.UTC(
+          nowTaipei.getUTCFullYear(),
+          nowTaipei.getUTCMonth(),
+          nowTaipei.getUTCDate()
+        );
+        const diffDays = Math.floor((todayMs - releaseMs) / 86400000);
+        if (diffDays < 0) return "";
+        if (diffDays === 0) return "今天發布";
+        return `${diffDays} 天前`;
+      }
+
+      function renderCliDashboard() {
+        if (state.selectedSource !== "codex-cli-changelog" || state.sharedItemId) return "";
+        const cliItems = state.items.filter((item) => getItemSource(item) === "codex-cli-changelog");
+        if (cliItems.length === 0) return "";
+
+        const sorted = [...cliItems].sort(compareCliItemsDesc);
+        const latest = sorted[0];
+        const oldest = sorted[sorted.length - 1];
+        const latestVer = normalizeCliVersion(latest);
+        const oldestVer = normalizeCliVersion(oldest);
+        const latestAge = formatCliReleaseAge(latest.date);
+        const latestSub = latest.date
+          ? `<time datetime="${escapeHtml(latest.date)}">${escapeHtml(latest.date)} 發布</time>${latestAge ? `・${escapeHtml(latestAge)}` : ""}`
+          : "版本追蹤中";
+
+        const validDateMs = cliItems
+          .map((item) => (typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? Date.parse(`${item.date}T00:00:00Z`) : NaN))
+          .filter((ms) => !Number.isNaN(ms));
+        const spanDays = validDateMs.length >= 2
+          ? Math.max(0, Math.round((Math.max(...validDateMs) - Math.min(...validDateMs)) / 86400000))
+          : 0;
+        const avgDays = cliItems.length >= 2 && spanDays > 0 ? spanDays / (cliItems.length - 1) : null;
+
+        const activePm = Object.prototype.hasOwnProperty.call(CLI_COMMANDS, state.cliInstallManager)
+          ? state.cliInstallManager
+          : "npm";
+        const activeCmd = CLI_COMMANDS[activePm].cmd;
+        const pmButtonsHtml = Object.entries(CLI_COMMANDS)
+          .map(([key, def]) => {
+            const isActive = key === activePm;
+            return `<button type="button" class="cli-pm-btn${isActive ? " active" : ""}" data-cli-pm="${escapeHtml(key)}" aria-pressed="${isActive}">${escapeHtml(def.label)}</button>`;
+          })
+          .join("");
+
+        const jumpChipsHtml = sorted
+          .slice(0, 6)
+          .map((item, idx) => {
+            const ver = normalizeCliVersion(item);
+            const label = ver ? `v${ver}` : item.date || "版本";
+            const tip = item.date ? `跳轉至 ${label}（${item.date}）` : `跳轉至 ${label}`;
+            return `
+              <button type="button" class="cli-version-chip${idx === 0 ? " is-latest" : ""}" data-cli-jump-id="${escapeHtml(item.id)}" title="${escapeHtml(tip)}">
+                <span>${escapeHtml(label)}</span>${idx === 0 ? '<span class="cli-version-chip-tag">最新</span>' : ""}
+              </button>
+            `;
+          })
+          .join("");
+
+        const rangeSub = latestVer && oldestVer && latestVer !== oldestVer
+          ? `涵蓋 v${oldestVer} → v${latestVer}`
+          : "官方 GitHub Releases";
+
+        return `
+          <section class="cli-dashboard-card" aria-label="Codex CLI 發行總覽">
+            <div class="cli-dash-head">
+              <h3 class="cli-dash-title">
+                <span class="cli-dash-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </span>
+                <span>Codex CLI 發行總覽</span>
+              </h3>
+              <span class="cli-dash-badge">${escapeHtml(latestVer ? `最新 v${latestVer}` : `共 ${cliItems.length} 版`)}</span>
+            </div>
+            <div class="cli-dash-grid">
+              <div class="cli-metric is-highlight">
+                <span class="cli-metric-label">最新發行版本</span>
+                <span class="cli-metric-value">${escapeHtml(latestVer ? `v${latestVer}` : "--")}</span>
+                <span class="cli-metric-sub">${latestSub}</span>
+              </div>
+              <div class="cli-metric">
+                <span class="cli-metric-label">收錄發行次數</span>
+                <span class="cli-metric-value">${cliItems.length} 版</span>
+                <span class="cli-metric-sub">${escapeHtml(rangeSub)}</span>
+              </div>
+              <div class="cli-metric">
+                <span class="cli-metric-label">平均更新節奏</span>
+                <span class="cli-metric-value">${avgDays !== null ? `${avgDays.toFixed(1)} 天 / 版` : "統計中"}</span>
+                <span class="cli-metric-sub">${spanDays > 0 ? `追蹤跨度 ${spanDays} 天` : "等待更多發行紀錄"}</span>
+              </div>
+            </div>
+            <div class="cli-cmd-panel">
+              <div class="cli-cmd-head">
+                <span class="cli-cmd-label">快速升級與驗證指令</span>
+                <div class="cli-pm-switch" role="group" aria-label="切換升級指令工具">
+                  ${pmButtonsHtml}
+                </div>
+              </div>
+              <div class="cli-cmd-bar">
+                <span class="cli-cmd-prompt" aria-hidden="true">$</span>
+                <code class="cli-cmd-code" id="cliCmdCode">${escapeHtml(activeCmd)}</code>
+                <button type="button" class="cli-copy-btn" data-copy-cli-cmd aria-label="複製 CLI 指令">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="cli-copy-label">複製</span>
+                </button>
+              </div>
+            </div>
+            <div class="cli-versions-row">
+              <span class="cli-versions-label">快速跳轉</span>
+              <div class="cli-version-chips">${jumpChipsHtml}</div>
+            </div>
+          </section>
+        `;
+      }
+
+      function jumpToCliCard(itemId) {
+        if (!itemId) return;
+        const target = state.items.find((item) => item.id === itemId);
+        if (!target) return;
+
+        const isVisible = getFilteredItems().some((item) => item.id === itemId);
+        let clearedFilters = false;
+        if (!isVisible) {
+          clearedFilters = true;
+          state.selectedSource = "codex-cli-changelog";
+          state.onlyFavorites = false;
+          state.search = "";
+          state.selectedDay = null;
+          state.dateFrom = "";
+          state.dateTo = "";
+          state.selectedStatuses.clear();
+          state.selectedTags.clear();
+          el.searchInput.value = "";
+          el.searchClearBtn.classList.remove("visible");
+          el.dateFromInput.value = "";
+          el.dateToInput.value = "";
+          updateFavoritesUI();
+        }
+
+        state.expandedIds.add(itemId);
+        if (clearedFilters) {
+          renderAll();
+          const ver = normalizeCliVersion(target);
+          showToast(ver ? `已清除篩選並跳轉至 v${ver}` : "已清除篩選並跳轉至該版本");
+        } else {
+          const card = el.feedContainer.querySelector(`article[data-card-id="${CSS.escape(itemId)}"]`);
+          if (card) {
+            card.classList.add("expanded");
+            const header = card.querySelector(".card-header");
+            if (header) header.setAttribute("aria-expanded", "true");
+          }
+          renderResultsMeta(getFilteredItems());
+        }
+
+        requestAnimationFrame(() => {
+          const card = el.feedContainer.querySelector(`article[data-card-id="${CSS.escape(itemId)}"]`);
+          if (!card) return;
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+          card.classList.remove("cli-jump-flash");
+          void card.offsetWidth;
+          card.classList.add("cli-jump-flash");
+          if (card._jumpTimer) clearTimeout(card._jumpTimer);
+          card._jumpTimer = setTimeout(() => {
+            card.classList.remove("cli-jump-flash");
+          }, 1400);
+        });
+      }
+
       /* ---------- Render Feed Cards ---------- */
       function renderFeed(filtered) {
-        const resetDashHtml = renderResetDashboard();
+        const sourceDashHtml = renderResetDashboard() || renderCliDashboard();
         if (filtered.length === 0) {
           const isEmptyFavorites = state.onlyFavorites && state.favorites.size === 0;
           const isEmptySelectedDay =
             state.selectedDay && !getSourceScopedItems().some((i) => i.date === state.selectedDay);
-          el.feedContainer.innerHTML = `${resetDashHtml}
+          el.feedContainer.innerHTML = `${sourceDashHtml}
             <div class="state-box">
               <h3>${
                 isEmptyFavorites
@@ -5062,7 +5552,7 @@
           groups.get(item.date).push(item);
         }
 
-        let html = resetDashHtml;
+        let html = sourceDashHtml;
         let cardOrder = 0;
         if (state.sharedItemId) {
           html += `
@@ -5447,6 +5937,65 @@
             renderAll();
             return;
           }
+          const cliPmBtn = e.target.closest("button[data-cli-pm]");
+          if (cliPmBtn) {
+            e.stopPropagation();
+            const pm = cliPmBtn.getAttribute("data-cli-pm");
+            if (pm && Object.prototype.hasOwnProperty.call(CLI_COMMANDS, pm)) {
+              state.cliInstallManager = pm;
+              try {
+                localStorage.setItem(CLI_PM_STORAGE_KEY, pm);
+              } catch (_) {}
+              const dash = cliPmBtn.closest(".cli-dashboard-card");
+              if (dash) {
+                dash.querySelectorAll("button[data-cli-pm]").forEach((btn) => {
+                  const active = btn.getAttribute("data-cli-pm") === pm;
+                  btn.classList.toggle("active", active);
+                  btn.setAttribute("aria-pressed", String(active));
+                });
+                const codeEl = dash.querySelector("#cliCmdCode");
+                if (codeEl) codeEl.textContent = CLI_COMMANDS[pm].cmd;
+              }
+            }
+            return;
+          }
+
+          const cliCopyBtn = e.target.closest("button[data-copy-cli-cmd]");
+          if (cliCopyBtn) {
+            e.stopPropagation();
+            const activePm = Object.prototype.hasOwnProperty.call(CLI_COMMANDS, state.cliInstallManager)
+              ? state.cliInstallManager
+              : "npm";
+            const cmd = CLI_COMMANDS[activePm].cmd;
+            copyTextToClipboard(cmd).then((ok) => {
+              if (!ok) {
+                showToast("無法自動複製，請手動選取指令");
+                return;
+              }
+              cliCopyBtn.classList.add("copied");
+              const svg = cliCopyBtn.querySelector("svg");
+              const labelEl = cliCopyBtn.querySelector(".cli-copy-label");
+              if (svg && !cliCopyBtn.dataset.origSvg) cliCopyBtn.dataset.origSvg = svg.innerHTML;
+              if (svg) svg.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+              if (labelEl) labelEl.textContent = "已複製";
+              if (cliCopyBtn._copyTimer) clearTimeout(cliCopyBtn._copyTimer);
+              cliCopyBtn._copyTimer = setTimeout(() => {
+                cliCopyBtn.classList.remove("copied");
+                if (svg && cliCopyBtn.dataset.origSvg) svg.innerHTML = cliCopyBtn.dataset.origSvg;
+                if (labelEl) labelEl.textContent = "複製";
+              }, 1700);
+              showToast(`已複製 ${CLI_COMMANDS[activePm].label} 指令 ✓`);
+            });
+            return;
+          }
+
+          const cliJumpBtn = e.target.closest("button[data-cli-jump-id]");
+          if (cliJumpBtn) {
+            e.stopPropagation();
+            jumpToCliCard(cliJumpBtn.getAttribute("data-cli-jump-id"));
+            return;
+          }
+
           if (e.target.closest("a.ext-icon-link, a.read-original-btn")) return;
 
           const favBtn = e.target.closest("button[data-fav-item]");
@@ -6198,6 +6747,7 @@
       updateFavoritesUI();
       initDesktopSidebar();
       initViewMode();
+      initCliInstallManager();
       initHeroAnimatedCover();
       initCardSpotlight();
       initBackToTop();

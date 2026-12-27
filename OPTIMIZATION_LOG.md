@@ -45,3 +45,14 @@
   3. **狀態視覺層次與連結安全驗證（`safeExternalUrl`）**：為進行中預告加上呼吸圓點徽章與暖色強調卡片邊框，到期時切換為翡翠綠「預告時間已到」徽章，無預告時以柔和灰字顯示「目前無預告」；所有外部連結皆驗證 `http(s)://` 協定以防範 `javascript:` 等非安全 URL，數值套用 `tabular-nums` 並移除行內樣式。
 - **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；以今日實際 `data.json`（含 `scheduled_reset` 物件）及 12 組邊界案例（22 小時／3 小時 15 分／20 分鐘／2 天 2 小時倒數、到期狀態、`null`、純文字 XSS、獨立預告貼文、`javascript:` 連結過濾、缺時間欄位與非重置分頁）實測全數通過。
+
+---
+
+## 2026-12-27 — 新增 Codex CLI 發行總覽儀表板、一鍵複製升級指令與版本快速跳轉
+
+- **優化內容**：
+  1. **語意化版本排序與發行總覽儀表板（`normalizeCliVersion`、`parseCliSemver`、`compareCliItemsDesc`、`formatCliReleaseAge`、`renderCliDashboard`）**：切換至「Codex CLI」分頁時，於頂部顯示沿用 `--src-cli-*` 靛藍配色（支援淺色／深色主題與行動版單欄自適應）的專屬儀表板卡片，呈現最新發行版本與 UTC+8 相對發布天數、累計收錄版本數與版本區間，以及平均更新節奏；並修正同日發行版本（如 `0.177.0` 與 `0.176.1`）以語意化版本正確排序。
+  2. **互動式升級／驗證指令列與偏好記憶（`CLI_COMMANDS`、`initCliInstallManager`）**：內建 `npm`（`npm install -g @openai/codex@latest`）、`Homebrew`（`brew upgrade codex`）與 `驗證版本`（`codex --version`）切換按鈕（記憶於 `localStorage`，支援原地更新指令文字與 `aria-pressed` 狀態），並整合既有 `copyTextToClipboard` 實作一鍵複製與勾選回饋 Toast。
+  3. **近期版本快速跳轉膠囊（`jumpToCliCard`）**：列出最新 6 個版本的快速跳轉按鈕，點擊時若目標卡片被搜尋、日期或標籤篩選隱藏會自動清除衝突條件（保留「Codex CLI」分頁），並展開卡片、平滑捲動至 `scroll-margin-top` 安全位置且觸發短暫聚焦框閃爍（遵循 `prefers-reduced-motion`）。
+- **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；`<style>` 大括號成對平衡（572／572）且儀表板 HTML 標籤零失衡；以今日實際 `data.json`（15 則 CLI 發行紀錄，正確排序 `v0.180.0`～`v0.169.1`、`0.177.0` 先於 `0.176.1`、跨度 36 天、平均 `2.6 天 / 版`、`4 天前`）、3 種指令切換、無效 `localStorage` 回退、非 CLI 分頁／分享檢視隱藏、0／1 筆資料、預發布版比較、XSS 標題跳脫與 `jumpToCliCard` 雙路徑（清除篩選與原地展開）實測全數通過。
