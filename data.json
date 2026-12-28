@@ -1,28 +1,62 @@
 {
-  "last_synced_at": "2026-12-27T08:50:08+08:00",
+  "last_synced_at": "2026-12-28T08:50:08+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
   "tracked_since": "2026-11-16",
   "reset_stats": {
-    "total": 79,
-    "last_reset_at": "2026-12-25T22:49:48.000Z",
+    "total": 81,
+    "last_reset_at": "2026-12-28T00:04:56.000Z",
     "last_reset_type": "regular",
-    "last_reset_text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
-    "last_reset_url": "https://x.com/thsottiaux/status/2136595292728484104",
-    "days_since_last": 1.1,
-    "avg_interval_days": 6,
-    "scheduled_reset": {
-      "id": "2136595292728484104",
-      "reset_type": "regular",
-      "announced_at": "2026-12-25T22:49:48.000Z",
-      "scheduled_for": "2026-12-26T22:34:01.000Z",
-      "text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
-      "url": "https://x.com/thsottiaux/status/2136595292728484104"
-    },
-    "checked_at": "2026-12-27T08:50:08+08:00"
+    "last_reset_text": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
+    "last_reset_url": "https://x.com/thsottiaux/status/2137338978378641753",
+    "days_since_last": 0,
+    "avg_interval_days": 5.8,
+    "scheduled_reset": null,
+    "checked_at": "2026-12-28T08:50:08+08:00"
   },
   "items": [
+    {
+      "id": "reset-2137338978378641753",
+      "source": "codex-resets",
+      "date": "2026-12-28",
+      "title": "Codex 一般重置｜2026-12-28",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "@thsottiaux"
+      ],
+      "summary": "@thsottiaux 於 X 發文暗示已在太平洋時間（PST）下午 4 點「按下」某個按鈕，並表示約需 10～15 分鐘外界才會察覺。貼文本身未明言重置，Codex Resets API（codex-resets.com）將其歸類為 Codex 一般重置（regular），即自動套用至符合資格帳號的用量額度重置。",
+      "mechanism": "- **重置類型**：一般重置（regular），會自動套用至符合資格的帳號；與需在期限內手動兌換或領取的預存重置（banked）不同。\n- **執行時間**：貼文所述的 4pm PST，換算為 2026-12-28 08:00（UTC+8）；公告時間為 08:04（UTC+8）。\n- **生效延遲**：原文稱需 10～15 分鐘才會被察覺，推算約在 08:10～08:15（UTC+8）陸續反映，實際時間可能因帳號而異。\n- **資訊限制**：原文僅有兩句話，未說明重置原因、涵蓋的用量時段（如短時段或每週額度）、適用方案，也未提及後續重置週期是否變動。",
+      "plans": "原文未列出適用方案。依來源背景說明，對象為「符合資格的帳號」；合理推斷以透過 ChatGPT 付費方案使用 Codex 並受用量額度限制的使用者為主，實際資格請以帳號內顯示的額度為準。原文亦未提及以 API 計費的用量是否受影響。",
+      "setup": "- **自動生效**：一般重置無須手動兌換，也不需要升級 Codex CLI 或修改 config.toml。\n- **確認方式**：公告後等待約 10～15 分鐘，再查看 Codex 的用量資訊；Codex CLI 使用者可輸入 `/status` 檢視目前額度狀態。\n- **若尚未更新**：可稍後重新整理或重新開啟工作階段再確認；若仍無變化，帳號可能不在本次適用範圍內。\n- **後續追蹤**：可查閱 @thsottiaux 的 X 原始貼文與 codex-resets.com 的重置紀錄。",
+      "url": "https://x.com/thsottiaux/status/2137338978378641753",
+      "author": "@thsottiaux",
+      "category": "regular"
+    },
+    {
+      "id": "reset-2136995593327456383",
+      "source": "codex-resets",
+      "date": "2026-12-27",
+      "title": "Codex 一般重置｜2026-12-27",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "Codex Resets API",
+        "@thsottiaux"
+      ],
+      "summary": "Codex Resets API（codex-resets.com）於 2026-12-27 09:20（UTC+8）登錄一筆 Codex 一般重置（regular），來源為 @thsottiaux 在 X 上的回覆。原文僅有「Was stuck, got through」一句，大意是「先前卡住，現已通過」，並未直接提到 Codex 或額度；「一般重置」是資料來源的分類，實際是否已重置，建議以帳號內的用量顯示為準。",
+      "mechanism": "- **重置類型**：一般重置（regular）。依背景說明，這類重置會自動套用至符合資格的帳號。\n- **與預存重置的差異**：預存重置（banked）通常需在期限內手動兌換或領取，本次並非此類。\n- **原文範圍**：貼文是回覆 @YvonneL_YL 的短句，未說明卡住的是什麼，推測可能指先前的重置延遲後已完成，但原文無法證實。\n- **未提及的資訊**：重置原因、涵蓋的用量時段、生效範圍、完成時間，以及後續重置時程。",
+      "plans": "原文未說明適用方案。背景說明僅指出一般重置適用於「符合資格的帳號」；依性質推斷，對象應為使用 Codex 且受用量額度限制的 ChatGPT 方案使用者，但無法確認是否涵蓋 Plus、Pro、Business、Enterprise 或 Edu 等個別方案。",
+      "setup": "- **啟用方式**：一般重置會自動生效，無須手動兌換、升級 Codex CLI 或修改 config.toml。\n- **確認方式**：查看 Codex 的用量資訊，比對剩餘額度與下次重置時間是否已更新。\n- **若額度未更新**：原文未提供處理步驟，可先查看原始貼文的對話脈絡、@thsottiaux 的後續貼文與 codex-resets.com 的紀錄，必要時再洽 OpenAI 支援管道。\n- **注意事項**：由於原文資訊有限，建議先確認額度確實恢復，再安排大量 Codex 工作。",
+      "url": "https://x.com/thsottiaux/status/2136995593327456383",
+      "author": "@thsottiaux",
+      "category": "regular"
+    },
     {
       "id": "reset-2136595292728484104",
       "source": "codex-resets",
