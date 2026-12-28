@@ -3530,6 +3530,178 @@
       display: inline-flex;
     }
 
+    /* Keyboard Reading Navigation & Shortcuts Modal */
+    .shortcuts-kbd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+    .shortcuts-kbd-btn:hover,
+    .shortcuts-kbd-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      outline: none;
+    }
+    .card.is-kb-focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent), var(--shadow-sm);
+    }
+    .card.is-kb-focused .card-header:focus {
+      outline: none;
+    }
+    .card.is-kb-focused .card-title {
+      color: var(--accent);
+    }
+    .shortcuts-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 96;
+      background: rgba(12, 18, 16, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .shortcuts-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .shortcuts-dialog {
+      width: min(500px, 100%);
+      max-height: min(82vh, 560px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(8px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1.24, 0.36, 1), opacity 0.18s ease;
+    }
+    .shortcuts-overlay.open .shortcuts-dialog {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .shortcuts-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .shortcuts-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .shortcuts-title-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .shortcuts-body {
+      overflow-y: auto;
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .shortcuts-group-title {
+      margin: 0 0 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .shortcuts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .shortcuts-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .shortcuts-row:nth-child(odd) {
+      background: color-mix(in srgb, var(--bg-subtle) 58%, transparent);
+    }
+    .shortcuts-keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .shortcuts-kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .shortcuts-sep {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .shortcuts-foot {
+      padding: 9px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 680px) {
+      .shortcuts-kbd-btn { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -3771,6 +3943,7 @@
             </button>
           </div>
           <button type="button" class="expand-toggle-link" id="toggleExpandAllBtn">全部展開</button>
+          <button type="button" class="shortcuts-kbd-btn" id="shortcutsTriggerBtn" title="鍵盤快捷鍵說明 (?)" aria-label="開啟鍵盤快捷鍵說明" aria-haspopup="dialog">?</button>
         </div>
       </div>
 
@@ -3883,6 +4056,68 @@
     </div>
   </div>
 
+  <!-- Keyboard Shortcuts Legend Modal -->
+  <div class="shortcuts-overlay" id="shortcutsOverlay" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
+    <div class="shortcuts-dialog">
+      <div class="shortcuts-head">
+        <h3 class="shortcuts-title" id="shortcutsModalTitle">
+          <span class="shortcuts-title-icon" aria-hidden="true">?</span>
+          <span>鍵盤快捷鍵</span>
+        </h3>
+        <button type="button" class="cmdk-esc" id="shortcutsCloseBtn" aria-label="關閉快捷鍵說明">ESC</button>
+      </div>
+      <div class="shortcuts-body">
+        <div class="shortcuts-section">
+          <div class="shortcuts-group-title">閱讀導覽</div>
+          <div class="shortcuts-list">
+            <div class="shortcuts-row">
+              <span>選取下一則／上一則卡片</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">j</kbd><span class="shortcuts-sep">/</span><kbd class="shortcuts-kbd">k</kbd></span>
+            </div>
+            <div class="shortcuts-row">
+              <span>展開或收合目前卡片</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">x</kbd><span class="shortcuts-sep">或</span><kbd class="shortcuts-kbd">Enter</kbd></span>
+            </div>
+            <div class="shortcuts-row">
+              <span>收藏／取消收藏目前卡片</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">f</kbd></span>
+            </div>
+            <div class="shortcuts-row">
+              <span>複製目前卡片分享連結</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">c</kbd></span>
+            </div>
+            <div class="shortcuts-row">
+              <span>在新分頁開啟官方原文</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">o</kbd></span>
+            </div>
+          </div>
+        </div>
+        <div class="shortcuts-section">
+          <div class="shortcuts-group-title">搜尋與介面</div>
+          <div class="shortcuts-list">
+            <div class="shortcuts-row">
+              <span>快速聚焦搜尋欄</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">/</kbd></span>
+            </div>
+            <div class="shortcuts-row">
+              <span>開啟快速指令面板</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">⌘K</kbd><span class="shortcuts-sep">/</span><kbd class="shortcuts-kbd">Ctrl+K</kbd></span>
+            </div>
+            <div class="shortcuts-row">
+              <span>開啟或關閉此說明</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">?</kbd></span>
+            </div>
+            <div class="shortcuts-row">
+              <span>關閉視窗、清空搜尋或取消選取</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">Esc</kbd></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shortcuts-foot">輸入文字或使用中文輸入法組字時不會觸發單鍵快捷鍵。</div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
@@ -3949,6 +4184,7 @@
         activeReaderItemId: null,
         sharedItemId: null,
         sourceTabsBuilt: false,
+        kbFocusedCardId: null,
       };
 
       const el = {
@@ -4018,6 +4254,9 @@
         cmdkInput: document.getElementById("cmdkInput"),
         cmdkCloseBtn: document.getElementById("cmdkCloseBtn"),
         cmdkList: document.getElementById("cmdkList"),
+        shortcutsTriggerBtn: document.getElementById("shortcutsTriggerBtn"),
+        shortcutsOverlay: document.getElementById("shortcutsOverlay"),
+        shortcutsCloseBtn: document.getElementById("shortcutsCloseBtn"),
       };
 
       function getItemSource(item) {
@@ -5580,6 +5819,167 @@
         }
 
         el.feedContainer.innerHTML = html;
+        syncKbCardFocusClass();
+      }
+
+      /* ---------- Keyboard Card Navigation & Shortcuts ---------- */
+      let lastShortcutsTrigger = null;
+
+      function isEditableTarget(target) {
+        if (!target || typeof target.tagName !== "string") return false;
+        return (
+          target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable
+        );
+      }
+
+      function hasBlockingOverlay(ignoreShortcuts = false) {
+        return Boolean(
+          (el.cmdkOverlay && el.cmdkOverlay.classList.contains("open")) ||
+            (el.readerOverlay && el.readerOverlay.classList.contains("open")) ||
+            (el.lightboxOverlay && el.lightboxOverlay.classList.contains("open")) ||
+            (!ignoreShortcuts && el.shortcutsOverlay && el.shortcutsOverlay.classList.contains("open")) ||
+            state.filterPanelOpen ||
+            (el.sidebar && el.sidebar.classList.contains("open"))
+        );
+      }
+
+      function openShortcutsModal() {
+        if (!el.shortcutsOverlay) return;
+        closeCommandPalette();
+        lastShortcutsTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        el.shortcutsOverlay.classList.add("open");
+        requestAnimationFrame(() => {
+          if (el.shortcutsCloseBtn) el.shortcutsCloseBtn.focus();
+        });
+      }
+
+      function closeShortcutsModal(restoreFocus = false) {
+        if (!el.shortcutsOverlay || !el.shortcutsOverlay.classList.contains("open")) return;
+        el.shortcutsOverlay.classList.remove("open");
+        if (restoreFocus && lastShortcutsTrigger && typeof lastShortcutsTrigger.focus === "function") {
+          lastShortcutsTrigger.focus();
+        }
+        lastShortcutsTrigger = null;
+      }
+
+      function getVisibleCards() {
+        return Array.from(el.feedContainer.querySelectorAll("article.card[data-card-id]"));
+      }
+
+      function clearKbCardFocus({ blurHeader = false } = {}) {
+        el.feedContainer.querySelectorAll(".card.is-kb-focused").forEach((c) => {
+          c.classList.remove("is-kb-focused");
+        });
+        state.kbFocusedCardId = null;
+        if (blurHeader && document.activeElement && document.activeElement.classList.contains("card-header")) {
+          document.activeElement.blur();
+        }
+      }
+
+      function syncKbCardFocusClass() {
+        if (!state.kbFocusedCardId) return;
+        const card = el.feedContainer.querySelector(`article.card[data-card-id="${CSS.escape(state.kbFocusedCardId)}"]`);
+        if (card) {
+          card.classList.add("is-kb-focused");
+        } else {
+          state.kbFocusedCardId = null;
+        }
+      }
+
+      function getActiveKbCard() {
+        let card = null;
+        if (state.kbFocusedCardId) {
+          card = el.feedContainer.querySelector(`article.card[data-card-id="${CSS.escape(state.kbFocusedCardId)}"]`);
+        }
+        if (!card && document.activeElement && document.activeElement.closest) {
+          card = document.activeElement.closest("article.card[data-card-id]");
+        }
+        if (!card) return null;
+        const id = card.getAttribute("data-card-id");
+        const item = state.items.find((i) => i.id === id) || null;
+        return { card, id, item };
+      }
+
+      function moveKbCardFocus(step) {
+        const cards = getVisibleCards();
+        if (cards.length === 0) return;
+
+        const curIdx = state.kbFocusedCardId
+          ? cards.findIndex((c) => c.getAttribute("data-card-id") === state.kbFocusedCardId)
+          : -1;
+
+        let nextIdx;
+        if (curIdx === -1) {
+          if (step > 0) {
+            const firstInView = cards.findIndex((c) => c.getBoundingClientRect().top >= 72);
+            nextIdx = firstInView !== -1 ? firstInView : 0;
+          } else {
+            let lastInView = -1;
+            for (let i = cards.length - 1; i >= 0; i--) {
+              if (cards[i].getBoundingClientRect().bottom <= window.innerHeight) {
+                lastInView = i;
+                break;
+              }
+            }
+            nextIdx = lastInView !== -1 ? lastInView : cards.length - 1;
+          }
+        } else {
+          nextIdx = Math.max(0, Math.min(cards.length - 1, curIdx + step));
+        }
+
+        const nextCard = cards[nextIdx];
+        const nextId = nextCard.getAttribute("data-card-id");
+        el.feedContainer.querySelectorAll(".card.is-kb-focused").forEach((c) => {
+          if (c !== nextCard) c.classList.remove("is-kb-focused");
+        });
+        nextCard.classList.add("is-kb-focused");
+        state.kbFocusedCardId = nextId;
+
+        const header = nextCard.querySelector(".card-header");
+        if (header && typeof header.focus === "function") {
+          header.focus({ preventScroll: true });
+        }
+        const prefersReduced =
+          typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        nextCard.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "nearest" });
+      }
+
+      function toggleCardExpandedByElement(card) {
+        if (!card) return;
+        const header = card.querySelector(".card-header");
+        const id = card.getAttribute("data-card-id");
+        if (!id || !header) return;
+        if (state.expandedIds.has(id)) {
+          state.expandedIds.delete(id);
+          card.classList.remove("expanded");
+          header.setAttribute("aria-expanded", "false");
+          if (parseDeepLink().itemId === id) {
+            syncUrlState(null, null);
+          }
+        } else {
+          state.expandedIds.add(id);
+          card.classList.add("expanded");
+          header.setAttribute("aria-expanded", "true");
+          syncUrlState(id, null);
+        }
+        renderResultsMeta(getFilteredItems());
+      }
+
+      function initShortcutsModal() {
+        if (el.shortcutsTriggerBtn) {
+          el.shortcutsTriggerBtn.addEventListener("click", openShortcutsModal);
+        }
+        if (el.shortcutsCloseBtn) {
+          el.shortcutsCloseBtn.addEventListener("click", () => closeShortcutsModal(true));
+        }
+        if (el.shortcutsOverlay) {
+          el.shortcutsOverlay.addEventListener("click", (e) => {
+            if (e.target === el.shortcutsOverlay) closeShortcutsModal(true);
+          });
+        }
       }
 
       function renderCard(item, idx = 0) {
@@ -6049,21 +6449,14 @@
           const selectedText = window.getSelection ? window.getSelection().toString().trim() : "";
           if (selectedText) return;
           const card = header.closest(".card");
-          const id = card.getAttribute("data-card-id");
-          if (state.expandedIds.has(id)) {
-            state.expandedIds.delete(id);
-            card.classList.remove("expanded");
-            header.setAttribute("aria-expanded", "false");
-            if (parseDeepLink().itemId === id) {
-              syncUrlState(null, null);
-            }
-          } else {
-            state.expandedIds.add(id);
-            card.classList.add("expanded");
-            header.setAttribute("aria-expanded", "true");
-            syncUrlState(id, null);
-          }
-          renderResultsMeta(getFilteredItems());
+          state.kbFocusedCardId = card.getAttribute("data-card-id");
+          toggleCardExpandedByElement(card);
+        });
+
+        el.feedContainer.addEventListener("pointerdown", () => {
+          el.feedContainer.querySelectorAll(".card.is-kb-focused").forEach((c) => {
+            c.classList.remove("is-kb-focused");
+          });
         });
 
         el.feedContainer.addEventListener("keydown", (e) => {
@@ -6190,8 +6583,10 @@
         });
 
         document.addEventListener("keydown", (e) => {
+          if (e.isComposing || e.keyCode === 229) return;
           if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
             e.preventDefault();
+            closeShortcutsModal(false);
             if (el.cmdkOverlay && el.cmdkOverlay.classList.contains("open")) {
               closeCommandPalette();
             } else {
@@ -6199,19 +6594,21 @@
             }
             return;
           }
+          const active = document.activeElement;
+          const inEditable = isEditableTarget(active);
+          if (e.key === "?" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            if (!inEditable && !hasBlockingOverlay(true)) {
+              e.preventDefault();
+              if (el.shortcutsOverlay && el.shortcutsOverlay.classList.contains("open")) {
+                closeShortcutsModal(true);
+              } else {
+                openShortcutsModal();
+              }
+            }
+            return;
+          }
           if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
-            const active = document.activeElement;
-            const inEditable =
-              active &&
-              (active.tagName === "INPUT" ||
-                active.tagName === "TEXTAREA" ||
-                active.tagName === "SELECT" ||
-                active.isContentEditable);
-            const hasOverlay =
-              (el.cmdkOverlay && el.cmdkOverlay.classList.contains("open")) ||
-              (el.readerOverlay && el.readerOverlay.classList.contains("open")) ||
-              (el.lightboxOverlay && el.lightboxOverlay.classList.contains("open"));
-            if (!inEditable && !hasOverlay && el.searchInput) {
+            if (!inEditable && !hasBlockingOverlay(false) && el.searchInput) {
               e.preventDefault();
               el.searchInput.focus();
               el.searchInput.select();
@@ -6219,13 +6616,16 @@
             return;
           }
           if (e.key === "Escape") {
+            const hadShortcuts = el.shortcutsOverlay && el.shortcutsOverlay.classList.contains("open");
             const hadOverlay =
+              hadShortcuts ||
               (el.cmdkOverlay && el.cmdkOverlay.classList.contains("open")) ||
               (el.lightboxOverlay && el.lightboxOverlay.classList.contains("open")) ||
               (el.readerOverlay && el.readerOverlay.classList.contains("open")) ||
               state.filterPanelOpen ||
               (el.sidebar && el.sidebar.classList.contains("open"));
             if (hadOverlay) {
+              closeShortcutsModal(hadShortcuts);
               closeCommandPalette();
               closeDiagramLightbox();
               closeTranslationReader();
@@ -6241,6 +6641,59 @@
                 renderAll();
               } else {
                 el.searchInput.blur();
+              }
+              return;
+            }
+            if (state.kbFocusedCardId || el.feedContainer.querySelector(".card.is-kb-focused")) {
+              clearKbCardFocus({ blurHeader: true });
+            }
+            return;
+          }
+          if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && !inEditable && !hasBlockingOverlay(false)) {
+            const key = e.key.toLowerCase();
+            if (key === "j" || key === "k") {
+              e.preventDefault();
+              moveKbCardFocus(key === "j" ? 1 : -1);
+              return;
+            }
+            if (key === "x") {
+              const target = getActiveKbCard();
+              if (target) {
+                e.preventDefault();
+                toggleCardExpandedByElement(target.card);
+              }
+              return;
+            }
+            if (key === "f") {
+              const target = getActiveKbCard();
+              if (target) {
+                e.preventDefault();
+                const favBtn = target.card.querySelector(`button[data-fav-item="${CSS.escape(target.id)}"]`);
+                toggleFavorite(target.id, favBtn);
+              }
+              return;
+            }
+            if (key === "o") {
+              const target = getActiveKbCard();
+              if (target && target.item) {
+                e.preventDefault();
+                const url = safeExternalUrl(target.item.url);
+                if (url) {
+                  window.open(url, "_blank", "noopener,noreferrer");
+                } else {
+                  showToast("此項目沒有可開啟的外部連結");
+                }
+              }
+              return;
+            }
+            if (key === "c") {
+              const sel = window.getSelection ? window.getSelection().toString().trim() : "";
+              if (sel) return;
+              const target = getActiveKbCard();
+              if (target) {
+                e.preventDefault();
+                const shareBtn = target.card.querySelector(`button[data-share-item="${CSS.escape(target.id)}"]`);
+                copyShareLink(target.id, null, shareBtn);
               }
             }
           }
@@ -6559,6 +7012,13 @@
               renderAll();
             },
           },
+          {
+            group: "快速切換來源與動作",
+            id: "act-shortcuts",
+            title: "查看鍵盤快捷鍵說明",
+            meta: "?",
+            run: () => openShortcutsModal(),
+          },
         ];
 
         const matchedActions = q
@@ -6630,6 +7090,7 @@
 
       function openCommandPalette() {
         if (!el.cmdkOverlay) return;
+        closeShortcutsModal(false);
         el.cmdkOverlay.classList.add("open");
         if (el.cmdkInput) {
           el.cmdkInput.value = "";
@@ -6752,6 +7213,7 @@
       initCardSpotlight();
       initBackToTop();
       initCommandPalette();
+      initShortcutsModal();
       bindEvents();
       loadData();
     })();

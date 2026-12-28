@@ -56,3 +56,14 @@
   3. **近期版本快速跳轉膠囊（`jumpToCliCard`）**：列出最新 6 個版本的快速跳轉按鈕，點擊時若目標卡片被搜尋、日期或標籤篩選隱藏會自動清除衝突條件（保留「Codex CLI」分頁），並展開卡片、平滑捲動至 `scroll-margin-top` 安全位置且觸發短暫聚焦框閃爍（遵循 `prefers-reduced-motion`）。
 - **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；`<style>` 大括號成對平衡（572／572）且儀表板 HTML 標籤零失衡；以今日實際 `data.json`（15 則 CLI 發行紀錄，正確排序 `v0.180.0`～`v0.169.1`、`0.177.0` 先於 `0.176.1`、跨度 36 天、平均 `2.6 天 / 版`、`4 天前`）、3 種指令切換、無效 `localStorage` 回退、非 CLI 分頁／分享檢視隱藏、0／1 筆資料、預發布版比較、XSS 標題跳脫與 `jumpToCliCard` 雙路徑（清除篩選與原地展開）實測全數通過。
+
+---
+
+## 2026-12-28 — 新增鍵盤閱讀導覽（`j`/`k`/`x`/`f`/`c`/`o`）與快捷鍵說明彈窗（`?`）
+
+- **優化內容**：
+  1. **視窗感知卡片鍵盤導覽（`moveKbCardFocus`、`syncKbCardFocusClass`、`clearKbCardFocus`、`toggleCardExpandedByElement`）**：新增 `j`／`k` 依視窗位置選取下一則／上一則卡片並同步焦點至 `.card-header`（遵循 `prefers-reduced-motion` 與 `scroll-margin-top` 安全邊界），搭配翡翠綠外框 `.is-kb-focused` 與滑鼠點擊自動解除外框的互動細節；並重構展開／收合邏輯為共用函式，讓 `x` 鍵與滑鼠點擊保持狀態一致（`aria-expanded` 與網址深層連結同步）。
+  2. **單鍵快速操作與中文輸入法防護（`isEditableTarget`、`hasBlockingOverlay`）**：針對目前選取的卡片支援 `f` 收藏／取消收藏、`c` 複製分享連結（偵測反白選取文字時自動讓位）與 `o` 以 `safeExternalUrl` 安全開啟官方原文（過濾非 `http(s)://` 連結）；全域加入 `e.isComposing` 與 `keyCode === 229` 組字防護，避免注音／倉頡等輸入法與輸入框、彈窗狀態衝突，並將 `Esc` 優先序整合為「關閉視窗 → 清空／失焦搜尋欄 → 取消卡片選取」。
+  3. **快捷鍵說明彈窗（`#shortcutsOverlay`、`initShortcutsModal`）**：於桌機版工具列新增 `?` 按鈕（行動版 `<= 680px` 自動隱藏維持版面簡潔），並支援按 `?` 或於 `⌘K` 指令面板搜尋「快捷鍵」開啟／關閉雙欄式說明視窗；開啟與關閉時會自動避開與 `⌘K` 彈窗堆疊，並還原關閉前焦點。
+- **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：靜態 HTML ID 無重複（74 個唯一 ID）、`<style>` 大括號成對平衡（595／595）、`node --check` 與 `vm.Script` 通過內嵌 `<script>` 語法檢查；並以 Node `vm` 搭配實際 `data.json` 完成 17 項功能與邊界測試（`j`/`k` 視窗選取與邊界夾限、`x` 展開收合、`f` 收藏寫入、`o` 安全開啟與 `javascript:` 攔截、`c` 複製與文字選取讓位、`isComposing` 組字阻擋、輸入框隔離、`?` 開啟與焦點還原、`⌘K` 互斥切換、`Esc` 優先序、指令面板整合、`pointerdown` 清除外框、CapsLock 大寫 `J` 與背景點擊關閉），全數通過。
