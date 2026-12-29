@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-28T08:50:08+08:00",
+  "last_synced_at": "2026-12-29T08:50:08+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
@@ -10,10 +10,17 @@
     "last_reset_type": "regular",
     "last_reset_text": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
     "last_reset_url": "https://x.com/thsottiaux/status/2137338978378641753",
-    "days_since_last": 0,
+    "days_since_last": 1,
     "avg_interval_days": 5.8,
-    "scheduled_reset": null,
-    "checked_at": "2026-12-28T08:50:08+08:00"
+    "scheduled_reset": {
+      "id": "2137685978311720999",
+      "reset_type": "regular",
+      "announced_at": "2026-12-28T23:03:48.000Z",
+      "scheduled_for": "2026-12-29T00:00:00.000Z",
+      "text": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",
+      "url": "https://x.com/thsottiaux/status/2137685978311720999"
+    },
+    "checked_at": "2026-12-29T08:50:08+08:00"
   },
   "items": [
     {
