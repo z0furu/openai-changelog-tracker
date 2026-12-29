@@ -4087,6 +4087,10 @@
               <span class="shortcuts-keys"><kbd class="shortcuts-kbd">c</kbd></span>
             </div>
             <div class="shortcuts-row">
+              <span>複製目前卡片 Markdown 摘要</span>
+              <span class="shortcuts-keys"><kbd class="shortcuts-kbd">m</kbd></span>
+            </div>
+            <div class="shortcuts-row">
               <span>在新分頁開啟官方原文</span>
               <span class="shortcuts-keys"><kbd class="shortcuts-kbd">o</kbd></span>
             </div>
@@ -4824,6 +4828,106 @@
         } else {
           showToast("已更新網址列，可直接複製分享連結");
         }
+      }
+
+      function buildItemMarkdown(item) {
+        if (!item) return "";
+        const norm = (val) => String(val == null ? "" : val).replace(/\r\n?/g, "\n").trim();
+        const title = norm(item.title).replace(/\s*\n+\s*/g, " ") || "OpenAI Changelog 更新";
+        const metaLines = [];
+        const date = norm(item.date);
+        if (date) metaLines.push(`- **日期**：${date}`);
+        const srcLabel = SOURCE_LABEL_MAP[getItemSource(item)] || "";
+        if (srcLabel) metaLines.push(`- **來源**：${srcLabel}`);
+        const status = norm(item.status);
+        if (status) metaLines.push(`- **狀態**：${status}`);
+        const rawVer = norm(item.version);
+        if (rawVer) {
+          const verLabel = /^v/i.test(rawVer) ? rawVer : `v${rawVer}`;
+          metaLines.push(`- **版本**：${verLabel}`);
+        }
+        const author = norm(item.author);
+        if (author) metaLines.push(`- **作者**：${author}`);
+        const tags = Array.isArray(item.tags)
+          ? item.tags
+              .filter((t) => typeof t === "string" && t.trim())
+              .map((t) => {
+                const raw = `#${t.trim().replace(/\r?\n/g, " ")}`;
+                const maxRun = Math.max(0, ...(raw.match(/`+/g) || []).map((m) => m.length));
+                const fence = "`".repeat(maxRun + 1);
+                return maxRun > 0 ? `${fence} ${raw} ${fence}` : `${fence}${raw}${fence}`;
+              })
+          : [];
+        if (tags.length) metaLines.push(`- **標籤**：${tags.join(" ")}`);
+        const origUrl = safeExternalUrl(item.url);
+        if (origUrl) metaLines.push(`- **官方原文**：${origUrl}`);
+        let shareUrl = "";
+        try {
+          const proto = window.location && window.location.protocol;
+          if (item.id && (proto === "http:" || proto === "https:")) {
+            shareUrl = safeExternalUrl(buildShareUrl(item.id, null));
+          }
+        } catch (_) {
+          shareUrl = "";
+        }
+        if (shareUrl && shareUrl !== origUrl) {
+          metaLines.push(`- **中文摘要頁**：${shareUrl}`);
+        }
+
+        const sections = [`## ${title}`];
+        if (metaLines.length) sections.push(metaLines.join("\n"));
+
+        const detailDefs = [
+          ["核心功能與解決的問題", item.summary],
+          ["運作機制與技術細節", item.mechanism],
+          ["適用方案／對象", item.plans],
+          ["啟用方式與注意事項", item.setup],
+        ];
+        for (const [heading, content] of detailDefs) {
+          const body = norm(content);
+          if (body) sections.push(`### ${heading}\n${body}`);
+        }
+        return sections.join("\n\n") + "\n";
+      }
+
+      async function copyCardMarkdown(itemId, triggerBtn) {
+        const item = state.items.find((i) => i.id === itemId);
+        if (!item) return false;
+        const md = buildItemMarkdown(item);
+        const ok = await copyTextToClipboard(md);
+        if (!ok) {
+          showToast("無法自動複製 Markdown，請手動選取內容");
+          return false;
+        }
+        if (triggerBtn) {
+          triggerBtn.classList.add("copied");
+          const svg = triggerBtn.querySelector("svg");
+          const labelEl = triggerBtn.querySelector(".copy-md-label");
+          if (svg && !triggerBtn.dataset.origSvg) {
+            triggerBtn.dataset.origSvg = svg.innerHTML;
+          }
+          if (labelEl && !triggerBtn.dataset.origLabel) {
+            triggerBtn.dataset.origLabel = labelEl.textContent;
+          }
+          if (svg) {
+            svg.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+          }
+          if (labelEl) {
+            labelEl.textContent = "已複製 Markdown";
+          }
+          if (triggerBtn._copyTimer) clearTimeout(triggerBtn._copyTimer);
+          triggerBtn._copyTimer = setTimeout(() => {
+            triggerBtn.classList.remove("copied");
+            if (svg && triggerBtn.dataset.origSvg) {
+              svg.innerHTML = triggerBtn.dataset.origSvg;
+            }
+            if (labelEl && triggerBtn.dataset.origLabel) {
+              labelEl.textContent = triggerBtn.dataset.origLabel;
+            }
+          }, 1700);
+        }
+        showToast("已複製 Markdown 摘要 ✓");
+        return true;
       }
 
       function parseDeepLink() {
@@ -6112,6 +6216,10 @@
                   <div class="card-footer-row">
                     <div class="card-tags-footer">${tagsHtml}</div>
                     <div class="card-footer-actions">
+                      <button type="button" class="share-card-btn copy-md-btn" data-copy-md="${escapeHtml(item.id)}" title="複製 Markdown 摘要（快捷鍵 m）" aria-label="複製 Markdown 摘要">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span class="copy-md-label">複製 Markdown</span>
+                      </button>
                       <button type="button" class="share-card-btn" data-share-item="${escapeHtml(item.id)}">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                         <span>複製分享連結</span>
@@ -6406,6 +6514,14 @@
             return;
           }
 
+          const copyMdBtn = e.target.closest("button[data-copy-md]");
+          if (copyMdBtn) {
+            e.stopPropagation();
+            const id = copyMdBtn.getAttribute("data-copy-md");
+            if (id) copyCardMarkdown(id, copyMdBtn);
+            return;
+          }
+
           const shareBtn = e.target.closest("button[data-share-item]");
           if (shareBtn) {
             e.stopPropagation();
@@ -6694,6 +6810,15 @@
                 e.preventDefault();
                 const shareBtn = target.card.querySelector(`button[data-share-item="${CSS.escape(target.id)}"]`);
                 copyShareLink(target.id, null, shareBtn);
+              }
+              return;
+            }
+            if (key === "m") {
+              const target = getActiveKbCard();
+              if (target) {
+                e.preventDefault();
+                const mdBtn = target.card.querySelector(`button[data-copy-md="${CSS.escape(target.id)}"]`);
+                copyCardMarkdown(target.id, mdBtn);
               }
             }
           }

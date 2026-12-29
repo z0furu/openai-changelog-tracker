@@ -67,3 +67,14 @@
   3. **快捷鍵說明彈窗（`#shortcutsOverlay`、`initShortcutsModal`）**：於桌機版工具列新增 `?` 按鈕（行動版 `<= 680px` 自動隱藏維持版面簡潔），並支援按 `?` 或於 `⌘K` 指令面板搜尋「快捷鍵」開啟／關閉雙欄式說明視窗；開啟與關閉時會自動避開與 `⌘K` 彈窗堆疊，並還原關閉前焦點。
 - **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：靜態 HTML ID 無重複（74 個唯一 ID）、`<style>` 大括號成對平衡（595／595）、`node --check` 與 `vm.Script` 通過內嵌 `<script>` 語法檢查；並以 Node `vm` 搭配實際 `data.json` 完成 17 項功能與邊界測試（`j`/`k` 視窗選取與邊界夾限、`x` 展開收合、`f` 收藏寫入、`o` 安全開啟與 `javascript:` 攔截、`c` 複製與文字選取讓位、`isComposing` 組字阻擋、輸入框隔離、`?` 開啟與焦點還原、`⌘K` 互斥切換、`Esc` 優先序、指令面板整合、`pointerdown` 清除外框、CapsLock 大寫 `J` 與背景點擊關閉），全數通過。
+
+---
+
+## 2026-12-29 — 新增卡片一鍵複製 Markdown 摘要與 `m` 鍵盤快捷鍵
+
+- **優化內容**：
+  1. **結構化 Markdown 摘要產生器（`buildItemMarkdown`）**：保留 `data.json` 原生項目清單、巢狀子清單與行內程式碼語法，依序輸出標題、日期、來源、狀態、版本（避免重複 `v` 前綴）、作者、標籤（自動以動態長度反引號安全跳脫含 `` ` `` 的標籤）、官方原文連結（經 `safeExternalUrl` 過濾非 `http(s)://` 協定）與中文摘要頁深層連結（僅在 `http(s):` 協定下附加，避免本機 `file://` 路徑外洩），並自動正規化 CRLF 與略過空白段落，方便直接貼至 Notion、HackMD、GitHub、Slack 或筆記工具。
+  2. **卡片頁尾複製按鈕與回饋動畫（`copyCardMarkdown`）**：於每張卡片展開頁尾 `.card-footer-actions` 新增沿用既有 `.share-card-btn` 樣式與 `#238` 彈跳勾選動畫的「複製 Markdown」按鈕（支援行動版自動換行），整合 `copyTextToClipboard` 與 Toast 通知，並妥善處理短時間連點時的計時器重置與原圖示／文字還原。
+  3. **鍵盤快捷鍵 `m` 與說明同步**：沿用既有 `j`/`k`/`x`/`f`/`c`/`o` 導覽機制與輸入框、彈窗及輸入法組字防護，支援對目前選取卡片按 `m` 直接複製 Markdown 摘要，並同步補入 `#shortcutsOverlay` 快捷鍵說明彈窗。
+- **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：靜態 HTML ID 無重複（74 個唯一 ID）、`<style>` 大括號成對平衡（595／595）、`node --check` 與 `vm.Script` 通過內嵌 `<script>` 語法檢查；以實際 `data.json` 全部 71 則內容實測 Markdown 輸出（零 `undefined`／`[object Object]`、無重複 `vv`、CLI 版本與重置作者欄位正確），並通過 `file://` 連結省略、多行標題摺疊、`V` 前綴去重、`javascript:` 過濾、反引號標籤跳脫、CRLF 正規化、空欄位略過、連點計時器重置與圖示文字還原、剪貼簿失敗提示，以及 `m` 快捷鍵防護邊界測試；`git diff --stat` 為 `index.html` 新增 125 行（0 行刪除）。
