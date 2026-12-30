@@ -1285,6 +1285,117 @@
 
     .date-sep { font-size: 0.82rem; color: var(--text-muted); }
 
+    .filter-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filter-group-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .date-preset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.77rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .date-preset-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .date-preset-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .date-preset-btn .chip-count {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .tag-search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .tag-search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 30px 0 31px;
+      font-size: 0.81rem;
+      border-radius: 9px;
+    }
+
+    .tag-search-input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    .tag-search-clear {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+    }
+
+    .tag-search-clear.visible { display: inline-flex; }
+    .tag-search-clear:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    .tag-search-empty {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      padding: 4px 2px;
+    }
+
+    @media (min-width: 681px) {
+      .chip-wrap.is-expanded {
+        max-height: 230px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+    }
+
     .chip-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -3498,6 +3609,10 @@
       padding: 0 1px;
       border-radius: 3px;
     }
+    .chip.selected .search-mark {
+      background: rgba(255, 255, 255, 0.28);
+      color: inherit;
+    }
     .search-hit-hints {
       display: flex;
       align-items: center;
@@ -3905,6 +4020,7 @@
 
         <div class="filter-group">
           <span class="filter-group-label">日期區間</span>
+          <div class="date-preset-row" id="datePresetWrap" role="group" aria-label="快速日期區間"></div>
           <div class="date-range-group">
             <input type="date" id="dateFromInput" class="input-control date-input" aria-label="起始日期" />
             <span class="date-sep">至</span>
@@ -3918,7 +4034,22 @@
         </div>
 
         <div class="filter-group">
-          <span class="filter-group-label">熱門標籤（可多選）</span>
+          <div class="filter-group-head">
+            <span class="filter-group-label">標籤篩選（可多選）</span>
+            <span class="filter-group-meta" id="tagFilterMeta"></span>
+          </div>
+          <div class="tag-search-wrap">
+            <svg class="tag-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              type="search"
+              id="tagSearchInput"
+              class="input-control tag-search-input"
+              placeholder="搜尋標籤（如 MCP、CLI、Pro、iOS）..."
+              aria-label="搜尋標籤"
+              autocomplete="off"
+            />
+            <button type="button" class="tag-search-clear" id="tagSearchClearBtn" aria-label="清除標籤搜尋">✕</button>
+          </div>
           <div class="chip-wrap" id="tagChipWrap"></div>
         </div>
 
@@ -4184,6 +4315,7 @@
         sidebarCollapsed: false,
         showEmptyDays: true,
         showAllTags: false,
+        tagSearch: "",
         filterPanelOpen: false,
         activeReaderItemId: null,
         sharedItemId: null,
@@ -4224,9 +4356,13 @@
         closeFilterBtn: document.getElementById("closeFilterBtn"),
         resetPanelFiltersBtn: document.getElementById("resetPanelFiltersBtn"),
         applyFilterBtn: document.getElementById("applyFilterBtn"),
+        datePresetWrap: document.getElementById("datePresetWrap"),
         dateFromInput: document.getElementById("dateFromInput"),
         dateToInput: document.getElementById("dateToInput"),
         statusChipWrap: document.getElementById("statusChipWrap"),
+        tagFilterMeta: document.getElementById("tagFilterMeta"),
+        tagSearchInput: document.getElementById("tagSearchInput"),
+        tagSearchClearBtn: document.getElementById("tagSearchClearBtn"),
         tagChipWrap: document.getElementById("tagChipWrap"),
         resultSummary: document.getElementById("resultSummary"),
         viewModeSwitch: document.getElementById("viewModeSwitch"),
@@ -5332,9 +5468,77 @@
         el.timelineContainer.innerHTML = html;
       }
 
-      /* ---------- Render Filter Chips Inside Drawer ---------- */
+      /* ---------- Date Range Presets & Filter Chips ---------- */
+      function shiftIsoDate(dateStr, deltaDays) {
+        const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return "";
+        const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+        dt.setUTCDate(dt.getUTCDate() + deltaDays);
+        return dt.toISOString().slice(0, 10);
+      }
+
+      function getDatePresetAnchor() {
+        const syncDate = extractDatePart(state.lastSyncedAt);
+        let newestItemDate = "";
+        for (const item of state.items) {
+          if (item && typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
+            if (item.date > newestItemDate) newestItemDate = item.date;
+          }
+        }
+        if (syncDate && newestItemDate) return syncDate >= newestItemDate ? syncDate : newestItemDate;
+        if (syncDate || newestItemDate) return syncDate || newestItemDate;
+        const nowTaipei = new Date(Date.now() + 8 * 60 * 60 * 1000);
+        return nowTaipei.toISOString().slice(0, 10);
+      }
+
+      function getDateRangePresets(anchorDate = getDatePresetAnchor()) {
+        const m = String(anchorDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return [];
+        const year = Number(m[1]);
+        const month = Number(m[2]);
+        const thisMonthStart = `${m[1]}-${m[2]}-01`;
+        const prevMonthEnd = new Date(Date.UTC(year, month - 1, 0)).toISOString().slice(0, 10);
+        const prevMonthStart = new Date(Date.UTC(year, month - 2, 1)).toISOString().slice(0, 10);
+        return [
+          { key: "last7", label: "近 7 天", from: shiftIsoDate(anchorDate, -6), to: anchorDate },
+          { key: "last14", label: "近 14 天", from: shiftIsoDate(anchorDate, -13), to: anchorDate },
+          { key: "thisMonth", label: "本月", from: thisMonthStart, to: anchorDate },
+          { key: "lastMonth", label: "上月", from: prevMonthStart, to: prevMonthEnd },
+        ];
+      }
+
+      function renderDatePresets(scopedItems) {
+        if (!el.datePresetWrap) return;
+        const presets = getDateRangePresets();
+        el.datePresetWrap.innerHTML = presets
+          .map((p) => {
+            const count = scopedItems.reduce(
+              (acc, item) => (item.date >= p.from && item.date <= p.to ? acc + 1 : acc),
+              0
+            );
+            const selected = !state.selectedDay && state.dateFrom === p.from && state.dateTo === p.to;
+            return `
+              <button
+                type="button"
+                class="date-preset-btn ${selected ? "selected" : ""}"
+                data-date-preset="${escapeHtml(p.key)}"
+                data-from="${escapeHtml(p.from)}"
+                data-to="${escapeHtml(p.to)}"
+                aria-pressed="${selected}"
+                title="${escapeHtml(`${p.from} ~ ${p.to}`)}"
+              >
+                <span>${escapeHtml(p.label)}</span>
+                <span class="chip-count">${count}</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
       function renderFilterChips(filteredCount) {
         const scoped = getSourceScopedItems();
+        renderDatePresets(scoped);
+
         const statusCounts = new Map();
         const tagCounts = new Map();
 
@@ -5350,7 +5554,7 @@
           .map((s) => {
             const selected = state.selectedStatuses.has(s);
             return `
-              <button type="button" class="chip ${selected ? "selected" : ""}" data-status="${escapeHtml(s)}">
+              <button type="button" class="chip ${selected ? "selected" : ""}" data-status="${escapeHtml(s)}" aria-pressed="${selected}">
                 <span>${escapeHtml(s)}</span>
                 <span class="chip-count">${statusCounts.get(s) || 0}</span>
               </button>
@@ -5361,29 +5565,63 @@
         const sortedTags = Array.from(tagCounts.entries()).sort(
           (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
         );
-        const visibleTags = state.showAllTags ? sortedTags : sortedTags.slice(0, INITIAL_TAG_LIMIT);
+        const rawTagQuery = state.tagSearch.trim();
+        const tagQuery = rawTagQuery.toLowerCase();
 
-        let tagHtml = visibleTags
-          .map(([tag, cnt]) => {
-            const selected = state.selectedTags.has(tag);
-            return `
-              <button type="button" class="chip ${selected ? "selected" : ""}" data-tag="${escapeHtml(tag)}">
-                <span>${escapeHtml(tag)}</span>
-                <span class="chip-count">${cnt}</span>
-              </button>
-            `;
-          })
-          .join("");
+        let visibleTags;
+        if (tagQuery) {
+          visibleTags = sortedTags.filter(([tag]) => tag.toLowerCase().includes(tagQuery));
+        } else if (state.showAllTags) {
+          visibleTags = sortedTags;
+        } else {
+          const topTags = sortedTags.slice(0, INITIAL_TAG_LIMIT);
+          const topSet = new Set(topTags.map(([tag]) => tag));
+          const extraSelected = sortedTags.filter(
+            ([tag]) => state.selectedTags.has(tag) && !topSet.has(tag)
+          );
+          visibleTags = [...extraSelected, ...topTags];
+        }
 
-        if (sortedTags.length > INITIAL_TAG_LIMIT) {
-          const rest = sortedTags.length - INITIAL_TAG_LIMIT;
+        if (el.tagFilterMeta) {
+          const selectedSuffix = state.selectedTags.size > 0 ? `・已選 ${state.selectedTags.size}` : "";
+          el.tagFilterMeta.textContent = tagQuery
+            ? `符合 ${visibleTags.length} / ${sortedTags.length} 個${selectedSuffix}`
+            : `共 ${sortedTags.length} 個標籤${selectedSuffix}`;
+        }
+
+        let tagHtml;
+        if (tagQuery && visibleTags.length === 0) {
+          tagHtml = `<span class="tag-search-empty">找不到符合「${escapeHtml(rawTagQuery)}」的標籤</span>`;
+        } else {
+          tagHtml = visibleTags
+            .map(([tag, cnt]) => {
+              const selected = state.selectedTags.has(tag);
+              return `
+                <button type="button" class="chip ${selected ? "selected" : ""}" data-tag="${escapeHtml(tag)}" aria-pressed="${selected}">
+                  <span>${highlightPlainText(tag, rawTagQuery)}</span>
+                  <span class="chip-count">${cnt}</span>
+                </button>
+              `;
+            })
+            .join("");
+        }
+
+        if (!tagQuery && sortedTags.length > visibleTags.length) {
+          const rest = sortedTags.length - visibleTags.length;
           tagHtml += `
             <button type="button" class="tag-expand-btn" id="toggleAllTagsBtn">
-              ${state.showAllTags ? "收合標籤" : `+${rest} 更多`}
+              +${rest} 更多
+            </button>
+          `;
+        } else if (!tagQuery && state.showAllTags && sortedTags.length > INITIAL_TAG_LIMIT) {
+          tagHtml += `
+            <button type="button" class="tag-expand-btn" id="toggleAllTagsBtn">
+              收合標籤
             </button>
           `;
         }
 
+        el.tagChipWrap.classList.toggle("is-expanded", state.showAllTags && !tagQuery);
         el.tagChipWrap.innerHTML = tagHtml;
 
         const advCount = getAdvancedFilterCount();
@@ -6256,10 +6494,13 @@
         state.dateTo = "";
         state.selectedStatuses.clear();
         state.selectedTags.clear();
+        state.tagSearch = "";
         el.searchInput.value = "";
         el.searchClearBtn.classList.remove("visible");
         el.dateFromInput.value = "";
         el.dateToInput.value = "";
+        if (el.tagSearchInput) el.tagSearchInput.value = "";
+        if (el.tagSearchClearBtn) el.tagSearchClearBtn.classList.remove("visible");
         updateFavoritesUI();
         renderAll();
       }
@@ -6310,8 +6551,11 @@
           state.dateTo = "";
           state.selectedStatuses.clear();
           state.selectedTags.clear();
+          state.tagSearch = "";
           el.dateFromInput.value = "";
           el.dateToInput.value = "";
+          if (el.tagSearchInput) el.tagSearchInput.value = "";
+          if (el.tagSearchClearBtn) el.tagSearchClearBtn.classList.remove("visible");
           renderAll();
         });
 
@@ -6365,17 +6609,63 @@
           renderAll();
         });
 
+        if (el.datePresetWrap) {
+          el.datePresetWrap.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-date-preset]");
+            if (!btn) return;
+            exitSharedFocusMode();
+            const from = btn.getAttribute("data-from") || "";
+            const to = btn.getAttribute("data-to") || "";
+            const isSame = !state.selectedDay && state.dateFrom === from && state.dateTo === to;
+            state.selectedDay = null;
+            if (isSame) {
+              state.dateFrom = "";
+              state.dateTo = "";
+            } else {
+              state.dateFrom = from;
+              state.dateTo = to;
+            }
+            el.dateFromInput.value = state.dateFrom;
+            el.dateToInput.value = state.dateTo;
+            renderAll();
+          });
+        }
+
         el.dateFromInput.addEventListener("change", (e) => {
+          exitSharedFocusMode();
           state.dateFrom = e.target.value;
           state.selectedDay = null;
           renderAll();
         });
 
         el.dateToInput.addEventListener("change", (e) => {
+          exitSharedFocusMode();
           state.dateTo = e.target.value;
           state.selectedDay = null;
           renderAll();
         });
+
+        if (el.tagSearchInput) {
+          el.tagSearchInput.addEventListener("input", (e) => {
+            state.tagSearch = e.target.value;
+            if (el.tagSearchClearBtn) {
+              el.tagSearchClearBtn.classList.toggle("visible", state.tagSearch.length > 0);
+            }
+            renderFilterChips(getFilteredItems().length);
+          });
+        }
+
+        if (el.tagSearchClearBtn) {
+          el.tagSearchClearBtn.addEventListener("click", () => {
+            state.tagSearch = "";
+            if (el.tagSearchInput) {
+              el.tagSearchInput.value = "";
+              el.tagSearchInput.focus();
+            }
+            el.tagSearchClearBtn.classList.remove("visible");
+            renderFilterChips(getFilteredItems().length);
+          });
+        }
 
         el.toggleExpandAllBtn.addEventListener("click", () => {
           const filtered = getFilteredItems();
@@ -6732,6 +7022,13 @@
             return;
           }
           if (e.key === "Escape") {
+            if (el.tagSearchInput && document.activeElement === el.tagSearchInput && state.tagSearch) {
+              state.tagSearch = "";
+              el.tagSearchInput.value = "";
+              if (el.tagSearchClearBtn) el.tagSearchClearBtn.classList.remove("visible");
+              renderFilterChips(getFilteredItems().length);
+              return;
+            }
             const hadShortcuts = el.shortcutsOverlay && el.shortcutsOverlay.classList.contains("open");
             const hadOverlay =
               hadShortcuts ||

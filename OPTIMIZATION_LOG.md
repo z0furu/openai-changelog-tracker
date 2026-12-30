@@ -78,3 +78,14 @@
   3. **鍵盤快捷鍵 `m` 與說明同步**：沿用既有 `j`/`k`/`x`/`f`/`c`/`o` 導覽機制與輸入框、彈窗及輸入法組字防護，支援對目前選取卡片按 `m` 直接複製 Markdown 摘要，並同步補入 `#shortcutsOverlay` 快捷鍵說明彈窗。
 - **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：靜態 HTML ID 無重複（74 個唯一 ID）、`<style>` 大括號成對平衡（595／595）、`node --check` 與 `vm.Script` 通過內嵌 `<script>` 語法檢查；以實際 `data.json` 全部 71 則內容實測 Markdown 輸出（零 `undefined`／`[object Object]`、無重複 `vv`、CLI 版本與重置作者欄位正確），並通過 `file://` 連結省略、多行標題摺疊、`V` 前綴去重、`javascript:` 過濾、反引號標籤跳脫、CRLF 正規化、空欄位略過、連點計時器重置與圖示文字還原、剪貼簿失敗提示，以及 `m` 快捷鍵防護邊界測試；`git diff --stat` 為 `index.html` 新增 125 行（0 行刪除）。
+
+---
+
+## 2026-12-30 — 強化進階篩選面板：快速日期區間膠囊與標籤即時搜尋
+
+- **優化內容**：
+  1. **快速日期區間膠囊（`shiftIsoDate`、`getDatePresetAnchor`、`getDateRangePresets`、`renderDatePresets`）**：於進階篩選面板的「日期區間」新增「近 7 天」、「近 14 天」、「本月」、「上月」四組一鍵膠囊按鈕，以純 UTC 日期運算避免跨時區誤差（正確處理跨年與閏年 2 月），錨定於 `last_synced_at` 與最新文章日期較新者（無資料時回退 UTC+8 今日），並即時顯示當前來源分頁下的筆數（套用 `tabular-nums`）；支援再次點擊取消選取，與單日時間軸及手動日期欄位雙向同步（`aria-pressed` 狀態與共用連結檢視退出防護）。
+  2. **標籤即時搜尋與已選標籤置頂保留（`#tagSearchInput`、`#tagFilterMeta`、`#tagSearchClearBtn`）**：針對目前已達 155 個的唯一標籤清單新增緊湊搜尋輸入框與標籤計數摘要，輸入後立即橫跨全部標籤進行不分大小寫篩選並以既有 `highlightPlainText` 安全標示命中片段（補充 `.chip.selected .search-mark` 確保選取狀態淺／深色主題對比清晰）；未搜尋且未展開時會將已選取的冷門標籤置頂保留並準確換算剩餘 `+N 更多` 數量，同時於桌機版展開狀態加上適度高度捲動上限（行動版維持單層底部抽屜捲動）。
+  3. **鍵盤與重設互動整合**：於 `#tagSearchInput` 按 `Esc` 會先清空標籤搜尋（再按一次才關閉篩選面板），「重設全部」與頂層清除篩選皆同步清空標籤搜尋，並為狀態／標籤／日期膠囊補齊 `aria-pressed` 無障礙屬性。
+- **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：靜態 HTML ID 無重複（78 個唯一 ID）、`<style>` 大括號成對平衡（613／613）、`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；以今日實際 `data.json`（72 則內容、155 個唯一標籤）實測跨年／閏年日期換算、四組快速區間筆數（近 7 天 4 則、近 14 天 13 則、本月 53 則、上月 19 則）、來源分頁統計、單日覆寫狀態、冷門已選標籤（`Usage Limits`）置頂與 `+142 更多` 計數、展開／收合切換、`mcp` 關鍵字螢光標示、XSS（`<img src=x onerror=alert(1)>`）跳脫及正規表達式特殊字元 `(CLI` 邊界測試，全數通過。
