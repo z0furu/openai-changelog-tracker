@@ -1,50 +1,59 @@
 {
   "status": {
-    "etag": "W/\"25f8a4042fd63c15c18ff5dae724c47d71658d67f6e23d214da09b832d515672\"",
+    "etag": "W/\"92f1a0fe63329338b443c4efe0c4c08a59379f52a8f2290a5640a9fe1f184ef3\"",
     "body": {
       "data": {
         "latest_reset": {
-          "id": "2137338978378641753",
+          "id": "observed-2137685978311720999",
           "reset_type": "regular",
-          "announced_at": "2026-12-28T00:04:56.000Z",
-          "text": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
+          "announced_at": "2026-12-29T00:00:00.000Z",
+          "text": "Codex usage limits have been reset. Check your limits.",
           "source": {
-            "type": "x_post",
-            "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2137338978378641753"
+            "type": "observed",
+            "url": "https://x.com/thsottiaux/status/2137685978311720999"
           }
         },
         "scheduled_reset": {
-          "id": "2137685978311720999",
+          "id": "2137714741552595054",
           "status": "scheduled",
           "reset_type": "regular",
-          "announced_at": "2026-12-28T23:03:48.000Z",
-          "scheduled_for": "2026-12-29T00:00:00.000Z",
-          "text": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",
+          "announced_at": "2026-12-29T00:58:05.000Z",
+          "scheduled_for": "2026-12-30T08:00:00.000Z",
+          "text": "@mgeorgi We will reset again tomorrow",
           "source": {
             "type": "x_post",
             "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2137685978311720999"
+            "url": "https://x.com/thsottiaux/status/2137714741552595054"
           }
         },
         "active_watch": null,
         "stats": {
-          "total": 81,
-          "last_reset_at": "2026-12-28T00:04:56.000Z",
+          "total": 82,
+          "last_reset_at": "2026-12-29T00:00:00.000Z",
           "days_since_last": 1,
           "avg_interval_days": 5.8
         }
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-29T00:49:12.410Z"
+        "generated_at": "2026-12-30T00:49:31.010Z"
       }
     }
   },
   "resets?limit=50": {
-    "etag": "W/\"a9f5123e6d62b403d68efd4c84281456a791b57feef8c962a64919ca51c69403\"",
+    "etag": "W/\"ff13e2c688474e04ef8f9effe9debc0dcb056863413e42dbd9c94e668b22aa7e\"",
     "body": {
       "data": [
+        {
+          "id": "observed-2137685978311720999",
+          "reset_type": "regular",
+          "announced_at": "2026-12-29T00:00:00.000Z",
+          "text": "Codex usage limits have been reset. Check your limits.",
+          "source": {
+            "type": "observed",
+            "url": "https://x.com/thsottiaux/status/2137685978311720999"
+          }
+        },
         {
           "id": "2137338978378641753",
           "reset_type": "regular",
@@ -577,26 +586,15 @@
             "author": "thsottiaux",
             "url": "https://x.com/thsottiaux/status/2077114635308986427"
           }
-        },
-        {
-          "id": "2076735790567338203",
-          "reset_type": "regular",
-          "announced_at": "2026-07-13T18:29:31.000Z",
-          "text": "Thank you to the 7M active users who are now using Codex and ChatGPT Work.\n\nWe have added a banked reset to everyone's account to celebrate the milestone. You can apply the reset in the desktop app or on web and it will replenish the weekly usage for you.\n\nHave fun out there.",
-          "source": {
-            "type": "x_post",
-            "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2076735790567338203"
-          }
         }
       ],
       "pagination": {
         "has_more": true,
-        "next_cursor": "eyJ2IjoxLCJvcmRlciI6ImRlc2MiLCJhbm5vdW5jZWRfYXQiOiIyMDI2LTA3LTEzVDE4OjI5OjMxLjAwMFoiLCJpZCI6IjIwNzY3MzU3OTA1NjczMzgyMDMiLCJmcm9tIjpudWxsLCJ0byI6bnVsbH0"
+        "next_cursor": "eyJ2IjoxLCJvcmRlciI6ImRlc2MiLCJhbm5vdW5jZWRfYXQiOiIyMDI2LTA3LTE0VDE5OjM0OjU0LjAwMFoiLCJpZCI6IjIwNzcxMTQ2MzUzMDg5ODY0MjciLCJmcm9tIjpudWxsLCJ0byI6bnVsbH0"
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-29T00:50:08.759Z"
+        "generated_at": "2026-12-30T00:50:08.159Z"
       }
     }
   }

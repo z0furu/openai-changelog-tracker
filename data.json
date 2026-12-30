@@ -1,28 +1,48 @@
 {
-  "last_synced_at": "2026-12-29T08:50:08+08:00",
+  "last_synced_at": "2026-12-30T08:50:08+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
   "tracked_since": "2026-11-16",
   "reset_stats": {
-    "total": 81,
-    "last_reset_at": "2026-12-28T00:04:56.000Z",
+    "total": 82,
+    "last_reset_at": "2026-12-29T00:00:00.000Z",
     "last_reset_type": "regular",
-    "last_reset_text": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
-    "last_reset_url": "https://x.com/thsottiaux/status/2137338978378641753",
+    "last_reset_text": "Codex usage limits have been reset. Check your limits.",
+    "last_reset_url": "https://x.com/thsottiaux/status/2137685978311720999",
     "days_since_last": 1,
     "avg_interval_days": 5.8,
     "scheduled_reset": {
-      "id": "2137685978311720999",
+      "id": "2137714741552595054",
       "reset_type": "regular",
-      "announced_at": "2026-12-28T23:03:48.000Z",
-      "scheduled_for": "2026-12-29T00:00:00.000Z",
-      "text": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",
-      "url": "https://x.com/thsottiaux/status/2137685978311720999"
+      "announced_at": "2026-12-29T00:58:05.000Z",
+      "scheduled_for": "2026-12-30T08:00:00.000Z",
+      "text": "@mgeorgi We will reset again tomorrow",
+      "url": "https://x.com/thsottiaux/status/2137714741552595054"
     },
-    "checked_at": "2026-12-29T08:50:08+08:00"
+    "checked_at": "2026-12-30T08:50:08+08:00"
   },
   "items": [
+    {
+      "id": "reset-observed-2137685978311720999",
+      "source": "codex-resets",
+      "date": "2026-12-29",
+      "title": "Codex 一般重置｜2026-12-29",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "Usage Limits"
+      ],
+      "summary": "Codex 的使用額度（usage limits）已完成一次「一般重置」（regular），公告時間為 2026-12-29 08:00（UTC+8）。符合資格的帳號會自動套用，先前因額度用盡而受阻的工作可望恢復。原文僅有一句「Codex usage limits have been reset. Check your limits.」，未說明重置原因或具體額度數字。",
+      "mechanism": "- **重置類型**：一般重置（regular），會自動套用至符合資格的帳號。\n- **與預存重置的差異**：預存重置（banked）通常需在期限內手動兌換或領取，本次不屬於此類。\n- **公告時間**：2026-12-29 08:00（UTC+8）。\n- **資訊來源**：Codex Resets API（codex-resets.com）彙整的社群觀測紀錄，並附有 X 貼文連結。\n- **原文未涵蓋的範圍**：未說明重置的是哪一種額度時間窗、各方案的額度數字、重置原因，以及後續重置週期是否改變。實際狀態請以帳號內顯示的額度為準。",
+      "plans": "原文未列出適用方案，僅能確認對象為符合資格的 Codex 帳號。依公告性質推斷，主要影響受 Codex 使用額度限制的 ChatGPT 方案使用者；Free、Plus、Pro、Business、Enterprise、Edu 等個別方案是否納入，以及 API 計費用量是否相關，原文皆未說明。",
+      "setup": "- **啟用方式**：自動生效，背景說明未要求手動兌換，原文也未提及需要升級版本或修改設定檔。\n- **建議動作**：依公告提示查看 Codex 的用量資訊，確認剩餘額度與下次重置時間；使用 Codex CLI 時，可在互動介面輸入 `/status` 查看（此指令為補充資訊，非原文內容）。\n- **若額度未更新**：可稍後重新整理或重新登入再確認；仍有異常時，請查閱 OpenAI 官方說明文件或聯絡客服，並參考來源貼文是否有後續補充。",
+      "url": "https://x.com/thsottiaux/status/2137685978311720999",
+      "author": "Codex Resets",
+      "category": "regular"
+    },
     {
       "id": "reset-2137338978378641753",
       "source": "codex-resets",
