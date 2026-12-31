@@ -1,49 +1,49 @@
 {
   "status": {
-    "etag": "W/\"92f1a0fe63329338b443c4efe0c4c08a59379f52a8f2290a5640a9fe1f184ef3\"",
+    "etag": "W/\"f2c6afbb939ffd4825b3475e77469d1289c13637166f09b4be0a69fdeb0a080d\"",
     "body": {
       "data": {
         "latest_reset": {
-          "id": "observed-2137685978311720999",
+          "id": "2138086935554113935",
           "reset_type": "regular",
-          "announced_at": "2026-12-29T00:00:00.000Z",
-          "text": "Codex usage limits have been reset. Check your limits.",
-          "source": {
-            "type": "observed",
-            "url": "https://x.com/thsottiaux/status/2137685978311720999"
-          }
-        },
-        "scheduled_reset": {
-          "id": "2137714741552595054",
-          "status": "scheduled",
-          "reset_type": "regular",
-          "announced_at": "2026-12-29T00:58:05.000Z",
-          "scheduled_for": "2026-12-30T08:00:00.000Z",
-          "text": "@mgeorgi We will reset again tomorrow",
+          "announced_at": "2026-12-30T01:37:03.000Z",
+          "text": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all. https://t.co/y5lmYA8Vbw",
           "source": {
             "type": "x_post",
             "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2137714741552595054"
+            "url": "https://x.com/thsottiaux/status/2138086935554113935"
           }
         },
+        "scheduled_reset": null,
         "active_watch": null,
         "stats": {
-          "total": 82,
-          "last_reset_at": "2026-12-29T00:00:00.000Z",
+          "total": 83,
+          "last_reset_at": "2026-12-30T01:37:03.000Z",
           "days_since_last": 1,
-          "avg_interval_days": 5.8
+          "avg_interval_days": 5.7
         }
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-30T00:49:31.010Z"
+        "generated_at": "2026-12-31T00:50:01.699Z"
       }
     }
   },
   "resets?limit=50": {
-    "etag": "W/\"ff13e2c688474e04ef8f9effe9debc0dcb056863413e42dbd9c94e668b22aa7e\"",
+    "etag": "W/\"b09e8673609b90383c2104832671e639d70a5c627978600aa9455c885080dcb8\"",
     "body": {
       "data": [
+        {
+          "id": "2138086935554113935",
+          "reset_type": "regular",
+          "announced_at": "2026-12-30T01:37:03.000Z",
+          "text": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all. https://t.co/y5lmYA8Vbw",
+          "source": {
+            "type": "x_post",
+            "author": "thsottiaux",
+            "url": "https://x.com/thsottiaux/status/2138086935554113935"
+          }
+        },
         {
           "id": "observed-2137685978311720999",
           "reset_type": "regular",
@@ -575,26 +575,15 @@
             "author": "thsottiaux",
             "url": "https://x.com/thsottiaux/status/2077607697487188198"
           }
-        },
-        {
-          "id": "2077114635308986427",
-          "reset_type": "regular",
-          "announced_at": "2026-07-14T19:34:54.000Z",
-          "text": "Hello. We have reached 8M active users across Codex and ChatGPT Work.\n\nWe are once again resetting the usage limits for all. And we continue to not have the 5h rate limit as well, allowing everyone to explore the boundaries of GPT-5.6 Sol and discover how ambitious you can be. https://t.co/pKunziOGRm",
-          "source": {
-            "type": "x_post",
-            "author": "thsottiaux",
-            "url": "https://x.com/thsottiaux/status/2077114635308986427"
-          }
         }
       ],
       "pagination": {
         "has_more": true,
-        "next_cursor": "eyJ2IjoxLCJvcmRlciI6ImRlc2MiLCJhbm5vdW5jZWRfYXQiOiIyMDI2LTA3LTE0VDE5OjM0OjU0LjAwMFoiLCJpZCI6IjIwNzcxMTQ2MzUzMDg5ODY0MjciLCJmcm9tIjpudWxsLCJ0byI6bnVsbH0"
+        "next_cursor": "eyJ2IjoxLCJvcmRlciI6ImRlc2MiLCJhbm5vdW5jZWRfYXQiOiIyMDI2LTA3LTE2VDA0OjE0OjA5LjAwMFoiLCJpZCI6IjIwNzc2MDc2OTc0ODcxODgxOTgiLCJmcm9tIjpudWxsLCJ0byI6bnVsbH0"
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-30T00:50:08.159Z"
+        "generated_at": "2026-12-31T00:50:08.658Z"
       }
     }
   }
