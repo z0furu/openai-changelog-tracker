@@ -110,6 +110,11 @@
       --src-resets-fg: #92400e;
       --src-resets-bd: #f6d58e;
 
+      --ov-chatgpt: #10a37f;
+      --ov-codex: #0284c7;
+      --ov-cli: #4f46e5;
+      --ov-resets: #d97706;
+
       --shadow-xs: 0 1px 2px rgba(27, 25, 23, 0.04);
       --shadow-sm: 0 2px 8px rgba(27, 25, 23, 0.05);
       --shadow-md: 0 10px 28px rgba(27, 25, 23, 0.08);
@@ -211,6 +216,11 @@
       --src-resets-bg: rgba(245, 158, 11, 0.16);
       --src-resets-fg: #fbbf24;
       --src-resets-bd: rgba(245, 158, 11, 0.36);
+
+      --ov-chatgpt: #34d399;
+      --ov-codex: #38bdf8;
+      --ov-cli: #818cf8;
+      --ov-resets: #fbbf24;
 
       --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.32);
@@ -3817,6 +3827,356 @@
       .shortcuts-kbd-btn { display: none; }
     }
 
+    /* All-Sources 30-Day Activity Overview Dashboard */
+    .overview-dashboard-card {
+      background: var(--bg-surface);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .overview-dashboard-card.is-collapsed {
+      padding: 12px 16px;
+      gap: 0;
+    }
+    .overview-dashboard-card.is-collapsed .ov-body {
+      display: none;
+    }
+    .ov-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ov-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .ov-dash-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .ov-dash-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+      flex-shrink: 0;
+    }
+    .ov-total-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+    }
+    .ov-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ov-head-meta {
+      display: none;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .overview-dashboard-card.is-collapsed .ov-head-meta {
+      display: inline;
+    }
+    .ov-head-meta strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .ov-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .ov-toggle-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .ov-toggle-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .ov-toggle-btn svg {
+      transition: transform 0.2s ease;
+    }
+    .overview-dashboard-card.is-collapsed .ov-toggle-btn svg {
+      transform: rotate(-90deg);
+    }
+    .ov-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ov-chart-wrap {
+      background: color-mix(in srgb, var(--bg-subtle) 72%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px 8px;
+    }
+    .ov-chart-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 20px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .ov-chart-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .ov-hover-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      min-height: 18px;
+    }
+    .ov-hover-readout strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .ov-readout-src {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+    }
+    .ov-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ov-dot-chatgpt-release-notes { background: var(--ov-chatgpt); }
+    .ov-dot-codex-changelog { background: var(--ov-codex); }
+    .ov-dot-codex-cli-changelog { background: var(--ov-cli); }
+    .ov-dot-codex-resets { background: var(--ov-resets); }
+    .ov-chart-bars {
+      display: grid;
+      grid-template-columns: repeat(30, minmax(0, 1fr));
+      gap: 3px;
+      height: 66px;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+    }
+    .ov-bar-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      margin: 0;
+      padding: 4px 0 0;
+      background: transparent;
+      border-radius: 5px 5px 2px 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .ov-bar-btn:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .ov-bar-btn.is-selected {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      box-shadow: inset 0 0 0 1.5px var(--accent);
+    }
+    .ov-bar-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .ov-bar-stack {
+      width: 100%;
+      max-width: 11px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 1px;
+      border-radius: 3px 3px 2px 2px;
+      overflow: hidden;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .ov-bar-btn:hover .ov-bar-stack,
+    .ov-bar-btn.is-selected .ov-bar-stack {
+      filter: brightness(1.06);
+    }
+    .ov-bar-seg {
+      display: block;
+      width: 100%;
+      min-height: 2px;
+    }
+    .ov-seg-chatgpt-release-notes { background: var(--ov-chatgpt); }
+    .ov-seg-codex-changelog { background: var(--ov-codex); }
+    .ov-seg-codex-cli-changelog { background: var(--ov-cli); }
+    .ov-seg-codex-resets { background: var(--ov-resets); }
+    .ov-bar-empty {
+      width: 100%;
+      max-width: 9px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border-strong);
+      opacity: 0.52;
+      transition: opacity 0.14s ease, background 0.14s ease;
+    }
+    .ov-bar-btn:hover .ov-bar-empty,
+    .ov-bar-btn.is-selected .ov-bar-empty {
+      opacity: 0.95;
+      background: var(--accent);
+    }
+    .ov-chart-axis {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 5px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+    .ov-source-section {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ov-ratio-bar {
+      display: flex;
+      gap: 2px;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+    .ov-ratio-seg {
+      display: block;
+      height: 100%;
+      min-width: 3px;
+    }
+    .ov-source-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .ov-src-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .ov-src-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .ov-src-pill[data-ov-source="chatgpt-release-notes"]:hover {
+      border-color: var(--src-chatgpt-bd);
+      background: color-mix(in srgb, var(--src-chatgpt-bg) 55%, var(--bg-surface));
+      color: var(--src-chatgpt-fg);
+    }
+    .ov-src-pill[data-ov-source="codex-changelog"]:hover {
+      border-color: var(--src-codex-bd);
+      background: color-mix(in srgb, var(--src-codex-bg) 55%, var(--bg-surface));
+      color: var(--src-codex-fg);
+    }
+    .ov-src-pill[data-ov-source="codex-cli-changelog"]:hover {
+      border-color: var(--src-cli-bd);
+      background: color-mix(in srgb, var(--src-cli-bg) 55%, var(--bg-surface));
+      color: var(--src-cli-fg);
+    }
+    .ov-src-pill[data-ov-source="codex-resets"]:hover {
+      border-color: var(--src-resets-bd);
+      background: color-mix(in srgb, var(--src-resets-bg) 55%, var(--bg-surface));
+      color: var(--src-resets-fg);
+    }
+    .ov-src-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .ov-src-pill-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ov-src-pill-stat {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 680px) {
+      .overview-dashboard-card { padding: 13px 12px; gap: 11px; }
+      .overview-dashboard-card.is-collapsed { padding: 11px 12px; }
+      .ov-chart-wrap { padding: 9px 8px 7px; }
+      .ov-chart-hint { display: none; }
+      .ov-chart-bars { gap: 2px; height: 58px; }
+      .ov-source-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .ov-src-pill { padding: 6px 8px; font-size: 0.72rem; }
+      .overview-dashboard-card.is-collapsed .ov-head-meta,
+      .ov-head-meta { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -4288,6 +4648,20 @@
       const SIDEBAR_STORAGE_KEY = "openai-changelog-sidebar-collapsed";
       const VIEW_MODE_STORAGE_KEY = "openai-changelog-view-mode";
       const CLI_PM_STORAGE_KEY = "openai-changelog-cli-pm";
+      const OVERVIEW_COLLAPSED_STORAGE_KEY = "openai-changelog-overview-collapsed";
+      const OVERVIEW_DAYS = 30;
+      const OVERVIEW_SOURCE_ORDER = [
+        "chatgpt-release-notes",
+        "codex-changelog",
+        "codex-cli-changelog",
+        "codex-resets",
+      ];
+      const OVERVIEW_SHORT_SOURCE_MAP = {
+        "chatgpt-release-notes": "ChatGPT",
+        "codex-changelog": "Codex",
+        "codex-cli-changelog": "CLI",
+        "codex-resets": "重置",
+      };
       const CLI_COMMANDS = {
         npm: { label: "npm", cmd: "npm install -g @openai/codex@latest" },
         brew: { label: "Homebrew", cmd: "brew upgrade codex" },
@@ -4312,6 +4686,7 @@
         onlyFavorites: false,
         viewMode: "standard",
         cliInstallManager: "npm",
+        overviewCollapsed: false,
         sidebarCollapsed: false,
         showEmptyDays: true,
         showAllTags: false,
@@ -4473,6 +4848,12 @@
           if (saved && Object.prototype.hasOwnProperty.call(CLI_COMMANDS, saved)) {
             state.cliInstallManager = saved;
           }
+        } catch (_) {}
+      }
+
+      function initOverviewDashboard() {
+        try {
+          state.overviewCollapsed = localStorage.getItem(OVERVIEW_COLLAPSED_STORAGE_KEY) === "1";
         } catch (_) {}
       }
 
@@ -6098,9 +6479,234 @@
         });
       }
 
+      /* ---------- All-Sources 30-Day Activity Overview Dashboard ---------- */
+      let lastOverviewStats = null;
+
+      function computeOverviewStats(items, anchorDate = getDatePresetAnchor()) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(anchorDate || ""))) return null;
+        const days = [];
+        for (let i = OVERVIEW_DAYS - 1; i >= 0; i--) {
+          days.push(shiftIsoDate(anchorDate, -i));
+        }
+        const dayMap = new Map();
+        for (const d of days) {
+          dayMap.set(d, {
+            date: d,
+            total: 0,
+            bySource: {
+              "chatgpt-release-notes": 0,
+              "codex-changelog": 0,
+              "codex-cli-changelog": 0,
+              "codex-resets": 0,
+            },
+          });
+        }
+        const sourceTotals = {
+          "chatgpt-release-notes": 0,
+          "codex-changelog": 0,
+          "codex-cli-changelog": 0,
+          "codex-resets": 0,
+        };
+
+        for (const item of items) {
+          const src = getItemSource(item);
+          if (src in sourceTotals) sourceTotals[src] += 1;
+          if (item && typeof item.date === "string" && dayMap.has(item.date)) {
+            const bucket = dayMap.get(item.date);
+            bucket.total += 1;
+            if (src in bucket.bySource) bucket.bySource[src] += 1;
+          }
+        }
+
+        let total30 = 0;
+        let activeDays = 0;
+        let maxCount = 0;
+        let peakDay = null;
+        for (const d of days) {
+          const bucket = dayMap.get(d);
+          total30 += bucket.total;
+          if (bucket.total > 0) activeDays += 1;
+          if (bucket.total > maxCount || (bucket.total > 0 && bucket.total === maxCount && (!peakDay || bucket.date > peakDay.date))) {
+            maxCount = bucket.total;
+            peakDay = bucket;
+          }
+        }
+
+        return {
+          anchorDate,
+          days,
+          dayMap,
+          sourceTotals,
+          totalAll: items.length,
+          total30,
+          activeDays,
+          maxCount: Math.max(1, maxCount),
+          peakDay,
+        };
+      }
+
+      function formatOverviewReadoutHtml(dayBucket, stats) {
+        if (!stats) return "";
+        if (dayBucket) {
+          const shortDate = `${dayBucket.date.slice(5).replace("-", "/")} ${formatWeekdayShort(dayBucket.date)}`;
+          if (dayBucket.total === 0) {
+            return `<strong>${escapeHtml(shortDate)}</strong>・無新更新`;
+          }
+          const parts = OVERVIEW_SOURCE_ORDER.filter((src) => dayBucket.bySource[src] > 0).map(
+            (src) =>
+              `<span class="ov-readout-src"><span class="ov-dot ov-dot-${escapeHtml(src)}" aria-hidden="true"></span>${escapeHtml(OVERVIEW_SHORT_SOURCE_MAP[src] || src)} ${dayBucket.bySource[src]}</span>`
+          );
+          return `<strong>${escapeHtml(shortDate)}</strong>・共 <strong>${dayBucket.total}</strong> 則${parts.length ? `・${parts.join("")}` : ""}`;
+        }
+        if (state.selectedDay && stats.dayMap.has(state.selectedDay)) {
+          return formatOverviewReadoutHtml(stats.dayMap.get(state.selectedDay), stats);
+        }
+        if (stats.total30 === 0) {
+          return `近 ${OVERVIEW_DAYS} 天暫無更新紀錄`;
+        }
+        const peakShort = stats.peakDay ? stats.peakDay.date.slice(5).replace("-", "/") : "--";
+        return `活躍 <strong>${stats.activeDays}/${OVERVIEW_DAYS}</strong> 天・高峰 <strong>${escapeHtml(peakShort)}</strong>（${stats.peakDay ? stats.peakDay.total : 0} 則）`;
+      }
+
+      function renderOverviewDashboard() {
+        const shouldShow =
+          state.selectedSource === "all" &&
+          !state.sharedItemId &&
+          !state.onlyFavorites &&
+          !state.search.trim() &&
+          !state.dateFrom &&
+          !state.dateTo &&
+          state.selectedStatuses.size === 0 &&
+          state.selectedTags.size === 0 &&
+          state.items.length > 0;
+        if (!shouldShow) {
+          lastOverviewStats = null;
+          return "";
+        }
+
+        const stats = computeOverviewStats(state.items);
+        if (!stats) {
+          lastOverviewStats = null;
+          return "";
+        }
+        lastOverviewStats = stats;
+
+        const peakShort = stats.peakDay ? stats.peakDay.date.slice(5).replace("-", "/") : "";
+        const headSummaryHtml =
+          stats.total30 > 0
+            ? `活躍 <strong>${stats.activeDays}/${OVERVIEW_DAYS}</strong> 天・高峰 <strong>${escapeHtml(peakShort)}</strong>（${stats.peakDay.total} 則）`
+            : `近 ${OVERVIEW_DAYS} 天無新紀錄`;
+
+        const barsHtml = stats.days
+          .map((d) => {
+            const bucket = stats.dayMap.get(d);
+            const isSelected = state.selectedDay === d;
+            const breakdownText = OVERVIEW_SOURCE_ORDER.filter((src) => bucket.bySource[src] > 0)
+              .map((src) => `${SOURCE_LABEL_MAP[src] || src} ${bucket.bySource[src]}`)
+              .join("、");
+            const ariaLabel =
+              bucket.total > 0
+                ? `${d} ${formatWeekdayShort(d)}：共 ${bucket.total} 則（${breakdownText}），${isSelected ? "點擊取消篩選" : "點擊篩選當日"}`
+                : `${d} ${formatWeekdayShort(d)}：無新更新`;
+
+            let innerHtml;
+            if (bucket.total === 0) {
+              innerHtml = '<span class="ov-bar-empty" aria-hidden="true"></span>';
+            } else {
+              const barPx = Math.max(8, Math.round((bucket.total / stats.maxCount) * 52));
+              const segsHtml = OVERVIEW_SOURCE_ORDER.filter((src) => bucket.bySource[src] > 0)
+                .map(
+                  (src) =>
+                    `<span class="ov-bar-seg ov-seg-${escapeHtml(src)}" style="flex-grow:${bucket.bySource[src]};" aria-hidden="true"></span>`
+                )
+                .join("");
+              innerHtml = `<span class="ov-bar-stack" style="height:${barPx}px;" aria-hidden="true">${segsHtml}</span>`;
+            }
+
+            return `
+              <button
+                type="button"
+                class="ov-bar-btn${isSelected ? " is-selected" : ""}"
+                data-ov-day="${escapeHtml(d)}"
+                aria-pressed="${isSelected}"
+                aria-label="${escapeHtml(ariaLabel)}"
+                title="${escapeHtml(ariaLabel)}"
+              >${innerHtml}</button>
+            `;
+          })
+          .join("");
+
+        const axisIndices = [0, 9, 19, OVERVIEW_DAYS - 1];
+        const axisHtml = axisIndices
+          .map((i) => `<span>${escapeHtml(stats.days[i].slice(5).replace("-", "/"))}</span>`)
+          .join("");
+
+        const ratioBarHtml = OVERVIEW_SOURCE_ORDER.filter((src) => stats.sourceTotals[src] > 0)
+          .map(
+            (src) =>
+              `<span class="ov-ratio-seg ov-seg-${escapeHtml(src)}" style="flex-grow:${stats.sourceTotals[src]};" title="${escapeHtml(SOURCE_LABEL_MAP[src] || src)}：${stats.sourceTotals[src]} 則"></span>`
+          )
+          .join("");
+
+        const legendHtml = OVERVIEW_SOURCE_ORDER.map((src) => {
+          const count = stats.sourceTotals[src] || 0;
+          const pct = stats.totalAll > 0 ? Math.round((count / stats.totalAll) * 100) : 0;
+          const label = SOURCE_LABEL_MAP[src] || src;
+          return `
+            <button type="button" class="ov-src-pill" data-ov-source="${escapeHtml(src)}" title="切換至「${escapeHtml(label)}」（${count} 則，佔 ${pct}%）">
+              <span class="ov-src-pill-name">
+                <span class="ov-dot ov-dot-${escapeHtml(src)}" aria-hidden="true"></span>
+                <span>${escapeHtml(label)}</span>
+              </span>
+              <span class="ov-src-pill-stat">${count}・${pct}%</span>
+            </button>
+          `;
+        }).join("");
+
+        const collapsed = Boolean(state.overviewCollapsed);
+        return `
+          <section class="overview-dashboard-card${collapsed ? " is-collapsed" : ""}" aria-label="近 30 天更新脈動與來源分佈">
+            <div class="ov-head">
+              <div class="ov-head-left">
+                <h3 class="ov-dash-title">
+                  <span class="ov-dash-icon" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  </span>
+                  <span>近 ${OVERVIEW_DAYS} 天更新脈動</span>
+                </h3>
+                <span class="ov-total-badge">${stats.total30} 則</span>
+              </div>
+              <div class="ov-head-right">
+                <span class="ov-head-meta">${headSummaryHtml}</span>
+                <button type="button" class="ov-toggle-btn" data-ov-toggle aria-expanded="${!collapsed}" aria-controls="ovDashboardBody">
+                  <span class="ov-toggle-label">${collapsed ? "展開" : "收合"}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="ov-body" id="ovDashboardBody">
+              <div class="ov-chart-wrap">
+                <div class="ov-chart-meta">
+                  <span class="ov-chart-hint">點擊柱狀快速篩選當日更新</span>
+                  <span class="ov-hover-readout" id="ovHoverReadout">${formatOverviewReadoutHtml(null, stats)}</span>
+                </div>
+                <div class="ov-chart-bars" role="group" aria-label="近 ${OVERVIEW_DAYS} 天每日更新柱狀圖">
+                  ${barsHtml}
+                </div>
+                <div class="ov-chart-axis" aria-hidden="true">${axisHtml}</div>
+              </div>
+              <div class="ov-source-section">
+                <div class="ov-ratio-bar" aria-hidden="true">${ratioBarHtml}</div>
+                <div class="ov-source-legend" role="group" aria-label="累計來源佔比篩選">${legendHtml}</div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
       /* ---------- Render Feed Cards ---------- */
       function renderFeed(filtered) {
-        const sourceDashHtml = renderResetDashboard() || renderCliDashboard();
+        const sourceDashHtml = renderOverviewDashboard() || renderResetDashboard() || renderCliDashboard();
         if (filtered.length === 0) {
           const isEmptyFavorites = state.onlyFavorites && state.favorites.size === 0;
           const isEmptySelectedDay =
@@ -6735,6 +7341,61 @@
             renderAll();
             return;
           }
+          const ovToggleBtn = e.target.closest("button[data-ov-toggle]");
+          if (ovToggleBtn) {
+            e.stopPropagation();
+            state.overviewCollapsed = !state.overviewCollapsed;
+            try {
+              localStorage.setItem(OVERVIEW_COLLAPSED_STORAGE_KEY, state.overviewCollapsed ? "1" : "0");
+            } catch (_) {}
+            const card = ovToggleBtn.closest(".overview-dashboard-card");
+            if (card) {
+              card.classList.toggle("is-collapsed", state.overviewCollapsed);
+            }
+            ovToggleBtn.setAttribute("aria-expanded", String(!state.overviewCollapsed));
+            const labelEl = ovToggleBtn.querySelector(".ov-toggle-label");
+            if (labelEl) labelEl.textContent = state.overviewCollapsed ? "展開" : "收合";
+            return;
+          }
+
+          const ovDayBtn = e.target.closest("button[data-ov-day]");
+          if (ovDayBtn) {
+            e.stopPropagation();
+            const day = ovDayBtn.getAttribute("data-ov-day") || "";
+            if (!day) return;
+            exitSharedFocusMode();
+            state.selectedDay = state.selectedDay === day ? null : day;
+            if (state.selectedDay) {
+              state.dateFrom = "";
+              state.dateTo = "";
+              el.dateFromInput.value = "";
+              el.dateToInput.value = "";
+            }
+            renderAll();
+            requestAnimationFrame(() => {
+              const nextBtn = el.feedContainer.querySelector(`button[data-ov-day="${CSS.escape(day)}"]`);
+              if (nextBtn && typeof nextBtn.focus === "function") {
+                nextBtn.focus({ preventScroll: true });
+              }
+            });
+            return;
+          }
+
+          const ovSrcBtn = e.target.closest("button[data-ov-source]");
+          if (ovSrcBtn) {
+            e.stopPropagation();
+            const src = ovSrcBtn.getAttribute("data-ov-source") || "all";
+            exitSharedFocusMode();
+            state.selectedSource = src;
+            state.selectedDay = null;
+            renderAll();
+            const activeBtn = el.sourceBar.querySelector(`button[data-source="${CSS.escape(src)}"]`);
+            if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+              activeBtn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+            }
+            return;
+          }
+
           const cliPmBtn = e.target.closest("button[data-cli-pm]");
           if (cliPmBtn) {
             e.stopPropagation();
@@ -6863,6 +7524,34 @@
           el.feedContainer.querySelectorAll(".card.is-kb-focused").forEach((c) => {
             c.classList.remove("is-kb-focused");
           });
+        });
+
+        const syncOverviewReadout = (dayStr) => {
+          if (!lastOverviewStats) return;
+          const readoutEl = el.feedContainer.querySelector("#ovHoverReadout");
+          if (!readoutEl) return;
+          const bucket = dayStr ? lastOverviewStats.dayMap.get(dayStr) || null : null;
+          readoutEl.innerHTML = formatOverviewReadoutHtml(bucket, lastOverviewStats);
+        };
+        el.feedContainer.addEventListener("mouseover", (e) => {
+          const btn = e.target.closest("button[data-ov-day]");
+          if (btn) syncOverviewReadout(btn.getAttribute("data-ov-day"));
+        });
+        el.feedContainer.addEventListener("mouseout", (e) => {
+          const bars = e.target.closest(".ov-chart-bars");
+          if (!bars) return;
+          if (e.relatedTarget && bars.contains(e.relatedTarget)) return;
+          syncOverviewReadout(null);
+        });
+        el.feedContainer.addEventListener("focusin", (e) => {
+          const btn = e.target.closest("button[data-ov-day]");
+          if (btn) syncOverviewReadout(btn.getAttribute("data-ov-day"));
+        });
+        el.feedContainer.addEventListener("focusout", (e) => {
+          const bars = e.target.closest(".ov-chart-bars");
+          if (!bars) return;
+          if (e.relatedTarget && bars.contains(e.relatedTarget)) return;
+          syncOverviewReadout(null);
         });
 
         el.feedContainer.addEventListener("keydown", (e) => {
@@ -7631,6 +8320,7 @@
       initDesktopSidebar();
       initViewMode();
       initCliInstallManager();
+      initOverviewDashboard();
       initHeroAnimatedCover();
       initCardSpotlight();
       initBackToTop();
