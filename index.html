@@ -4177,6 +4177,45 @@
       .ov-head-meta { display: none; }
     }
 
+    /* Shareable Filter View Link Button */
+    .share-filter-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .share-filter-btn.visible { display: inline-flex; }
+    .share-filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+    }
+    .share-filter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .share-filter-btn.copied {
+      border-color: var(--accent);
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+    }
+    .share-filter-btn.copied svg {
+      animation: check-pop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (max-width: 680px) {
+      .share-filter-btn { padding: 5px 7px; }
+      .share-filter-btn .share-filter-label { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -4433,6 +4472,10 @@
               <span>精簡</span>
             </button>
           </div>
+          <button type="button" class="share-filter-btn" id="shareFilterBtn" title="複製目前篩選視圖連結" aria-label="複製目前篩選視圖連結">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span class="share-filter-label">複製篩選連結</span>
+          </button>
           <button type="button" class="expand-toggle-link" id="toggleExpandAllBtn">全部展開</button>
           <button type="button" class="shortcuts-kbd-btn" id="shortcutsTriggerBtn" title="鍵盤快捷鍵說明 (?)" aria-label="開啟鍵盤快捷鍵說明" aria-haspopup="dialog">?</button>
         </div>
@@ -4668,6 +4711,9 @@
         check: { label: "驗證版本", cmd: "codex --version" },
       };
       const INITIAL_TAG_LIMIT = 12;
+      const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+      const MAX_URL_QUERY_LEN = 200;
+      const MANAGED_URL_PARAMS = ["item", "view", "source", "q", "day", "from", "to", "status", "tag"];
 
       const state = {
         rawData: null,
@@ -4741,6 +4787,7 @@
         tagChipWrap: document.getElementById("tagChipWrap"),
         resultSummary: document.getElementById("resultSummary"),
         viewModeSwitch: document.getElementById("viewModeSwitch"),
+        shareFilterBtn: document.getElementById("shareFilterBtn"),
         toggleExpandAllBtn: document.getElementById("toggleExpandAllBtn"),
         feedContainer: document.getElementById("feedContainer"),
         readerOverlay: document.getElementById("readerOverlay"),
@@ -5272,20 +5319,194 @@
         return url.toString();
       }
 
+      let filterUrlSyncTimer = null;
+
+      function isValidIsoDate(str) {
+        if (typeof str !== "string" || !ISO_DATE_RE.test(str)) return false;
+        const [y, m, d] = str.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return (
+          dt.getUTCFullYear() === y &&
+          dt.getUTCMonth() === m - 1 &&
+          dt.getUTCDate() === d
+        );
+      }
+
+      function hasShareableFilters() {
+        if (state.sharedItemId) return false;
+        return Boolean(
+          (state.selectedSource && state.selectedSource !== "all") ||
+            state.search.trim() ||
+            state.selectedDay ||
+            state.dateFrom ||
+            state.dateTo ||
+            state.selectedStatuses.size > 0 ||
+            state.selectedTags.size > 0
+        );
+      }
+
+      function buildFilterShareUrl(baseHref = window.location.href) {
+        const url = new URL(baseHref);
+        if (/^#?\??item=/.test(url.hash || "")) url.hash = "";
+        for (const key of MANAGED_URL_PARAMS) url.searchParams.delete(key);
+        if (state.selectedSource && state.selectedSource !== "all" && state.selectedSource in SOURCE_LABEL_MAP) {
+          url.searchParams.set("source", state.selectedSource);
+        }
+        const q = state.search.trim().slice(0, MAX_URL_QUERY_LEN);
+        if (q) url.searchParams.set("q", q);
+        if (state.selectedDay && isValidIsoDate(state.selectedDay)) {
+          url.searchParams.set("day", state.selectedDay);
+        } else {
+          if (state.dateFrom && isValidIsoDate(state.dateFrom)) {
+            url.searchParams.set("from", state.dateFrom);
+          }
+          if (state.dateTo && isValidIsoDate(state.dateTo)) {
+            url.searchParams.set("to", state.dateTo);
+          }
+        }
+        for (const st of [...state.selectedStatuses].sort()) {
+          url.searchParams.append("status", st);
+        }
+        for (const tag of [...state.selectedTags].sort()) {
+          url.searchParams.append("tag", tag);
+        }
+        return url.toString();
+      }
+
+      function syncFilterUrlState(options = {}) {
+        if (filterUrlSyncTimer) {
+          clearTimeout(filterUrlSyncTimer);
+          filterUrlSyncTimer = null;
+        }
+        if (state.sharedItemId || state.activeReaderItemId) return;
+        try {
+          const url = new URL(buildFilterShareUrl(window.location.href));
+          const next = url.pathname + url.search + url.hash;
+          const cur = window.location.pathname + window.location.search + window.location.hash;
+          if (next === cur) return;
+          if (options.push) window.history.pushState({ viewMode: "filter" }, "", next);
+          else window.history.replaceState({ viewMode: "filter" }, "", next);
+        } catch (_) {
+          // Ignore on file:// origins where history API may be restricted
+        }
+      }
+
+      function scheduleFilterUrlSync() {
+        if (filterUrlSyncTimer) clearTimeout(filterUrlSyncTimer);
+        filterUrlSyncTimer = setTimeout(() => {
+          filterUrlSyncTimer = null;
+          syncFilterUrlState();
+        }, 220);
+      }
+
+      function parseFilterParams(searchStr = window.location.search) {
+        const params = new URLSearchParams(searchStr);
+        const rawSource = (params.get("source") || "").trim();
+        const source = rawSource in SOURCE_LABEL_MAP ? rawSource : "";
+        const q = (params.get("q") || "").trim().slice(0, MAX_URL_QUERY_LEN);
+        const rawDay = (params.get("day") || "").trim();
+        const day = isValidIsoDate(rawDay) ? rawDay : "";
+        const rawFrom = (params.get("from") || "").trim();
+        const rawTo = (params.get("to") || "").trim();
+        const from = !day && isValidIsoDate(rawFrom) ? rawFrom : "";
+        const to = !day && isValidIsoDate(rawTo) ? rawTo : "";
+
+        const validStatuses = new Set(STATUS_ORDER);
+        const validTags = new Set();
+        for (const item of state.items) {
+          if (item && item.status) validStatuses.add(item.status);
+          if (item && Array.isArray(item.tags)) {
+            for (const t of item.tags) {
+              if (typeof t === "string" && t.trim()) validTags.add(t.trim());
+            }
+          }
+        }
+        const statuses = [];
+        const seenSt = new Set();
+        for (const raw of params.getAll("status")) {
+          const val = raw.trim();
+          if (val && validStatuses.has(val) && !seenSt.has(val)) {
+            seenSt.add(val);
+            statuses.push(val);
+          }
+        }
+        const tags = [];
+        const seenTags = new Set();
+        for (const raw of params.getAll("tag")) {
+          const val = raw.trim();
+          if (val && validTags.has(val) && !seenTags.has(val)) {
+            seenTags.add(val);
+            tags.push(val);
+          }
+        }
+        const hasAny = Boolean(source || q || day || from || to || statuses.length || tags.length);
+        return { hasAny, source, q, day, from, to, statuses, tags };
+      }
+
+      function applyFilterInputsToDom() {
+        el.searchInput.value = state.search;
+        el.searchClearBtn.classList.toggle("visible", state.search.length > 0);
+        el.dateFromInput.value = state.dateFrom;
+        el.dateToInput.value = state.dateTo;
+        if (el.tagSearchInput) el.tagSearchInput.value = state.tagSearch;
+        if (el.tagSearchClearBtn) {
+          el.tagSearchClearBtn.classList.toggle("visible", state.tagSearch.length > 0);
+        }
+      }
+
+      async function copyFilterViewLink(triggerBtn) {
+        if (!hasShareableFilters()) {
+          showToast("目前尚未套用篩選條件");
+          return false;
+        }
+        syncFilterUrlState();
+        const shareUrl = buildFilterShareUrl();
+        const ok = await copyTextToClipboard(shareUrl);
+        if (triggerBtn) {
+          triggerBtn.classList.add("copied");
+          const svg = triggerBtn.querySelector("svg");
+          const labelEl = triggerBtn.querySelector(".share-filter-label");
+          if (svg && !triggerBtn.dataset.origSvg) {
+            triggerBtn.dataset.origSvg = svg.innerHTML;
+          }
+          if (labelEl && !triggerBtn.dataset.origLabel) {
+            triggerBtn.dataset.origLabel = labelEl.textContent;
+          }
+          if (svg) svg.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+          if (labelEl) labelEl.textContent = "已複製連結";
+          if (triggerBtn._copyTimer) clearTimeout(triggerBtn._copyTimer);
+          triggerBtn._copyTimer = setTimeout(() => {
+            triggerBtn.classList.remove("copied");
+            if (svg && triggerBtn.dataset.origSvg) svg.innerHTML = triggerBtn.dataset.origSvg;
+            if (labelEl && triggerBtn.dataset.origLabel) labelEl.textContent = triggerBtn.dataset.origLabel;
+          }, 1700);
+        }
+        if (ok) {
+          showToast("已複製篩選視圖連結 ✓");
+        } else {
+          showToast("已更新網址列，可直接複製篩選連結");
+        }
+        return ok;
+      }
+
       function syncUrlState(itemId, view, options = {}) {
+        if (filterUrlSyncTimer) {
+          clearTimeout(filterUrlSyncTimer);
+          filterUrlSyncTimer = null;
+        }
         try {
           const url = new URL(window.location.href);
-          url.hash = "";
+          if (/^#?\??item=/.test(url.hash || "")) url.hash = "";
           if (itemId) {
+            for (const key of MANAGED_URL_PARAMS) url.searchParams.delete(key);
             url.searchParams.set("item", itemId);
             if (view === "reader") url.searchParams.set("view", "reader");
-            else url.searchParams.delete("view");
           } else {
             url.searchParams.delete("item");
             url.searchParams.delete("view");
           }
-          const next = url.pathname + url.search;
-          const cur = window.location.pathname + window.location.search;
+          const next = url.pathname + url.search + url.hash;
+          const cur = window.location.pathname + window.location.search + window.location.hash;
           if (next === cur) return;
           if (options.push) window.history.pushState({ itemId, view: view || null }, "", next);
           else window.history.replaceState({ itemId, view: view || null }, "", next);
@@ -5462,26 +5683,52 @@
         if (!state.sharedItemId) return;
         state.sharedItemId = null;
         if (options.syncUrl !== false) {
-          syncUrlState(null, null);
+          syncFilterUrlState();
         }
       }
 
       function applyDeepLink(options = {}) {
         const { itemId, view } = parseDeepLink();
-        if (!itemId) {
+        const target = itemId ? state.items.find((i) => i.id === itemId) : null;
+        if (!target) {
+          if (options.fromPopstate && el.readerOverlay.classList.contains("open")) {
+            closeTranslationReader({ syncUrl: false });
+          }
+          const fp = parseFilterParams();
+          if (fp.hasAny) {
+            state.sharedItemId = null;
+            state.onlyFavorites = false;
+            updateFavoritesUI();
+            state.selectedSource = fp.source || "all";
+            state.search = fp.q;
+            state.selectedDay = fp.day || null;
+            state.dateFrom = fp.from;
+            state.dateTo = fp.to;
+            state.selectedStatuses = new Set(fp.statuses);
+            state.selectedTags = new Set(fp.tags);
+            state.tagSearch = "";
+            applyFilterInputsToDom();
+            renderAll({ syncUrl: false });
+            return true;
+          }
           if (options.fromPopstate) {
-            if (el.readerOverlay.classList.contains("open")) {
-              closeTranslationReader({ syncUrl: false });
-            }
-            if (state.sharedItemId) {
-              state.sharedItemId = null;
-              renderAll();
+            const hadActiveFilters = hasShareableFilters() || Boolean(state.sharedItemId);
+            state.sharedItemId = null;
+            if (hadActiveFilters) {
+              state.selectedSource = "all";
+              state.search = "";
+              state.selectedDay = null;
+              state.dateFrom = "";
+              state.dateTo = "";
+              state.selectedStatuses.clear();
+              state.selectedTags.clear();
+              state.tagSearch = "";
+              applyFilterInputsToDom();
+              renderAll({ syncUrl: false });
             }
           }
           return false;
         }
-        const target = state.items.find((i) => i.id === itemId);
-        if (!target) return false;
 
         // Focus directly on the shared article at the top of the feed (no searching or scrolling needed)
         state.sharedItemId = target.id;
@@ -5494,13 +5741,11 @@
         state.dateTo = "";
         state.selectedStatuses.clear();
         state.selectedTags.clear();
-        el.searchInput.value = "";
-        el.searchClearBtn.classList.remove("visible");
-        el.dateFromInput.value = "";
-        el.dateToInput.value = "";
+        state.tagSearch = "";
+        applyFilterInputsToDom();
         state.expandedIds.clear();
         state.expandedIds.add(target.id);
-        renderAll();
+        renderAll({ syncUrl: false });
 
         if (view === "reader" && target.translation_path) {
           openTranslationReader(target, { syncUrl: false });
@@ -5551,7 +5796,11 @@
           document.body.style.overflow = "";
         }
         if (options.syncUrl !== false && closedId) {
-          syncUrlState(state.expandedIds.has(closedId) ? closedId : null, null);
+          if (hasShareableFilters()) {
+            syncFilterUrlState();
+          } else {
+            syncUrlState(state.expandedIds.has(closedId) ? closedId : null, null);
+          }
         }
       }
 
@@ -6041,6 +6290,9 @@
         const allExpanded = filtered.length > 0 && filtered.every((i) => state.expandedIds.has(i.id));
         el.toggleExpandAllBtn.textContent = allExpanded ? "全部收合" : "全部展開";
         el.toggleExpandAllBtn.style.display = filtered.length > 0 ? "inline-block" : "none";
+        if (el.shareFilterBtn) {
+          el.shareFilterBtn.classList.toggle("visible", hasShareableFilters());
+        }
 
         const q = state.sharedItemId ? "" : state.search.trim();
         if (state.onlyFavorites && q) {
@@ -6904,14 +7156,16 @@
           state.expandedIds.delete(id);
           card.classList.remove("expanded");
           header.setAttribute("aria-expanded", "false");
-          if (parseDeepLink().itemId === id) {
+          if (!hasShareableFilters() && parseDeepLink().itemId === id) {
             syncUrlState(null, null);
           }
         } else {
           state.expandedIds.add(id);
           card.classList.add("expanded");
           header.setAttribute("aria-expanded", "true");
-          syncUrlState(id, null);
+          if (!hasShareableFilters()) {
+            syncUrlState(id, null);
+          }
         }
         renderResultsMeta(getFilteredItems());
       }
@@ -7081,7 +7335,7 @@
         `;
       }
 
-      function renderAll() {
+      function renderAll(options = {}) {
         const filtered = getFilteredItems();
         renderSourceBar();
         renderTimeline();
@@ -7089,6 +7343,10 @@
         renderActivePills();
         renderResultsMeta(filtered);
         renderFeed(filtered);
+        if (options.syncUrl !== false) {
+          if (options.debounceUrl) scheduleFilterUrlSync();
+          else syncFilterUrlState();
+        }
       }
 
       function resetAllFilters() {
@@ -7204,7 +7462,7 @@
           exitSharedFocusMode();
           state.search = e.target.value;
           el.searchClearBtn.classList.toggle("visible", state.search.length > 0);
-          renderAll();
+          renderAll({ debounceUrl: true });
         });
 
         el.searchClearBtn.addEventListener("click", () => {
@@ -7270,6 +7528,12 @@
             }
             el.tagSearchClearBtn.classList.remove("visible");
             renderFilterChips(getFilteredItems().length);
+          });
+        }
+
+        if (el.shareFilterBtn) {
+          el.shareFilterBtn.addEventListener("click", () => {
+            copyFilterViewLink(el.shareFilterBtn);
           });
         }
 
@@ -8123,6 +8387,17 @@
               renderAll();
             },
           },
+          ...(hasShareableFilters()
+            ? [
+                {
+                  group: "快速切換來源與動作",
+                  id: "act-copy-filter-url",
+                  title: "複製目前篩選視圖連結",
+                  meta: "連結",
+                  run: () => copyFilterViewLink(el.shareFilterBtn),
+                },
+              ]
+            : []),
           {
             group: "快速切換來源與動作",
             id: "act-shortcuts",

@@ -100,3 +100,14 @@
   3. **可收合偏好記憶與顯示守衛（`initOverviewDashboard`、`OVERVIEW_COLLAPSED_STORAGE_KEY`）**：支援一鍵收合／展開（狀態記憶於 `localStorage`），桌機版收合時於標題列保留活躍天數與高峰摘要；僅在「全部」無搜尋、無收藏模式、無日期區間與無進階篩選時顯示，避免干擾搜尋結果與分享連結聚焦檢視。
 - **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：靜態 HTML ID 無重複（78 個唯一 ID）、`<style>` 大括號成對平衡（679／679）、`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；以今日實際 `data.json`（73 則內容、近 30 天 `2026-12-02`～`2026-12-31` 共 50 則、活躍 `20/30` 天、高峰 `12/11` 共 8 則、來源分佈 `33/14/15/11` 對應 `45%/19%/21%/15%`）實測 30 根柱狀與 4 顆來源膠囊標籤結構平衡、已選日期高亮、收合狀態切換、全部篩選條件隱藏守衛、近 30 天 0 則與同高峰日期排序邊界、XSS 跳脫及空日讀數，8 組測試全數通過。
+
+---
+
+## 2027-01-01 — 新增篩選視圖 URL 查詢參數同步與一鍵複製篩選連結
+
+- **優化內容**：
+  1. **雙向篩選 URL 狀態同步（`buildFilterShareUrl`、`syncFilterUrlState`、`scheduleFilterUrlSync`、`parseFilterParams`、`isValidIsoDate`）**：將可分享的篩選條件（來源 `source`、搜尋關鍵字 `q`、單日 `day`、日期區間 `from`／`to`、狀態 `status` 與標籤 `tag`）即時序列化至網址列查詢參數，支援重新整理保留檢視、加入書籤與瀏覽器上一頁／下一頁（`popstate`）還原。搜尋輸入採用 220ms debounce 避免頻繁呼叫 `replaceState`；多選 `status` 與 `tag` 改以重複參數序列化並排序去重，完整相容含中文與特殊符號的標籤，並保留無關查詢參數（如 `utm_*`）、限制 `q` 長度上限為 200 字元、驗證合法日曆日期（攔截 `2026-02-31` 等無效日期）及忽略非資料集內的無效來源／狀態／標籤；本機「我的收藏」因屬個人瀏覽器狀態故不納入分享連結，且於 `file://` 協定下安全略過受限的 History API。
+  2. **一鍵複製篩選連結與指令面板整合（`#shareFilterBtn`、`copyFilterViewLink`）**：於 `.results-meta-right` 新增預設隱藏、僅在套用任一可分享篩選條件時顯示的「複製篩選連結」按鈕（沿用 `.share-card-btn` 樣式與勾選回饋動畫，行動版 `<= 680px` 僅顯示圖示保持版面精簡），並整合 `⌘K` 快速指令面板動作「複製目前篩選視圖連結」。
+  3. **既有深層連結相容與衝突防護（`applyDeepLink`、`exitSharedFocusMode`、`toggleCardExpandedByElement`、`closeTranslationReader`）**：維持 `?item=<id>` 與 `#item=<id>` 單篇聚焦優先序（若 `item` 不存在則優雅回退至還原篩選條件）；於篩選檢視中展開／收合卡片或關閉全文閱讀器時，自動保留既有篩選網址而不被 `?item=` 覆蓋，且以篩選連結開啟頁面時略過自動展開首則卡片，讓使用者一眼掌握篩選結果。
+- **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：靜態 HTML ID 無重複（79 個唯一 ID）、`<style>` 大括號成對平衡（688／688）、`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；並以 Node `vm` 搭配今日實際 `data.json` 完成 11 項功能與邊界測試（初始篩選深層連結還原且不自動展開首卡、閏年與無效日期驗證、`buildFilterShareUrl` 參數排序／長度上限／`day` 優先／保留 `utm_*`、`parseFilterParams` 去重與無效值過濾及中文標籤往返、篩選中展開卡片不覆蓋網址、關閉閱讀器還原篩選網址、`?item=` 優先序與 `popstate` 回退、排除「我的收藏」、連點計時器重置與 `⌘K` 整合、debounce 合併與 `file://` 例外防護、`resetAllFilters` 清空網址），全數通過；`git diff --stat` 為 `index.html` 新增 299 行、刪除 24 行。
