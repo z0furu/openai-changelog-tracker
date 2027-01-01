@@ -1,6 +1,6 @@
 {
   "status": {
-    "etag": "W/\"f2c6afbb939ffd4825b3475e77469d1289c13637166f09b4be0a69fdeb0a080d\"",
+    "etag": "W/\"34b9ee11425ec7457417796b363509eb3298c41f657c0d482adb5ed1665968b3\"",
     "body": {
       "data": {
         "latest_reset": {
@@ -14,23 +14,35 @@
             "url": "https://x.com/thsottiaux/status/2138086935554113935"
           }
         },
-        "scheduled_reset": null,
+        "scheduled_reset": {
+          "id": "2138488687654748540",
+          "status": "scheduled",
+          "reset_type": "regular",
+          "announced_at": "2026-12-31T04:13:28.000Z",
+          "scheduled_for": "2027-01-01T01:00:00.000Z",
+          "text": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
+          "source": {
+            "type": "x_post",
+            "author": "thsottiaux",
+            "url": "https://x.com/thsottiaux/status/2138488687654748540"
+          }
+        },
         "active_watch": null,
         "stats": {
           "total": 83,
           "last_reset_at": "2026-12-30T01:37:03.000Z",
-          "days_since_last": 1,
+          "days_since_last": 2,
           "avg_interval_days": 5.7
         }
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-31T00:50:01.699Z"
+        "generated_at": "2027-01-01T00:49:17.006Z"
       }
     }
   },
   "resets?limit=50": {
-    "etag": "W/\"b09e8673609b90383c2104832671e639d70a5c627978600aa9455c885080dcb8\"",
+    "etag": "W/\"7ce4c28e9855da98eb5c57850d7d8559d0eac14248f0a645b0e3be79cfb80e9f\"",
     "body": {
       "data": [
         {
@@ -583,7 +595,7 @@
       },
       "meta": {
         "api_version": "v1",
-        "generated_at": "2026-12-31T00:50:08.658Z"
+        "generated_at": "2027-01-01T00:50:08.421Z"
       }
     }
   }
