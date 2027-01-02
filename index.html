@@ -4216,6 +4216,176 @@
       .share-filter-btn .share-filter-label { display: none; }
     }
 
+    /* Related Updates Inside Expanded Card */
+    .related-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .related-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .related-section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+    .related-section-title svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .related-section-hint {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .related-item-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .related-item-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .related-item-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-color: var(--accent);
+      background: var(--bg-surface);
+    }
+    .related-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+    .related-item-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .related-source-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .related-source-dot.src-chatgpt-release-notes { background: var(--ov-chatgpt); }
+    .related-source-dot.src-codex-changelog { background: var(--ov-codex); }
+    .related-source-dot.src-codex-cli-changelog { background: var(--ov-cli); }
+    .related-source-dot.src-codex-resets { background: var(--ov-resets); }
+    .related-item-date {
+      font-variant-numeric: tabular-nums;
+    }
+    .related-item-ver {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--src-cli-fg);
+      background: var(--src-cli-bg);
+      border: 1px solid var(--src-cli-bd);
+      border-radius: 5px;
+      padding: 0 4px;
+    }
+    .related-item-title {
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    .related-item-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .related-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 0;
+    }
+    .related-tag-clue {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      border-radius: 5px;
+      padding: 1px 6px;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .related-item-arrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+    .related-item-btn:hover .related-item-arrow,
+    .related-item-btn:focus-visible .related-item-arrow {
+      color: var(--accent);
+      transform: translateX(2px);
+    }
+    @keyframes relatedJumpFlash {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 44%, transparent); border-color: var(--accent); }
+      45% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); }
+      100% { box-shadow: var(--shadow-sm); }
+    }
+    .card.related-jump-flash {
+      animation: relatedJumpFlash 1.3s ease;
+    }
+    @media (max-width: 680px) {
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+      .related-item-btn {
+        padding: 9px 10px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -4711,6 +4881,8 @@
         check: { label: "驗證版本", cmd: "codex --version" },
       };
       const INITIAL_TAG_LIMIT = 12;
+      const RELATED_ITEMS_LIMIT = 3;
+      const RELATED_MIN_SIMILARITY = 0.12;
       const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
       const MAX_URL_QUERY_LEN = 200;
       const MANAGED_URL_PARAMS = ["item", "view", "source", "q", "day", "from", "to", "status", "tag"];
@@ -6678,35 +6850,225 @@
         `;
       }
 
-      function jumpToCliCard(itemId) {
+      let relatedIndexCache = { itemsRef: null, len: -1, firstId: "", lastId: "", map: new Map() };
+
+      function buildRelatedIndex(items) {
+        const list = Array.isArray(items) ? items : [];
+        const len = list.length;
+        const firstId = len ? String(list[0]?.id || "") : "";
+        const lastId = len ? String(list[len - 1]?.id || "") : "";
+        if (
+          relatedIndexCache.itemsRef === list &&
+          relatedIndexCache.len === len &&
+          relatedIndexCache.firstId === firstId &&
+          relatedIndexCache.lastId === lastId
+        ) {
+          return relatedIndexCache.map;
+        }
+
+        const tagDf = new Map();
+        const itemTagsList = [];
+        for (const it of list) {
+          const seen = new Set();
+          const tags = [];
+          const rawTags = Array.isArray(it?.tags) ? it.tags : [];
+          for (const raw of rawTags) {
+            const label = String(raw || "").trim();
+            const key = label.toLowerCase();
+            if (!label || seen.has(key)) continue;
+            seen.add(key);
+            tags.push({ label, key });
+            tagDf.set(key, (tagDf.get(key) || 0) + 1);
+          }
+          itemTagsList.push(tags);
+        }
+
+        const n = len || 1;
+        const idfCache = new Map();
+        for (const [key, df] of tagDf.entries()) {
+          idfCache.set(key, Math.log((n + 1) / (df + 1)) + 1);
+        }
+        const maxSingleDf = Math.max(4, Math.floor(n * 0.18));
+
+        const norms = itemTagsList.map((tags) => {
+          let sumSq = 0;
+          for (const t of tags) {
+            const w = idfCache.get(t.key) || 1;
+            sumSq += w * w;
+          }
+          return Math.sqrt(sumSq) || 1;
+        });
+
+        const tagMaps = itemTagsList.map((tags) => {
+          const m = new Map();
+          for (const t of tags) m.set(t.key, t.label);
+          return m;
+        });
+
+        const indexMap = new Map();
+        for (let i = 0; i < len; i++) {
+          const item = list[i];
+          if (!item?.id) continue;
+          const aMap = tagMaps[i];
+          const aNorm = norms[i];
+          if (!aMap.size) {
+            indexMap.set(item.id, []);
+            continue;
+          }
+
+          const scored = [];
+          for (let j = 0; j < len; j++) {
+            if (i === j) continue;
+            const cand = list[j];
+            if (!cand?.id) continue;
+            const bTags = itemTagsList[j];
+            if (!bTags.length) continue;
+
+            let dot = 0;
+            const shared = [];
+            for (const bt of bTags) {
+              if (!aMap.has(bt.key)) continue;
+              const w = idfCache.get(bt.key) || 1;
+              dot += w * w;
+              shared.push({ w, df: tagDf.get(bt.key) || 0, label: aMap.get(bt.key) });
+            }
+            if (!shared.length) continue;
+            if (shared.length === 1 && shared[0].df > maxSingleDf) continue;
+
+            const sim = dot / (aNorm * norms[j]);
+            if (sim < RELATED_MIN_SIMILARITY) continue;
+
+            shared.sort((x, y) => y.w - x.w || x.label.toLowerCase().localeCompare(y.label.toLowerCase()));
+            scored.push({
+              item: cand,
+              score: sim,
+              sharedCount: shared.length,
+              sharedTags: shared.slice(0, 2).map((s) => s.label),
+            });
+          }
+
+          scored.sort((a, b) => {
+            if (Math.abs(b.score - a.score) > 1e-9) return b.score - a.score;
+            if (b.sharedCount !== a.sharedCount) return b.sharedCount - a.sharedCount;
+            const da = extractDatePart(a.item.date);
+            const db = extractDatePart(b.item.date);
+            if (db !== da) return db.localeCompare(da);
+            return String(a.item.id).localeCompare(String(b.item.id));
+          });
+
+          indexMap.set(item.id, scored.slice(0, RELATED_ITEMS_LIMIT));
+        }
+
+        relatedIndexCache = { itemsRef: list, len, firstId, lastId, map: indexMap };
+        return indexMap;
+      }
+
+      function getRelatedItems(item, limit = RELATED_ITEMS_LIMIT) {
+        if (!item?.id || !Array.isArray(state.items) || state.items.length < 2) return [];
+        const list = buildRelatedIndex(state.items).get(item.id) || [];
+        return limit > 0 ? list.slice(0, limit) : [];
+      }
+
+      function renderRelatedSection(item) {
+        const related = getRelatedItems(item, RELATED_ITEMS_LIMIT);
+        if (!related.length) return "";
+        const cardsHtml = related
+          .map(({ item: relItem, sharedTags }) => {
+            const relSrcKey = getItemSource(relItem);
+            const relSrcLabel = OVERVIEW_SHORT_SOURCE_MAP[relSrcKey] || SOURCE_LABEL_MAP[relSrcKey] || "更新";
+            const relDate = extractDatePart(relItem.date);
+            const verRaw = relItem.version ? String(relItem.version).trim().replace(/^v/i, "") : "";
+            const verHtml = verRaw ? `<span class="related-item-ver">v${escapeHtml(verRaw)}</span>` : "";
+            const clueHtml = (sharedTags || [])
+              .map((tag) => `<span class="related-tag-clue">#${escapeHtml(tag)}</span>`)
+              .join("");
+            return `
+              <button type="button" class="related-item-btn" data-jump-item="${escapeHtml(relItem.id)}">
+                <div class="related-item-meta">
+                  <span class="related-item-source"><span class="related-source-dot src-${escapeHtml(relSrcKey)}" aria-hidden="true"></span>${escapeHtml(relSrcLabel)}</span>
+                  ${relDate ? `<span class="related-item-date">${escapeHtml(relDate)}</span>` : ""}
+                  ${verHtml}
+                </div>
+                <span class="related-item-title">${escapeHtml(relItem.title || "")}</span>
+                <div class="related-item-foot">
+                  <span class="related-item-tags">${clueHtml}</span>
+                  <span class="related-item-arrow" aria-hidden="true">→</span>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+        return `
+          <div class="related-section" aria-label="相關更新">
+            <div class="related-section-head">
+              <h4 class="related-section-title">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span>相關更新</span>
+              </h4>
+              <span class="related-section-hint">依標籤關聯推薦</span>
+            </div>
+            <div class="related-grid">${cardsHtml}</div>
+          </div>
+        `;
+      }
+
+      function jumpToItemCard(itemId, options = {}) {
         if (!itemId) return;
         const target = state.items.find((item) => item.id === itemId);
         if (!target) return;
 
-        const isVisible = getFilteredItems().some((item) => item.id === itemId);
-        let clearedFilters = false;
-        if (!isVisible) {
-          clearedFilters = true;
-          state.selectedSource = "codex-cli-changelog";
-          state.onlyFavorites = false;
-          state.search = "";
-          state.selectedDay = null;
-          state.dateFrom = "";
-          state.dateTo = "";
-          state.selectedStatuses.clear();
-          state.selectedTags.clear();
-          el.searchInput.value = "";
-          el.searchClearBtn.classList.remove("visible");
-          el.dateFromInput.value = "";
-          el.dateToInput.value = "";
-          updateFavoritesUI();
+        const {
+          fallbackSource = null,
+          flashClass = "related-jump-flash",
+          toastCleared = "已清除篩選並跳轉至相關更新",
+          toastSwitched = "",
+        } = options;
+
+        let needRenderAll = false;
+        let toastMsg = "";
+        const hadSharedFocus = Boolean(state.sharedItemId);
+        if (hadSharedFocus) {
+          exitSharedFocusMode({ syncUrl: false });
+          needRenderAll = true;
+        }
+
+        const isVisible = () => getFilteredItems().some((item) => item.id === itemId);
+        if (!isVisible()) {
+          needRenderAll = true;
+          const nextSource = fallbackSource || "all";
+          const prevSource = state.selectedSource;
+          if (!fallbackSource && prevSource !== "all") {
+            state.selectedSource = nextSource;
+            if (isVisible()) {
+              toastMsg = toastSwitched || `已切換至「全部」並跳轉至相關更新`;
+            }
+          }
+          if (!isVisible()) {
+            state.selectedSource = nextSource;
+            state.onlyFavorites = false;
+            state.search = "";
+            state.selectedDay = null;
+            state.dateFrom = "";
+            state.dateTo = "";
+            state.selectedStatuses.clear();
+            state.selectedTags.clear();
+            state.tagSearch = "";
+            if (el.searchInput) el.searchInput.value = "";
+            if (el.searchClearBtn) el.searchClearBtn.classList.remove("visible");
+            if (el.tagSearchInput) el.tagSearchInput.value = "";
+            if (el.tagSearchClearBtn) el.tagSearchClearBtn.classList.remove("visible");
+            if (el.dateFromInput) el.dateFromInput.value = "";
+            if (el.dateToInput) el.dateToInput.value = "";
+            updateFavoritesUI();
+            toastMsg = toastCleared;
+          }
         }
 
         state.expandedIds.add(itemId);
-        if (clearedFilters) {
+        state.kbFocusedCardId = itemId;
+        if (needRenderAll) {
           renderAll();
-          const ver = normalizeCliVersion(target);
-          showToast(ver ? `已清除篩選並跳轉至 v${ver}` : "已清除篩選並跳轉至該版本");
+          if (toastMsg) showToast(toastMsg);
         } else {
           const card = el.feedContainer.querySelector(`article[data-card-id="${CSS.escape(itemId)}"]`);
           if (card) {
@@ -6720,14 +7082,33 @@
         requestAnimationFrame(() => {
           const card = el.feedContainer.querySelector(`article[data-card-id="${CSS.escape(itemId)}"]`);
           if (!card) return;
-          card.scrollIntoView({ behavior: "smooth", block: "start" });
-          card.classList.remove("cli-jump-flash");
+          const prefersReduced =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          card.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+          const header = card.querySelector(".card-header");
+          if (header && typeof header.focus === "function") {
+            header.focus({ preventScroll: true });
+          }
+          card.classList.remove("cli-jump-flash", "related-jump-flash");
           void card.offsetWidth;
-          card.classList.add("cli-jump-flash");
+          card.classList.add(flashClass);
           if (card._jumpTimer) clearTimeout(card._jumpTimer);
           card._jumpTimer = setTimeout(() => {
-            card.classList.remove("cli-jump-flash");
+            card.classList.remove("cli-jump-flash", "related-jump-flash");
           }, 1400);
+        });
+      }
+
+      function jumpToCliCard(itemId) {
+        if (!itemId) return;
+        const target = state.items.find((item) => item.id === itemId);
+        if (!target) return;
+        const ver = normalizeCliVersion(target);
+        jumpToItemCard(itemId, {
+          fallbackSource: "codex-cli-changelog",
+          flashClass: "cli-jump-flash",
+          toastCleared: ver ? `已清除篩選並跳轉至 v${ver}` : "已清除篩選並跳轉至該版本",
         });
       }
 
@@ -7237,6 +7618,7 @@
             </div>
           `
           : "";
+        const relatedHtml = renderRelatedSection(item);
 
         return `
           <article class="card fade-in-up ${isExpanded ? "expanded" : ""}" style="--stagger:${stagger};" data-card-id="${escapeHtml(item.id)}" data-card-source="${escapeHtml(srcKey)}">
@@ -7311,6 +7693,7 @@
                       <div class="detail-block-text">${formatRichBlock(item.setup, activeQuery)}</div>
                     </div>
                   </div>
+                  ${relatedHtml}
                   <div class="card-footer-row">
                     <div class="card-tags-footer">${tagsHtml}</div>
                     <div class="card-footer-actions">
@@ -7716,6 +8099,13 @@
           if (cliJumpBtn) {
             e.stopPropagation();
             jumpToCliCard(cliJumpBtn.getAttribute("data-cli-jump-id"));
+            return;
+          }
+
+          const jumpItemBtn = e.target.closest("button[data-jump-item]");
+          if (jumpItemBtn) {
+            e.stopPropagation();
+            jumpToItemCard(jumpItemBtn.getAttribute("data-jump-item"));
             return;
           }
 

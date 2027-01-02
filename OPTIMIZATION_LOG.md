@@ -111,3 +111,14 @@
   3. **既有深層連結相容與衝突防護（`applyDeepLink`、`exitSharedFocusMode`、`toggleCardExpandedByElement`、`closeTranslationReader`）**：維持 `?item=<id>` 與 `#item=<id>` 單篇聚焦優先序（若 `item` 不存在則優雅回退至還原篩選條件）；於篩選檢視中展開／收合卡片或關閉全文閱讀器時，自動保留既有篩選網址而不被 `?item=` 覆蓋，且以篩選連結開啟頁面時略過自動展開首則卡片，讓使用者一眼掌握篩選結果。
 - **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：靜態 HTML ID 無重複（79 個唯一 ID）、`<style>` 大括號成對平衡（688／688）、`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；並以 Node `vm` 搭配今日實際 `data.json` 完成 11 項功能與邊界測試（初始篩選深層連結還原且不自動展開首卡、閏年與無效日期驗證、`buildFilterShareUrl` 參數排序／長度上限／`day` 優先／保留 `utm_*`、`parseFilterParams` 去重與無效值過濾及中文標籤往返、篩選中展開卡片不覆蓋網址、關閉閱讀器還原篩選網址、`?item=` 優先序與 `popstate` 回退、排除「我的收藏」、連點計時器重置與 `⌘K` 整合、debounce 合併與 `file://` 例外防護、`resetAllFilters` 清空網址），全數通過；`git diff --stat` 為 `index.html` 新增 299 行、刪除 24 行。
+
+---
+
+## 2027-01-02 — 新增展開卡片「相關更新」推薦與跨來源關聯跳轉
+
+- **優化內容**：
+  1. **IDF 加權餘弦相似度關聯引擎（`buildRelatedIndex`、`getRelatedItems`）**：依全部已收錄條目的標籤文件頻率計算 IDF 權重與餘弦相似度（最低門檻 `0.12`），自動壓低 `ChatGPT`、`Codex`、`Codex CLI`、`Pro`、`Plus` 等泛用標籤權重並抑制僅單一高頻標籤命中的雜訊；同分時依共同標籤數與發布日期由新到舊排序，並快取計算結果（於 `state.items` 參考、長度或首尾 ID 變動時自動失效重建）。
+  2. **展開卡片「相關更新」區塊與關聯線索（`renderRelatedSection`）**：於展開卡片頁尾 `.card-footer-row` 上方新增響應式「相關更新」推薦列（桌機自適應多欄、行動版 `<= 680px` 單欄，無合格關聯時自動隱藏），顯示來源色點、日期、去重 `v` 前綴版本號、兩行截斷標題，以及最具區辨度的前 2 個共同標籤線索（全部動態欄位皆經 `escapeHtml` 跳脫），協助跨 ChatGPT 日誌、Codex 日誌、Codex CLI 與額度重置追蹤同一主題脈絡。
+  3. **泛化卡片跳轉導覽與無障礙細節（`jumpToItemCard`、`jumpToCliCard`）**：將既有的 `jumpToCliCard` 抽離重構為共用跳轉函式 `jumpToItemCard`。點擊相關更新時，若僅被來源分頁隱藏會優先切換至「全部」而保留搜尋與進階篩選；若仍被其他條件或 `?item=` 單篇聚焦模式隱藏則自動退出聚焦／清除衝突篩選與 `tagSearch`、展開目標卡片並同步網址。跳轉時遵循 `prefers-reduced-motion`（切換 `auto`／`smooth`）、以 `{ preventScroll: true }` 同步焦點至目標 `.card-header`，並加上翡翠綠 `.related-jump-flash` 高亮提示（CLI 儀表板跳轉維持 `.cli-jump-flash`）。
+- **修改檔案**：`index.html`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：靜態 HTML ID 無重複（79 個唯一 ID）、`<style>` 大括號成對平衡（720／720）、`vm.Script` 與 `node --check` 通過內嵌 `<script>` 語法檢查；以今日實際 `data.json`（74 則內容）實測全部 74 則關聯推薦（分佈：`0` 則 1 篇、`2` 則 2 篇、`3` 則 71 篇，其中 30 則含跨來源推薦，標籤結構零失衡、零 `undefined`／`[object Object]`），並通過快取重用與失效、XSS 跳脫、版本 `v` 前綴去重、單一泛用標籤雜訊抑制，以及 6 組 `jumpToItemCard`／`jumpToCliCard` 導覽路徑測試（原地展開與減少動態效果、僅切來源保留篩選、清除衝突篩選、退出單篇聚焦同步網址、CLI 專屬樣式保留、無效 ID 防護），全數通過；`git diff --stat` 為 `index.html` 新增 415 行、刪除 25 行。
