@@ -1,28 +1,41 @@
 {
-  "last_synced_at": "2027-01-01T08:50:08+08:00",
+  "last_synced_at": "2027-01-02T08:50:07+08:00",
   "rss_url": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "help_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
   "resets_url": "https://codex-resets.com/zh-TW",
   "tracked_since": "2026-11-16",
   "reset_stats": {
-    "total": 83,
-    "last_reset_at": "2026-12-30T01:37:03.000Z",
+    "total": 84,
+    "last_reset_at": "2027-01-01T01:10:43.000Z",
     "last_reset_type": "regular",
-    "last_reset_text": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all. https://t.co/y5lmYA8Vbw",
-    "last_reset_url": "https://x.com/thsottiaux/status/2138086935554113935",
-    "days_since_last": 2,
+    "last_reset_text": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style. https://t.co/U3VdjwTKr7",
+    "last_reset_url": "https://x.com/thsottiaux/status/2138805081932001443",
+    "days_since_last": 1,
     "avg_interval_days": 5.7,
-    "scheduled_reset": {
-      "id": "2138488687654748540",
-      "reset_type": "regular",
-      "announced_at": "2026-12-31T04:13:28.000Z",
-      "scheduled_for": "2027-01-01T01:00:00.000Z",
-      "text": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
-      "url": "https://x.com/thsottiaux/status/2138488687654748540"
-    },
-    "checked_at": "2027-01-01T08:50:08+08:00"
+    "scheduled_reset": null,
+    "checked_at": "2027-01-02T08:50:07+08:00"
   },
   "items": [
+    {
+      "id": "reset-2138805081932001443",
+      "source": "codex-resets",
+      "date": "2027-01-01",
+      "title": "Codex 一般重置｜2027-01-01",
+      "status": "額度重置",
+      "tags": [
+        "Codex",
+        "額度重置",
+        "一般重置",
+        "Usage Reset"
+      ],
+      "summary": "@thsottiaux 於 2027-01-01 09:10（UTC+8）在 X 發文祝賀新年，並宣布提供一次完整的用量重置（full usage reset）。Codex Resets API 將其歸類為 Codex「一般重置」（regular），符合資格的帳號會自動套用，可用重置後的額度展開新年度的工作。",
+      "mechanism": "- **重置類型**：一般重置（regular），依背景說明會自動套用至符合資格的帳號；與通常需在期限內手動兌換或領取的預存重置（banked）不同。\n- **重置範圍**：原文僅以「full usage reset」描述，未說明涵蓋哪些用量時段（例如短時段或每週額度），也未說明後續重置週期是否重新計算。\n- **生效時間**：公告時間為 2027-01-01 09:10（UTC+8），原文未提供確切生效時間或套用進度。\n- **變更性質**：貼文僅宣布重置用量，未提及模型、功能、方案額度上限或計費方式的調整。\n- **資訊來源**：X 貼文（@thsottiaux），並由 Codex Resets API（codex-resets.com）收錄。",
+      "plans": "原文未列出適用方案，僅能確認對象為符合資格的 Codex 帳號。依中繼資料推斷，應以設有 Codex 用量限制的 ChatGPT 方案使用者為主；Free、Plus、Pro、Business、Enterprise、Edu 等個別方案是否適用，原文並未說明，請以帳號內實際顯示的用量為準。",
+      "setup": "- **啟用方式**：一般重置會自動生效，符合資格的帳號無須手動兌換，原文也未要求升級 Codex CLI 或修改 config.toml。\n- **確認方式**：可查看 Codex 的用量資訊，或在 Codex CLI 中輸入 `/status`，確認剩餘額度是否已更新（此為補充建議，非原文內容）。\n- **若尚未更新**：可稍後再查看，並參閱原始 X 貼文或 codex-resets.com 的後續資訊；原文未提供未套用時的處理方式。",
+      "url": "https://x.com/thsottiaux/status/2138805081932001443",
+      "author": "@thsottiaux",
+      "category": "regular"
+    },
     {
       "id": "reset-2138086935554113935",
       "source": "codex-resets",
